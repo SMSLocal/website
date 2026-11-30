@@ -216,7 +216,6 @@ export default function CompareTwilioPage() {
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
           { name: "SMSLocal vs Twilio", path: "/compare/smslocal-vs-twilio" },
         ]}
       />      <SiteHeader />

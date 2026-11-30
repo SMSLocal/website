@@ -593,8 +593,6 @@ export default function LiveChatPage() {
             { feature: "Indian rupee billing", cells: ["yes", "no", "no", "no", "yes"] },
           ]}
           footnote="Competitor feature sets change — re-verify before publishing."
-          ctaLabel="See the full comparison"
-          ctaHref="/compare"
         />
 
         {/* ── FAQ ── */}

@@ -267,8 +267,7 @@ export default function AiAgenticPage() {
             </div>
 
             <p className="mt-14 max-w-2xl text-[15.5px] leading-relaxed text-muted-foreground">
-              Allowed or blocked, every step is written to the audit log with who, what, when and which app, so you can review any conversation later. Captain also honours your SLA targets before it escalates. Read more on{" "}
-              <Link href="/platform/security/" className={LINK}>security and compliance</Link>.
+              Allowed or blocked, every step is written to the audit log with who, what, when and which app, so you can review any conversation later. Captain also honours your SLA targets before it escalates.
             </p>
           </div>
         </section>

@@ -208,7 +208,6 @@ export default function CompareTextlocalPage() {
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
           { name: "SMSLocal vs Textlocal", path: "/compare/smslocal-vs-textlocal" },
         ]}
       />      <SiteHeader />

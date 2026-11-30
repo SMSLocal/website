@@ -215,7 +215,6 @@ export default function CompareWatiPage() {
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
           { name: "SMSLocal vs WATI", path: "/compare/smslocal-vs-wati" },
         ]}
       />      <SiteHeader />

@@ -227,7 +227,6 @@ export default function CompareAiSensyPage() {
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
           { name: "SMSLocal vs AiSensy", path: "/compare/smslocal-vs-aisensy" },
         ]}
       />

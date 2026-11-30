@@ -299,7 +299,6 @@ export default function SalesAgentPage() {
                 { href: "/products/ai-agents/lead-qualification/", label: "AI Lead Qualification Agent — score and route inbound leads" },
                 { href: "/products/agentic-ai/", label: "How agentic AI works" },
                 { href: "/solutions/ecommerce/", label: "E-commerce & D2C solutions" },
-                { href: "/compare/", label: "Compare SMSLocal with alternatives" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link

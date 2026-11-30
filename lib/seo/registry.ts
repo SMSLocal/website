@@ -812,21 +812,6 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
   // ─── Industry ─────────────────────────────────────────────────────────────
 
   // ─── Compare ──────────────────────────────────────────────────────────────
-  "/compare": {
-    title: "Compare SMS & WhatsApp Providers in India (2026)",
-    description:
-      "SMS service comparison for India — SMSLocal vs MSG91, Fast2SMS, WATI, AiSensy, Interakt, Gupshup, Twilio, and Textlocal on features and pricing.",
-    focusKeyword: "bulk SMS provider comparison India",
-    keywords: [
-      "SMS service comparison",
-      "best SMS gateway India",
-      "SMS provider comparison",
-      "WhatsApp API comparison",
-      "MSG91 alternative",
-      "Twilio alternative India",
-      "bulk SMS comparison India",
-    ],
-  },
   "/compare/smslocal-vs-aisensy": {
     title: "AiSensy Alternative — SMS + WhatsApp, No Plan Fee",
     description:
@@ -1310,54 +1295,6 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
   },
 
   // ─── Company positioning, partnerships & services ─────────────────────────
-  "/why-smslocal": {
-    title: "Why SMSLocal — One Platform for AI & Broadcasting",
-    description:
-      "SMSLocal combines agentic AI, every messaging channel, numbers, and broadcasting in one product, with deep integrations and a single predictable monthly bill.",
-    focusKeyword: "why SMSLocal",
-    keywords: [
-      "why SMSLocal",
-      "SMSLocal advantages",
-      "agentic AI messaging platform",
-      "one platform agentic AI broadcasting",
-      "same day WhatsApp onboarding",
-      "India messaging platform comparison",
-      "unified omnichannel messaging India",
-      "AI agents and broadcasting platform",
-    ],
-  },
-  "/partnerships": {
-    title: "SMSLocal Partnerships and Reseller Program",
-    description:
-      "Partner with SMSLocal as an agency, reseller, or technology partner — agentic AI, every messaging channel, numbers, and broadcasting, with an open API.",
-    focusKeyword: "SMSLocal partnerships",
-    keywords: [
-      "SMSLocal partnerships",
-      "SMS reseller program India",
-      "agentic AI partner program",
-      "WhatsApp API reseller",
-      "technology integration partner",
-      "CRM messaging integration partner",
-      "agency reseller program",
-      "revenue share partner program",
-    ],
-  },
-  "/services/ai-consulting": {
-    title: "Agentic AI Consulting and Implementation Services",
-    description:
-      "Take agentic AI from proof-of-concept to production with SMSLocal consulting and onboarding, covering use-case scoping, implementation, and team enablement.",
-    focusKeyword: "agentic AI consulting",
-    keywords: [
-      "agentic AI consulting",
-      "AI agent implementation services",
-      "agentic AI onboarding",
-      "enterprise AI onboarding",
-      "custom CRM integration AI agent",
-      "WhatsApp AI agent setup service",
-      "AI agent tuning optimisation",
-      "done for you AI implementation",
-    ],
-  },
 
   // ─── Auth & utility ───────────────────────────────────────────────────────
   // Note: /signin, /signup, and /forgot-password are 307 redirects to the
@@ -1432,22 +1369,6 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
       "AI customer engagement platform India",
       "omnichannel customer engagement platform",
       "conversational AI platform India",
-    ],
-  },
-  "/platform/security": {
-    title: "Enterprise Security for Agentic AI Communications",
-    description:
-      "SSO and SAML, audit logs, IP blocklisting, role-based access, and GDPR/CCPA-aligned data handling — enterprise security built into every SMSLocal plan.",
-    focusKeyword: "enterprise AI security",
-    keywords: [
-      "enterprise AI security",
-      "platform security",
-      "SSO SAML messaging platform",
-      "role based access control SMS",
-      "audit logs SaaS",
-      "GDPR CCPA aligned messaging",
-      "India data residency",
-      "SMS platform security",
     ],
   },
   "/legal/dpdpa": {

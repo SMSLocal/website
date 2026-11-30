@@ -147,27 +147,6 @@ const NAV: NavItem[] = [
     footer: { label: "View all industries", href: "/solutions/" },
   },
   {
-    label: "Why SMSLocal",
-    columns: [
-      {
-        heading: "Why SMSLocal",
-        items: [
-          { label: "Why SMSLocal", href: "/why-smslocal/", icon: Bot },
-          { label: "Compare", href: "/compare/", icon: BarChart3 },
-          { label: "Security", href: "/platform/security/", icon: ShieldCheck },
-        ],
-      },
-      {
-        heading: "Grow with us",
-        items: [
-          { label: "Partnerships", href: "/partnerships/", icon: Users },
-          { label: "AI Consulting", href: "/services/ai-consulting/", icon: Wrench },
-        ],
-      },
-    ],
-    footer: { label: "See why teams switch", href: "/why-smslocal/" },
-  },
-  {
     label: "Resources",
     columns: [
       {

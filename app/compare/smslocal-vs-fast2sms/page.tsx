@@ -228,7 +228,6 @@ export default function CompareFast2smsPage() {
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
           { name: "SMSLocal vs Fast2SMS", path: "/compare/smslocal-vs-fast2sms" },
         ]}
       />

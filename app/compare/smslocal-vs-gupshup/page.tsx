@@ -214,7 +214,6 @@ export default function CompareGupshupPage() {
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
           { name: "SMSLocal vs Gupshup", path: "/compare/smslocal-vs-gupshup" },
         ]}
       />      <SiteHeader />

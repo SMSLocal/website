@@ -128,11 +128,6 @@ const LINKS = {
     label: "Help centre",
     blurb: "DLT onboarding, WhatsApp verification, and integration guides.",
   },
-  compareHub: {
-    href: "/compare/",
-    label: "Compare SMSLocal",
-    blurb: "Honest side-by-side breakdowns vs. common Indian messaging vendors.",
-  },
   msg91: {
     href: "/compare/smslocal-vs-msg91/",
     label: "SMSLocal vs MSG91",
@@ -376,16 +371,7 @@ export const RELATED_CONTENT: Record<string, RelatedContent> = {
     groups: [
       solutions("ecommerce", "banking", "healthcare"),
       products("bulkSms", "whatsapp", "otp"),
-      resources("msg91", "compareHub", "developers"),
-    ],
-  },
-  "/compare": {
-    eyebrow: "Continue exploring",
-    title: "What most teams look at next.",
-    groups: [
-      products("bulkSms", "whatsapp", "otp"),
-      solutions("ecommerce", "banking", "healthcare"),
-      resources("pricing", "msg91", "about"),
+      resources("msg91", "developers"),
     ],
   },
   "/compare/smslocal-vs-msg91": {
@@ -394,7 +380,7 @@ export const RELATED_CONTENT: Record<string, RelatedContent> = {
     groups: [
       products("bulkSms", "whatsapp", "otp"),
       solutions("ecommerce", "banking", "logistics"),
-      resources("compareHub", "pricing", "about"),
+      resources("pricing", "about"),
     ],
   },
   "/developers": {
@@ -421,7 +407,7 @@ export const RELATED_CONTENT: Record<string, RelatedContent> = {
     groups: [
       products("bulkSms", "whatsapp", "otp", "reseller"),
       solutions("ecommerce", "banking", "healthcare"),
-      resources("pricing", "compareHub", "developers"),
+      resources("pricing", "developers"),
     ],
   },
 
@@ -492,7 +478,7 @@ export const RELATED_CONTENT: Record<string, RelatedContent> = {
     groups: [
       products("bulkSms", "whatsapp", "otp"),
       solutions("ecommerce", "banking", "healthcare"),
-      resources("pricing", "developers", "compareHub"),
+      resources("pricing", "developers"),
     ],
   },
   "/blog/dlt-registration-guide": {
@@ -561,7 +547,7 @@ export const RELATED_CONTENT: Record<string, RelatedContent> = {
         title: "What to learn next",
         links: [LINKS.blogDlt, LINKS.blog, LINKS.help],
       },
-      resources("pricing", "compareHub", "msg91"),
+      resources("pricing", "msg91"),
     ],
   },
 

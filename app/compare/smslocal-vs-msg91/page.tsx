@@ -225,7 +225,6 @@ export default function CompareMsg91Page() {
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
           { name: "SMSLocal vs MSG91", path: "/compare/smslocal-vs-msg91" },
         ]}
       />

@@ -292,7 +292,6 @@ export default function LeadQualificationPage() {
                 { href: "/products/ai-agents/booking/", label: "AI Booking Agent — appointments and reminders" },
                 { href: "/products/agentic-ai/",            label: "How agentic AI works" },
                 { href: "/products/ai-agents/sales/",       label: "AI Sales Agent — turn qualified leads into orders" },
-                { href: "/compare/",                        label: "Compare SMSLocal with alternatives" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link

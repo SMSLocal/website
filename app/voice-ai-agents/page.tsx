@@ -266,7 +266,6 @@ export default function VoiceAiAgentsPage() {
               { href: "/products/ai-agents/", label: "AI agents for WhatsApp" },
               { href: "/products/voice/", label: "Voice: IVR and broadcast" },
               { href: "/products/omnichannel-inbox/", label: "Omnichannel inbox" },
-              { href: "/compare/", label: "Compare SMSLocal" },
             ].map((l) => (
               <Link key={l.href} href={l.href} className="font-medium text-foreground underline decoration-border underline-offset-4 transition hover:text-primary hover:decoration-primary">{l.label}</Link>
             ))}

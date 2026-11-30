@@ -282,7 +282,6 @@ export default function SmsBroadcastingPage() {
               { href: "/products/bulk-sms/", label: "Bulk SMS" },
               { href: "/platform/", label: "Platform overview" },
               { href: "/products/ai-agents/", label: "AI agents for WhatsApp" },
-              { href: "/compare/", label: "Compare SMSLocal" },
             ].map((l) => (
               <Link key={l.href} href={l.href} className="font-medium text-foreground underline decoration-border underline-offset-4 transition hover:text-primary hover:decoration-primary">{l.label}</Link>
             ))}

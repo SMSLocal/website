@@ -227,7 +227,6 @@ export default function CompareInteraktPage() {
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
           { name: "SMSLocal vs Interakt", path: "/compare/smslocal-vs-interakt" },
         ]}
       />

@@ -306,7 +306,6 @@ export default function CustomerServiceAgentPage() {
                 { href: "/products/ai-agents/lead-qualification/", label: "AI Lead Qualification Agent — score and route inbound leads" },
                 { href: "/products/agentic-ai/", label: "How agentic AI works" },
                 { href: "/products/omnichannel-inbox/", label: "Omnichannel inbox — one place for every channel" },
-                { href: "/compare/", label: "Compare SMSLocal with alternatives" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link

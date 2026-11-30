@@ -346,7 +346,6 @@ export default function OmnichannelInboxPage() {
               { href: "/products/ai-agents/", label: "AI agents for WhatsApp" },
               { href: "/products/agent-copilot/", label: "Agent Copilot" },
               { href: "/products/analytics/", label: "Analytics" },
-              { href: "/compare/", label: "Compare SMSLocal" },
             ].map((l) => (
               <Link key={l.href} href={l.href} className="font-medium text-foreground underline decoration-border underline-offset-4 transition hover:text-primary hover:decoration-primary">{l.label}</Link>
             ))}

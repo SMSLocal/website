@@ -192,7 +192,6 @@ export default function CompareHaptikPage() {
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
           { name: "SMSLocal vs Haptik", path: "/compare/haptik" },
         ]}
       />
@@ -254,7 +253,6 @@ export default function CompareHaptikPage() {
             <SectionHeader eyebrow="Explore more" title="Compare more" />
             <ul className="mt-6 space-y-3">
               {[
-                { href: "/compare/", label: "See all SMSLocal comparisons" },
                 { href: "/compare/smslocal-vs-twilio/", label: "SMSLocal vs Twilio — global CPaaS comparison" },
                 { href: "/company/contact/", label: "Talk to sales — volume and enterprise quotes" },
                 { href: "/products/ai-agents/", label: "AI Agents — automate support and sales" },

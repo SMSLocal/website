@@ -234,7 +234,6 @@ export default function CompareInfobipPage() {
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
-          { name: "Compare", path: "/compare" },
           { name: "SMSLocal vs Infobip", path: "/compare/infobip" },
         ]}
       />
@@ -297,8 +296,6 @@ export default function CompareInfobipPage() {
             <ul className="mt-6 space-y-3">
               {[
                 { href: "/products/agentic-ai/", label: "Agentic AI — automate support and sales" },
-                { href: "/compare/", label: "See all SMSLocal comparisons" },
-                { href: "/platform/security/", label: "Platform security — SSO, audit logs, access controls" },
               ].map((link) => (
                 <li key={link.href}>
                   <Link

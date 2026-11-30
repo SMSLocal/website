@@ -1,6 +1,5 @@
 import {
   A,
-  BlogFigure,
   Callout,
   FigureTable,
   H2,
@@ -150,12 +149,6 @@ export default function SmsMessageAppPost() {
         the system default the way they can on Android.
       </P>
 
-      <BlogFigure
-        src="/blog/operator-web-portals-free-sms-browser.webp"
-        alt="Smartphone and laptop side by side showing an SMS conversation synced between a phone's default messaging app and a browser tab."
-        caption="Most default SMS apps today also offer a companion way to read and reply from a computer — no separate app required."
-      />
-
       <H3>Desktop and PC access</H3>
       <P>
         You do not need a dedicated PC-only SMS app to text from a computer — every major
@@ -183,12 +176,6 @@ export default function SmsMessageAppPost() {
         </A>
         .
       </P>
-
-      <BlogFigure
-        src="/blog/phone-link-sms-on-windows-pc.webp"
-        alt="An Android phone paired to a Windows PC with SMS conversation threads mirrored on the computer screen via Phone Link."
-        caption="Phone Link shows full SMS threads on Windows and lets you reply from the PC — the message still sends from your phone's SIM."
-      />
 
       <Callout variant="tip" title="Switching your default SMS app">
         On Android: Settings → Apps → Default apps → SMS app. Only the current default can send

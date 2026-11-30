@@ -252,7 +252,6 @@ export default function PlatformPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-12 text-[15px]"><Link href="/platform/security/" className={LINK}>Read about platform security</Link></p>
           </div>
         </section>
 
@@ -280,7 +279,6 @@ export default function PlatformPage() {
                 </div>
               ))}
             </div>
-            <p className="mt-10 text-[15px] text-muted-foreground">Not sure how it compares with what you use today? <Link href="/compare/" className={LINK}>See how SMSLocal compares</Link>.</p>
           </div>
         </section>
 
@@ -296,7 +294,6 @@ export default function PlatformPage() {
               { href: "/products/omnichannel-inbox/", label: "Omnichannel inbox" },
               { href: "/products/ai-agents/", label: "AI agents for WhatsApp" },
               { href: "/voice-ai-agents/", label: "Voice AI agents" },
-              { href: "/platform/security/", label: "Security" },
               { href: "/company/contact/", label: "Talk to sales" },
             ].map((l) => (
               <Link key={l.href} href={l.href} className="inline-flex items-center gap-1 font-medium text-foreground underline decoration-border underline-offset-4 transition hover:text-primary hover:decoration-primary">{l.label}</Link>

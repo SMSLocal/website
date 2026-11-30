@@ -324,10 +324,10 @@ const nextConfig = {
         destination: "/products/ai-agents/",
         permanent: true,
       },
-      // Renamed from the old FloatChat-branded slug.
+      // The security page was removed; the platform page is the closest one left.
       {
-        source: "/why-floatchat",
-        destination: "/why-smslocal/",
+        source: "/platform/security",
+        destination: "/platform/",
         permanent: true,
       },
       // The use-case agent pages live under /ai-agents/*; the bare path
