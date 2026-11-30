@@ -853,17 +853,17 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       title: "Best SMS Message App: Android, iPhone & PC",
       h1: "Choosing a Messaging App for Phone and Desktop",
       description:
-        "What an SMS message app is, the default app on every platform — Android, iPhone, Windows, Mac — when to switch, and how business SMS platforms differ.",
+        "What an SMS message app does, what you are likely to have on Android, Samsung and iPhone, how to use your texts on a PC or Mac, and how business SMS differs.",
       date: "2026-07-27",
-      readingTime: "7 min read",
+      updatedDate: "2026-11-30",
+      readingTime: "4 min read",
       category: "Getting started",
       author: TEAM,
-      coverImage: "/blog/google-messages-web-browser-sms.webp",
       coverAlt:
-        "A laptop web browser displaying SMS chat threads synced from an Android phone, illustrating an SMS message app working across phone and desktop.",
+        "SMS message apps on phone and computer.",
       toc: [
         { id: "what-is-an-sms-app", label: "What an SMS app does" },
-        { id: "default-apps-by-platform", label: "Default app by platform" },
+        { id: "default-apps-by-platform", label: "App on each platform" },
         { id: "choosing-the-right-one", label: "When to switch apps" },
         { id: "business-messaging-apps", label: "Personal vs. business SMS" },
         { id: "faq", label: "FAQ" },
