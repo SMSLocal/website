@@ -2,21 +2,12 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import {
   ArrowRight,
+  BookOpen,
+  Building2,
   CheckCircle2,
-  CreditCard,
-  FileCheck2,
-  Gauge,
-  Globe,
   Info,
-  KeyRound,
-  Lock,
-  MessageSquare,
-  Rocket,
   ShieldCheck,
   Smartphone,
-  Sparkles,
-  Type,
-  Zap,
 } from "lucide-react"
 import { AnnouncementStrip } from "@/components/landing/announcement-strip"
 import { SiteHeader } from "@/components/landing/site-header"
@@ -33,133 +24,80 @@ import { getPageMetadata } from "@/lib/seo"
 // ─── SEO — edit lib/seo/registry.ts or open /dev/seo to preview ──────────────
 export const metadata: Metadata = getPageMetadata("/resources/tools/free-sms-without-registration")
 
-const STEPS = [
+// Every statement on this page must match what it really does: the form sends no
+// SMS, it only passes a visitor's own number to the team.
+const OPTIONS = [
   {
-    n: "01",
-    title: "Sign up with email",
-    body: "Email address only — no credit card, no company details, no sales call. You’re in within 60 seconds.",
+    icon: Smartphone,
+    title: "A personal text",
+    body: "Use the messaging app on your phone. Many mobile plans include some SMS, so check your plan or your operator’s app first. The message goes from your own number.",
+    href: "/blog/sms-message-app/",
+    link: "About messaging apps",
   },
   {
-    n: "02",
-    title: "Pick a recipient and a template",
-    body: "Choose from our DLT-approved template library or register your own in the dashboard. Enter the 10-digit Indian mobile number, compose your message, preview the 160-character count.",
+    icon: Building2,
+    title: "Messages from a business",
+    body: "Business SMS in India goes through DLT registration: your business, your sender ID and your message templates. You send from an account, not from an open web form.",
+    href: "/blog/dlt-registration-guide/",
+    link: "Read about DLT registration",
   },
   {
-    n: "03",
-    title: "Send — and watch the delivery receipt",
-    body: "Click send. The message hits the recipient within seconds on an optimised route. You get a real per-recipient delivery report in the dashboard — not a fake “sent” confirmation.",
+    icon: BookOpen,
+    title: "Still comparing",
+    body: "Our article looks at ways of sending SMS free, including plan allowances, web services and trial accounts, and their limits.",
+    href: "/blog/free-sms/",
+    link: "Free SMS options in India",
   },
 ] as const
 
-const FEATURES = [
+const STEPS = [
   {
-    icon: Zap,
-    title: "Quick setup and instant messaging",
-    body: "Send SMS online the second you sign in. Enter a 10-digit Indian number, pick or compose a message, hit send. No technical setup, no IT ticket.",
+    n: "1",
+    title: "Create an account",
+    body: "Sending happens from an SMSLocal account, not from this page. Contact our team first if you want to know what a new account can send.",
   },
   {
-    icon: Smartphone,
-    title: "Any 10-digit Indian number",
-    body: "Send to one recipient or to a CSV of thousands in the same flow. Auto-detects invalid numbers and drops them before you spend a paisa.",
+    n: "2",
+    title: "Complete DLT registration",
+    body: "For business messages, register your business, a sender ID and your message templates. Ask our team which documents you need.",
   },
   {
-    icon: Lock,
-    title: "Secure and private",
-    body: "CAPTCHA on casual sends, API keys for everything else. Recipient numbers are used exclusively for the send and never sold or shared. End-to-end TLS.",
-  },
-  {
-    icon: Type,
-    title: "Customisable message length",
-    body: "Compose up to 160 GSM-7 characters per segment or chain long messages with automatic concatenation. Real-time character counter and segment meter.",
-  },
-  {
-    icon: ShieldCheck,
-    title: "DLT-approved templates",
-    body: "Use our ready-to-go library of approved Sender IDs and templates, or register your own Principal Entity in the dashboard. Either way, every send is compliant.",
-  },
-  {
-    icon: Gauge,
-    title: "High deliverability",
-    body: "Optimised routes across all four major operators. Priority queues for OTPs. Real DLR surfaced inline — never buried in logs.",
+    n: "3",
+    title: "Send and check delivery",
+    body: "Send from your account using an approved template, to people you are allowed to message, and check the delivery report.",
   },
 ] as const
 
 const PRODUCTS = [
-  {
-    icon: MessageSquare,
-    title: "Bulk SMS",
-    body: "Send 1M+ SMS in minutes across India with DLT-certified Sender IDs and templates. Enterprise-grade reliability for campaigns, alerts, and notifications.",
-    href: "/products/bulk-sms/",
-  },
-  {
-    icon: Rocket,
-    title: "Quick SMS",
-    body: "Get started with our onboarding guide. Reach DND and non-DND audiences for promotional and transactional campaigns — fast, flexible, low-friction.",
-    href: "/products/quick-sms/",
-  },
-  {
-    icon: KeyRound,
-    title: "API SMS (OTP & Transactional)",
-    body: "Integrate SMS into your app with a simple REST API. DLT-compliant, webhook DLRs, sub-3-second OTP delivery, built for enterprise-scale automation.",
-    href: "/products/otp-sms/",
-  },
-] as const
-
-const WHY_CHOOSE = [
-  {
-    title: "Ease of use",
-    body: "No technical setup required — send messages in just a few clicks from any browser.",
-  },
-  {
-    title: "Security and compliance",
-    body: "CAPTCHA, IP tracking, DLT registration, and DPDPA-aware data handling on every send.",
-  },
-  {
-    title: "Reliability",
-    body: "Optimised routes with per-operator failover so your messages land within seconds, every time.",
-  },
-  {
-    title: "Scale when you need it",
-    body: "The same account that sends one message today can send a million by next week. No plan upgrade needed.",
-  },
+  { title: "Bulk SMS", body: "For sending one message to many contacts.", href: "/products/bulk-sms/" },
+  { title: "Quick SMS", body: "For getting a campaign started.", href: "/products/quick-sms/" },
+  { title: "OTP SMS", body: "For one-time passwords sent from your own software.", href: "/products/otp-sms/" },
 ] as const
 
 const FAQ = [
   {
-    q: "Is there really a “free SMS without registration” in India?",
-    a: "Honestly — no, not legally. TRAI’s TCCCPR 2018 mandates that every Indian SMS be sent from a registered Principal Entity using an approved Sender ID and Template. Any site claiming “zero registration” SMS is either shared-pool SMS from a single registered aggregator (which is what SMSLocal provides) or operating outside the law. We took the first path.",
+    q: "Can I send an SMS from this page?",
+    a: "No. This page does not send any SMS. The form only passes your own mobile number to the SMSLocal team, after you tick the consent box, so they can contact you.",
   },
   {
-    q: "How does the SMS tool work?",
-    a: "Enter a 10-digit Indian mobile number, pick a DLT-approved template from our library or use one of your own, verify the CAPTCHA for casual sends, and click Send. The message lands in seconds via our TRAI-compliant route.",
+    q: "Can a business send SMS in India without registration?",
+    a: "Business SMS in India is covered by TRAI’s commercial communication rules, which use DLT registration for the sending business, its sender ID and its message templates. Be careful with websites that promise unlimited business SMS with no registration.",
   },
   {
-    q: "Is there a limit to how many messages I can send?",
-    a: "Not on volume — only on credit. It’s straight pay-as-you-go from ₹0.1050 / SMS. No minimum commit, no monthly plan.",
+    q: "How can I send a free personal SMS?",
+    a: "Use your phone’s messaging app and check whether your mobile plan includes SMS. Allowances and charges depend on your operator and plan.",
   },
   {
-    q: "How secure is this SMS tool?",
-    a: "Every connection is TLS. Recipient numbers are used exclusively for the send and not sold or shared. CAPTCHA protects the web form from automated abuse; API keys and per-account rate limits protect the API. We do not retain message bodies after the DLR window.",
+    q: "Can I hide my number or send as someone else?",
+    a: "We do not offer that. Sending a message that pretends to come from another person can break the law.",
   },
   {
-    q: "Can I send SMS internationally?",
-    a: "The free tool is optimised for 10-digit Indian numbers. International routes are available on paid plans — contact us for pricing per country.",
+    q: "What happens to the number I enter?",
+    a: "If you tick the box and submit, your number is emailed to our team so they can contact you. No SMS is sent to it from this page. Your IP address and the number are also used to limit repeat submissions.",
   },
   {
-    q: "How can I track my SMS delivery?",
-    a: "Every send gets a per-recipient delivery report in the dashboard. API users receive webhook DLRs in real time, with states for submitted, delivered, expired, and failed.",
-  },
-  {
-    q: "Can I personalise my SMS messages?",
-    a: "Yes. DLT-approved templates can include variables (like {#var#} for a name or OTP) that you fill in per recipient. CSV uploads let you personalise thousands of messages in one send.",
-  },
-  {
-    q: "What is CAPTCHA verification, and why is it required?",
-    a: "CAPTCHA on the free web form is what stops automated bots and SMS bombers abusing the shared route. Legitimate senders never feel it — one click per send.",
-  },
-  {
-    q: "Is the SMS tool free to use?",
-    a: "Yes, you can start your trial with an email signup — no credit card required. After that, it’s pay-as-you-go from ₹0.1050 / SMS, with no minimum commit or monthly fee.",
+    q: "Why is there a maths check and a submission limit?",
+    a: "They help stop bots and repeated submissions. The form accepts up to 5 requests from one network, and 2 for one number, in 7 days.",
   },
 ] as const
 
@@ -211,54 +149,43 @@ export default function FreeSmsPage() {
             {/* Copy column */}
             <div>
               <div className="inline-flex items-center gap-2 rounded-full border border-emerald-400/30 bg-emerald-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-emerald-200">
-                <Sparkles className="h-3.5 w-3.5" /> Start your trial
+                <Info className="h-3.5 w-3.5" /> No SMS is sent from this page
               </div>
 
               <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl lg:text-[3.25rem] lg:leading-[1.05]">
-                Send SMS effortlessly.
+                Free SMS without registration: what you can really do.
               </h1>
               <p className="mt-5 max-w-xl text-pretty text-[15.5px] leading-relaxed text-white/80">
-                Our free SMS tool provides a simple, secure way to send SMS
-                online to any Indian mobile number in seconds — whether it’s a
-                promotional message, a reminder, or a transactional alert.
-                Email signup only, no credit card, no monthly plan.
+                You cannot send a message from this page. Here is why we offer
+                no open “no registration” sender, what you can do instead, and
+                how to ask our team about business SMS.
               </p>
 
               <div className="mt-8 flex flex-wrap items-center gap-3">
                 <Link
                   href="/signup/"
                   className="inline-flex items-center gap-2 rounded-lg bg-primary px-5 py-2.5 text-[13.5px] font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:brightness-110"
-                >Start your trial<ArrowRight className="h-3.5 w-3.5" />
+                >Create an account<ArrowRight className="h-3.5 w-3.5" />
                 </Link>
                 <Link
                   href="/company/contact/"
                   className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-5 py-2.5 text-[13.5px] font-semibold text-white transition hover:bg-white/10"
                 >
-                  Talk to sales
+                  Contact our team
                 </Link>
               </div>
 
               <ul className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[13px] text-white/75">
-                <li className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-300" />
-                  Lowest rate: ₹0.1050 / SMS
-                </li>
-                <li className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-300" />
-                  Cancel anytime
-                </li>
-                <li className="inline-flex items-center gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-300" />
-                  DLT-compliant
-                </li>
-                <li className="inline-flex items-center gap-2">
-                  <CreditCard className="h-4 w-4 text-emerald-300" />
-                  No credit card
-                </li>
+                {["No SMS is sent from this page", "Sending needs an account", "Our team gets your number only if you agree"].map((t) => (
+                  <li key={t} className="inline-flex items-center gap-2">
+                    <CheckCircle2 className="h-4 w-4 text-emerald-300" />
+                    {t}
+                  </li>
+                ))}
               </ul>
             </div>
 
-            {/* Form column — equivalent of the [sms_local_form] shortcode */}
+            {/* Contact form — sends no SMS */}
             <div className="lg:pt-1">
               <SmsLocalForm />
             </div>
@@ -266,199 +193,87 @@ export default function FreeSmsPage() {
         </div>
       </section>
 
-      {/* The truth about "no registration" */}
+      {/* Why there is no open free sender */}
       <Section>
-        <div className="mx-auto max-w-3xl rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm sm:p-8">
+        <div className="mx-auto max-w-3xl">
+          <h2 className="text-balance text-2xl font-semibold sm:text-3xl">
+            About “free SMS without registration”
+          </h2>
+          <p className="mt-4 text-[14.5px] leading-relaxed text-foreground/85">
+            Business SMS in India falls under TRAI’s commercial communication
+            rules. They use <strong>DLT registration</strong> for the business
+            sending the message, its sender ID and its templates. We do not offer
+            a box where anyone can type any message and send it to any number
+            without registering.
+          </p>
+          <p className="mt-3 text-[14.5px] leading-relaxed text-foreground/85">
+            If you only want to text a friend or family member, your phone is the
+            simplest route.
+          </p>
+        </div>
+      </Section>
+
+      {/* What to do instead */}
+      <Section tone="muted">
+        <SectionHeader eyebrow="Your options" title="What you can do instead." />
+        <div className="mx-auto mt-10 grid max-w-5xl gap-8 md:grid-cols-3">
+          {OPTIONS.map((o) => {
+            const Icon = o.icon
+            return (
+              <div key={o.title} className="flex flex-col">
+                <Icon className="h-6 w-6 text-primary" />
+                <h3 className="mt-4 text-base font-semibold">{o.title}</h3>
+                <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{o.body}</p>
+                <Link href={o.href} className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary hover:underline">
+                  {o.link} <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </div>
+            )
+          })}
+        </div>
+      </Section>
+
+      {/* Sending as a business */}
+      <Section>
+        <SectionHeader eyebrow="For businesses" title="How business sending works." />
+        <ol className="mx-auto mt-10 max-w-2xl space-y-6">
+          {STEPS.map((s) => (
+            <li key={s.n} className="flex gap-4">
+              <span className="flex h-8 w-8 flex-none items-center justify-center rounded-full bg-primary text-[13px] font-bold text-primary-foreground">{s.n}</span>
+              <div>
+                <h3 className="text-base font-semibold">{s.title}</h3>
+                <p className="mt-1 text-[13.5px] leading-relaxed text-muted-foreground">{s.body}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <ul className="mx-auto mt-10 max-w-2xl divide-y divide-foreground/10 border-y border-foreground/10">
+          {PRODUCTS.map((p) => (
+            <li key={p.title}>
+              <Link href={p.href} className="group flex items-center justify-between gap-4 py-3.5">
+                <span className="text-[14px]"><strong>{p.title}</strong> <span className="text-muted-foreground">— {p.body}</span></span>
+                <ArrowRight className="h-4 w-4 flex-none text-primary transition group-hover:translate-x-0.5" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      {/* Your details */}
+      <Section tone="muted">
+        <div className="mx-auto max-w-3xl">
           <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
-            <Info className="h-4 w-4" /> A quick honest note
+            <ShieldCheck className="h-4 w-4" /> Your details
           </div>
           <h2 className="mt-3 text-balance text-2xl font-semibold sm:text-3xl">
-            About “free SMS without registration”.
+            What happens to your number.
           </h2>
-          <p className="mt-4 text-[14.5px] leading-relaxed text-foreground/85">
-            In India, <strong>every SMS</strong> must flow through a
-            DLT-registered Principal Entity on an approved Sender ID and
-            Template — that’s the TRAI TCCCPR 2018 rule, and it applies to every
-            operator. So “truly zero-registration, zero-accountability SMS” is
-            not legally possible in India.
-          </p>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-foreground/85">
-            What <em>is</em> possible — and what we offer — is pooled access to
-            SMSLocal’s already-registered Entity and templates. You sign up with
-            just an email, pick from our pre-approved template library, and
-            send. All the DLT heavy lifting is done on our side. If you later
-            want your own Sender ID, you can register one from the same
-            dashboard.
-          </p>
-          <p className="mt-3 text-[14.5px] leading-relaxed text-foreground/85">
-            Want to weigh every free option first? See our full{" "}
-            <Link
-              href="/blog/free-sms/"
-              className="font-medium text-primary hover:underline"
-            >
-              guide to free SMS in India
-            </Link>{" "}
-            — bundled operator SMS, free apps, Way2SMS alternatives and trial
-            credits compared.
-          </p>
-        </div>
-      </Section>
-
-      {/* How it works */}
-      <Section tone="muted">
-        <SectionHeader
-          eyebrow="How it works"
-          title="Send your first SMS in three steps."
-          subtitle="Under ten minutes from landing here to your first delivered message."
-        />
-        <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
-          {STEPS.map((s) => (
-            <div
-              key={s.n}
-              className="rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm"
-            >
-              <div className="flex items-center gap-3">
-                <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-[12px] font-bold text-primary ring-1 ring-primary/15">
-                  {s.n}
-                </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">
-                  Step {s.n}
-                </span>
-              </div>
-              <h3 className="mt-5 text-base font-semibold">{s.title}</h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-                {s.body}
-              </p>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Products */}
-      <Section>
-        <SectionHeader
-          eyebrow="Our SMS services"
-          title="Pick the right SMS solution for your use case."
-        />
-        <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
-          {PRODUCTS.map((p) => {
-            const Icon = p.icon
-            return (
-              <Link
-                key={p.title}
-                href={p.href}
-                className="group flex flex-col rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm transition hover:border-primary/40 hover:shadow-md"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-5 text-base font-semibold">{p.title}</h3>
-                <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-                  {p.body}
-                </p>
-                <span className="mt-auto pt-5 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary">
-                  Learn more
-                  <ArrowRight className="h-3.5 w-3.5 transition group-hover:translate-x-0.5" />
-                </span>
-              </Link>
-            )
-          })}
-        </div>
-      </Section>
-
-      {/* Security */}
-      <Section tone="muted">
-        <div className="mx-auto max-w-4xl rounded-2xl border border-foreground/10 bg-background p-7 shadow-sm sm:p-10">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
-            <ShieldCheck className="h-4 w-4" /> Security
-          </div>
-          <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight sm:text-4xl">
-            Your privacy and security matter.
-          </h2>
-          <p className="mt-5 text-[14.5px] leading-relaxed text-foreground/85">
-            We are committed to protecting your privacy. The mobile number and
-            message content you provide are used exclusively for the send and we
-            do not sell or share data with third parties. All information is
-            encrypted in transit; CAPTCHA and IP tracking protect the platform
-            from automated abuse without getting in the way of real users.
-          </p>
-          <p className="mt-4 text-[14.5px] leading-relaxed text-foreground/85">
-            We do not retain message bodies beyond the delivery-receipt window
-            required for debugging. Once the DLR state is final (delivered,
-            expired, failed, or bounced), the body is purged from our systems.
-          </p>
-          <div className="mt-6 grid gap-3 sm:grid-cols-2">
-            {[
-              { label: "TLS encryption end-to-end", icon: Lock },
-              { label: "DPDPA-aware data handling", icon: ShieldCheck },
-              { label: "CAPTCHA + per-IP limits", icon: FileCheck2 },
-              { label: "No third-party data sale", icon: Globe },
-            ].map((b) => {
-              const Icon = b.icon
-              return (
-                <div
-                  key={b.label}
-                  className="flex items-center gap-3 rounded-lg border border-foreground/10 bg-foreground/[0.03] px-4 py-3"
-                >
-                  <Icon className="h-4 w-4 flex-none text-primary" />
-                  <span className="text-[13px] text-foreground/85">
-                    {b.label}
-                  </span>
-                </div>
-              )
-            })}
-          </div>
-        </div>
-      </Section>
-
-      {/* Features */}
-      <Section>
-        <SectionHeader
-          eyebrow="Key features"
-          title="Advanced features, zero ceremony."
-        />
-        <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {FEATURES.map((f) => {
-            const Icon = f.icon
-            return (
-              <div
-                key={f.title}
-                className="rounded-2xl border border-foreground/10 bg-background p-5 shadow-sm"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-4 text-[15px] font-semibold">{f.title}</h3>
-                <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-                  {f.body}
-                </p>
-              </div>
-            )
-          })}
-        </div>
-      </Section>
-
-      {/* Why choose us */}
-      <Section tone="muted">
-        <SectionHeader
-          eyebrow="Why SMSLocal"
-          title="Why we’re the best choice for free SMS in India."
-        />
-        <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">
-          {WHY_CHOOSE.map((w) => (
-            <div
-              key={w.title}
-              className="flex gap-4 rounded-2xl border border-foreground/10 bg-background p-5 shadow-sm"
-            >
-              <CheckCircle2 className="mt-0.5 h-5 w-5 flex-none text-primary" />
-              <div>
-                <h3 className="text-[15px] font-semibold">{w.title}</h3>
-                <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
-                  {w.body}
-                </p>
-              </div>
-            </div>
-          ))}
+          <ul className="mt-4 list-disc space-y-2 pl-5 text-[14.5px] leading-relaxed text-foreground/85">
+            <li>It goes to our team by email only if you tick the box and submit the form.</li>
+            <li>Our team may use it to contact you. This page does not send it an SMS.</li>
+            <li>Your IP address and the number are used to limit repeat submissions. Our server log records the IP address and part of the number.</li>
+            <li>For how we handle personal data, read our <Link href="/legal/privacy/" className="font-medium text-primary hover:underline">privacy policy</Link>.</li>
+          </ul>
         </div>
       </Section>
 
@@ -485,10 +300,10 @@ export default function FreeSmsPage() {
       </Section>
 
       <ProductFinalCta
-        title="Start your trial today."
-        description="Email signup, no credit card, no minimum commit. Send your first SMS today — and scale to a million when you need to."
-        primaryCta={{ label: "Sign up now", href: "/signup/" }}
-        secondaryCta={{ label: "Talk to sales", href: "/company/contact/" }}
+        title="Need to send business SMS?"
+        description="Create an account, or ask our team what you need before your first message."
+        primaryCta={{ label: "Create an account", href: "/signup/" }}
+        secondaryCta={{ label: "Contact our team", href: "/company/contact/" }}
       />
       <SiteFooter />
     </>

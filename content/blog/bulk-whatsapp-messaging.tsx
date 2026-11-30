@@ -323,21 +323,13 @@ export default function BulkWhatsappMessagingPost() {
 
       <BlogFaq>
         <BlogFaqItem q={"Can I send bulk WhatsApp messages without a business account?"}>
-          No. Personal WhatsApp accounts can only message contacts you&apos;ve saved. For bulk
-          outbound sends you need a WhatsApp Business Account through the official API. Unofficial
-          tools that automate WhatsApp Web will get your number banned, often permanently.
+        {"The ordinary WhatsApp apps are not built for bulk sending, and their broadcast features are limited. To send to many opted-in customers, use the official WhatsApp Business Platform through its API. Unofficial tools that automate sending can get your number restricted or banned."}
         </BlogFaqItem>
         <BlogFaqItem q={"How many messages can I send per day?"}>
-          It depends on your messaging tier and quality rating. Unverified accounts start around 250
-          unique recipients per day at Tier 0, then scale to 1,000, 10,000, 100,000, and unlimited as
-          you verify and maintain a high quality rating. Block and report rates control whether you
-          move up or get downgraded.
+        {"The messaging limit is the number of unique people you can message outside a customer service window within a moving 24-hour period. A new business portfolio starts at 250, rises to 2,000 after business verification or enough high-quality sends, and then to 10,000, 100,000 and unlimited as you keep quality high and use at least half your current limit. The limit is shared by every number in the portfolio."}
         </BlogFaqItem>
         <BlogFaqItem q={"Is bulk WhatsApp messaging legal in India?"}>
-          Yes — if you use the official API and have proper opt-in consent. Unlike SMS (governed by
-          TRAI&apos;s DLT framework), WhatsApp is governed by Meta&apos;s own Terms and Commerce
-          Policy, and consent is also required under India&apos;s DPDP Act. You don&apos;t need DLT
-          registration for WhatsApp, but you do need explicit consent and must respect opt-outs.
+        {"Yes, if you use the official platform, have each recipient's opt-in and follow WhatsApp's policies. WhatsApp messages do not need DLT registration. India's DPDP Act is being phased in, with its consent duties expected from around May 2027, so get legal advice on how you handle customer data."}
         </BlogFaqItem>
         <BlogFaqItem q={"What's the difference between bulk SMS and bulk WhatsApp?"}>
           Bulk SMS has wider reach (any phone, no app required) but is text-only with a 160-character
@@ -346,10 +338,7 @@ export default function BulkWhatsappMessagingPost() {
           together — WhatsApp for engaged customers, SMS for transactional alerts to everyone.
         </BlogFaqItem>
         <BlogFaqItem q={"How do I avoid getting banned?"}>
-          Use the official API, message only opted-in contacts, send approved and relevant templates,
-          start at low volume and scale gradually, honour opt-outs within 24 hours, and watch your
-          quality rating daily. The tool matters less than your behaviour — clean lists and relevance
-          keep you out of the ban zone.
+        {"Use the official platform, message only people who have opted in, send relevant approved templates, increase volume gradually, honour every request to stop and watch your quality rating. Your behaviour matters as much as the tool."}
         </BlogFaqItem>
       </BlogFaq>
 

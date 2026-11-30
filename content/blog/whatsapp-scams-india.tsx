@@ -377,10 +377,7 @@ export default function WhatsappScamsIndiaPost() {
       <H2 id="faq">Frequently asked questions</H2>
       <BlogFaq>
         <BlogFaqItem q={"Can a scammer access my phone just by sending a WhatsApp message?"}>
-          Not from a text message alone. The danger comes when you click a malicious link (which can
-          install malware or open a <A href="https://csrc.nist.gov/glossary/term/phishing">phishing</A> page) or voluntarily install an app or APK the scammer
-          recommends. Don&apos;t click links from unknown numbers and never install apps on a
-          stranger&apos;s say-so.
+        {"The usual danger is tapping a malicious link, or installing an app or file that a scammer sends. But doing nothing is not a complete guarantee: in 2025 WhatsApp fixed a flaw that had been used in targeted attacks needing no action from the victim. Keep WhatsApp and your phone updated, and do not open links or files from strangers."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Someone added me to a WhatsApp group I didn't join. Is it a scam?"}>
@@ -403,10 +400,7 @@ export default function WhatsappScamsIndiaPost() {
         </BlogFaqItem>
 
         <BlogFaqItem q={"Can I get my money back after a WhatsApp scam?"}>
-          Possibly, if you act fast. Banks have fraud teams that can sometimes freeze a receiving
-          account before the money moves, and the 1930 helpline has recovered funds for people who
-          called within the first hour. The longer you wait, the lower the odds — fraudsters move
-          money through multiple accounts within minutes.
+        {"Possibly, and speed matters. Call 1930, report it at cybercrime.gov.in and tell your bank at once so that it can try to stop the money. Getting it back is not guaranteed."}
         </BlogFaqItem>
       </BlogFaq>
 

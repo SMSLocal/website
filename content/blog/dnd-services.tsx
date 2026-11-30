@@ -340,15 +340,11 @@ export default function DndServicesPost() {
       <H2 id="faq">FAQ</H2>
       <BlogFaq>
         <BlogFaqItem q={"Do I need to scrub NCPR for transactional SMS?"}>
-        No. DND doesn&apos;t apply to transactional/service-explicit senders. OTPs, payment
-        receipts, and delivery updates reach every number. That said, double-check that your
-        header is correctly categorised as transactional — if it slips into promotional, DND
-        scrub suddenly matters.
+        {"DND preferences are used to block promotional messages. OTPs and other transactional and service messages are not blocked by them. Register each message in the correct category: sending a promotion as another type of message breaks the rules."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"How often should I scrub my list?"}>
-        Before every send. NCPR updates daily, and a number that was ok yesterday might be on
-        DND today. SMSLocal scrubs on every submission automatically.
+        {"Apply recipients' preferences to every send, not just once, because they can change at any time. Ask your SMS platform how and when it checks them."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Can I use service-implicit category to reach DND numbers with soft marketing?"}>
@@ -358,9 +354,7 @@ export default function DndServicesPost() {
         </BlogFaqItem>
 
         <BlogFaqItem q={"What if a user gave consent then activated DND?"}>
-        DND overrides individual consent for promotional SMS. If they&apos;re on DND, you
-        can&apos;t send them marketing, even if they signed up last month. Transactional messages
-        still reach them.
+        {"Under TRAI's rules, promotions covered by a customer's explicit digital consent can be delivered even if the customer has blocked promotions. The consent must be properly recorded, and the customer can withdraw it. Transactional messages are not blocked by DND."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Do WhatsApp Business messages fall under DND?"}>

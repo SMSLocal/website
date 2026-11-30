@@ -1,12 +1,9 @@
 import {
   A,
-  Blockquote,
   BlogFigure,
   Callout,
   FigureTable,
   H2,
-  H3,
-  InlineCode,
   LI,
   Lead,
   OL,
@@ -21,242 +18,184 @@ export default function ReceiveSmsOnlineIndiaPost() {
   return (
     <>
       <Lead>
-        &quot;Receive SMS online&quot; services give you a temporary Indian mobile number in your
-        browser, useful for signing up to apps without exposing your personal number. This guide
-        explains when they&apos;re a legitimate tool, when they&apos;re not, and the tradeoffs
-        serious products should understand.
+        &quot;Receive SMS online&quot; websites show text messages sent to temporary numbers in a
+        web browser. Before you use one, know who else can read the messages, what you could lose,
+        and what to use instead.
       </Lead>
 
-      <Callout variant="warning" title="This is about legitimate use cases">
-        Receive-SMS services can be misused for fraud (fake KYC, bypassing OTP verification). This
-        post is for developers, QA engineers, and privacy-conscious users evaluating them for
-        <Strong> legitimate</Strong> purposes — not for bypassing identity checks on platforms
-        that explicitly prohibit shared numbers.
+      <Callout variant="warning" title="Treat a public inbox as public">
+        On a public receive-SMS page, other people may see every message, including login codes.
+        Never use one for banking, UPI, government services or any account you want to keep. This
+        page does not provide a number or receive SMS for you.
       </Callout>
 
-      <H2 id="how-it-works">How receive-SMS-online actually works</H2>
+      <H2 id="how-it-works">How receive-SMS-online works</H2>
       <P>
-        A receive-SMS service rents or leases Indian mobile numbers (usually via SIM boxes or
-        carrier partnerships), connects them to a web interface, and displays every <A href="/blog/what-is-sms/">incoming SMS</A>
-        publicly or behind a user session. You pick a number, hand it over to whatever app
-        you&apos;re signing up to, and the OTP shows up in the browser instead of on your phone.
-      </P>
-      <P>
-        Technically, the number is real. It passes the carrier-level validation that most OTP
-        systems rely on. Behaviourally, it&apos;s shared or ephemeral — the same number might
-        receive hundreds of SMS from different users per day.
+        A website lists one or more phone numbers. You give a number to another app or site, and
+        any <A href="/blog/what-is-sms/">incoming SMS</A> appears on the web page. Some pages are
+        public. Others say a number is private to a paying user. Services do not always explain
+        where their numbers come from, how long you keep them or who can see your messages.
       </P>
 
-      <BlogFigure
-        src="/blog/how-receive-sms-online-works.webp"
-        alt="Diagram showing how receive-SMS-online services work in India — renting real mobile numbers via SIM boxes, displaying incoming OTPs on a shared web interface."
-        caption="A typical receive-SMS web interface. The number is real, the inbox is shared, and any code that lands there is visible to everyone on the page."
-      />
-
-      <H2 id="legit-uses">Legitimate use cases</H2>
+      <H2 id="legit-uses">Lower-risk uses, and safer choices</H2>
+      <P>
+        People look for these numbers to test software, to avoid sharing a personal number or to
+        receive a message from abroad. The risk depends on what the account protects.
+      </P>
       <OL>
         <LI>
-          <Strong>QA and testing.</Strong> You&apos;re building an OTP flow and need to test it
-          end-to-end without burning your personal number on a dev environment.
+          <Strong>Testing your own software.</Strong> Use numbers that you or your team control, or
+          your SMS provider&apos;s testing tools if it has them.
         </LI>
         <LI>
-          <Strong>App trials.</Strong> You want to try a service you don&apos;t trust yet — a new
-          social app, a shopping platform — without giving it your real number.
+          <Strong>Trying a new service.</Strong> First check whether it allows sign-up by email.
         </LI>
         <LI>
-          <Strong>International users getting Indian OTPs.</Strong> You need to verify an Indian
-          service from abroad and don&apos;t have an Indian SIM.
-        </LI>
-        <LI>
-          <Strong>Privacy-first signups.</Strong> Services that don&apos;t need your phone number
-          for genuine communication but require it for &quot;verification&quot;.
+          <Strong>Using an Indian service from abroad.</Strong> Ask the service whether it accepts
+          your own international number.
         </LI>
       </OL>
 
-      <BlogFigure
-        src="/blog/legitimate-use-cases.webp"
-        alt="Illustration of legitimate use cases for receive-SMS-online services in India — QA testing, app trials, international users, and privacy-first signups."
-        caption="Receive-SMS services are a valid tool for QA testing, throwaway signups, and international verification — just never use them for anything you want to keep or recover later."
-      />
-
-      <H2 id="not-legit">When it&apos;s not OK</H2>
-      <P>Receive-SMS services have real limits — both legal and practical.</P>
+      <H2 id="not-legit">When not to use one</H2>
       <UL>
         <LI>
-          <Strong>Financial KYC.</Strong> UPI apps, banking apps, lending apps all require
-          <Strong> your own</Strong> SIM for KYC. Using a shared receive-SMS number is fraud.
+          <Strong>Banking, UPI and loans.</Strong> Use your own registered number.
         </LI>
         <LI>
-          <Strong>Government services.</Strong> Aadhaar, passport, DigiLocker, IRCTC — all tied to
-          your real number for legal reasons.
+          <Strong>Government services.</Strong> Use the number the service has registered for you.
+          Aadhaar OTPs go to the number linked to your Aadhaar record.
         </LI>
         <LI>
-          <Strong>Services with ToS prohibiting shared numbers.</Strong> WhatsApp, <A href="/blog/gmail-password-recovery-via-sms/">Gmail</A>, Telegram
-          explicitly prohibit shared numbers for account creation. Your account gets banned.
+          <Strong>Accounts you may need to recover.</Strong> You may lose access to the number, and
+          other people may be able to read the recovery code.
         </LI>
         <LI>
-          <Strong>Any scenario where you&apos;re impersonating someone else.</Strong> This is
-          identity fraud under the IT Act and a criminal offence.
+          <Strong>Where the app&apos;s terms forbid it.</Strong> Check the terms first. An account
+          may be restricted.
+        </LI>
+        <LI>
+          <Strong>Pretending to be someone else.</Strong> Impersonation and fraud can be criminal
+          offences.
         </LI>
       </UL>
 
       <BlogInlineCta
-        title="Sending OTPs, not just receiving them"
-        body="If you run OTP verification for an Indian product, SMSLocal handles DLT registration, delivery receipts, and number-type detection so your codes reach real users reliably."
+        title="Sending OTPs to your own users?"
+        body="SMSLocal offers OTP SMS for businesses, with delivery reports."
         primary={{ label: "Start your trial", href: "/signup/" }}
       />
+
       <H2 id="tradeoffs">Practical tradeoffs</H2>
       <FigureTable
-        columns={["Attribute", "Receive-SMS online", "Your own SIM"]}
+        columns={["Question", "Public receive-SMS page", "Your own SIM"]}
         rows={[
-          [<Strong key="p">Privacy</Strong>, "High (disposable)", "Low (tied to you)"],
-          [<Strong key="c">Cost</Strong>, "Free or ₹5–50/use", "Your plan"],
-          [<Strong key="r">Reliability</Strong>, "Variable — some numbers are already flagged", "100%"],
-          [<Strong key="s">Account recovery</Strong>, "Impossible — number is gone", "Works"],
-          [
-            <Strong key="a">Allowed by ToS?</Strong>,
-            "Usually no, for named accounts",
-            "Yes",
-          ],
-          [
-            <Strong key="d">2FA implications</Strong>,
-            "Do not use — anyone can read your SMS",
-            "Safe",
-          ],
+          [<Strong key="p">Who can read messages?</Strong>, "Anyone who can open the inbox", "People with access to your phone or number, and your operator's systems"],
+          [<Strong key="k">Will you keep the number?</Strong>, "You may have no control", "While your connection stays yours and active"],
+          [<Strong key="r">Account recovery</Strong>, "Do not rely on it", "Usually the safer choice"],
+          [<Strong key="a">Accepted by apps?</Strong>, "Some may reject it or forbid it", "More likely to be accepted"],
+          [<Strong key="s">Two-step codes</Strong>, "Never use it", "Better, though an app-based method or passkey may be safer still"],
         ]}
-        caption="Good for throwaway, bad for anything you want to keep."
+        caption="A public number is a poor choice for anything you want to keep."
       />
-      <Callout variant="warning" title="Never 2FA a real account">
-        The single biggest mistake we see: someone signs up to a service with a receive-SMS
-        number, forgets to update it, and months later the service uses SMS 2FA to send a
-        password-reset code — to a number that thousands of strangers can read. Never 2FA an
-        account you care about using a public receive-SMS number.
+      <Callout variant="warning" title="Never protect a real account with a public number">
+        If an account uses a public number for sign-in or password reset codes, a stranger may be
+        able to use those codes. Change the number on any such account to one you control.
       </Callout>
 
-      <H2 id="what-to-look-for">What to look for in a legitimate service</H2>
-      <P>
-        If you do have a genuine reason to use one, here&apos;s how to pick a service that
-        won&apos;t leak, scam, or get you banned:
-      </P>
+      <H2 id="what-to-look-for">Before you pay for a virtual number</H2>
+      <P>A paid private number is different from a public inbox, but check all of this first:</P>
       <OL>
         <LI>
-          <Strong>Per-user private numbers</Strong> (paid services), not shared public inboxes.
+          <Strong>Is it really private to you,</Strong> and for how long?
         </LI>
         <LI>
-          <Strong>Clear data retention policy</Strong> — SMS should auto-delete after a set
-          window, not sit on their servers forever.
+          <Strong>Does it offer an Indian number,</Strong> and can it receive the codes you need?
+          Many apps treat virtual numbers differently.
         </LI>
         <LI>
-          <Strong>Numbers from reputable carriers</Strong>, not SIM-farm blocks flagged by major
-          services.
+          <Strong>Who runs it?</Strong> Look for a named company, contact details and a clear
+          privacy policy, including how long messages are kept.
         </LI>
         <LI>
-          <Strong>No requirement to install sketchy apps</Strong> or extensions.
+          <Strong>What happens when you stop paying?</Strong> The number may no longer be yours.
         </LI>
         <LI>
-          <Strong>Reputable payment processor.</Strong> A service that only takes crypto is a
-          signal.
+          <Strong>Does it ask for risky things?</Strong> Avoid unknown apps, browser extensions or
+          unusual requests for ID or payment.
         </LI>
       </OL>
-
-      <BlogFigure
-        src="/blog/what-to-look-for-in-a-legitimate-service.webp"
-        alt="Checklist of what to look for when evaluating a legitimate receive-SMS-online service in India — private numbers, clear data retention, reputable carriers."
-        caption="Private per-user numbers and a clear data-deletion policy are the two most important things to verify before trusting any receive-SMS service."
-      />
-
-      <H2 id="better-alternatives">Better alternatives for most use cases</H2>
       <P>
-        In most cases there&apos;s a more appropriate tool than a shared receive-SMS service:
+        We do not recommend a particular service: we have not tested one that we can confirm meets
+        these checks for Indian numbers.
       </P>
+
+      <H2 id="better-alternatives">Better alternatives for most people</H2>
       <UL>
         <LI>
-          <Strong>For QA/testing your own OTP flow:</Strong> Use your own number or your team&apos;s
-          QA numbers. Production-grade SMS platforms like{" "}
-          <A href="/products/otp-sms/">SMSLocal OTP SMS</A> let you set up test flows with logging
-          and delivery receipts so you don&apos;t actually need to receive the SMS on a phone at
-          all — you inspect the payload in the dashboard.
+          <Strong>A second SIM or eSIM</Strong> from a mobile operator gives you a number that you
+          control. Check the plan, documents and costs with the operator.
         </LI>
         <LI>
-          <Strong>For trying a service privately:</Strong> Use an email-only sign-up if one is
-          offered. Some privacy-focused virtual-number apps (iPlum, Signal, etc.) give you a
-          second real number tied to you, which is safer.
+          <Strong>Email sign-up,</Strong> where a service offers it, avoids sharing a number.
         </LI>
         <LI>
-          <Strong>For avoiding telemarketing after signup:</Strong> Give your real number, then
-          activate <A href="/blog/dnd-means/">DND</A>. That&apos;s what DND was designed for.
+          <Strong>Worried about marketing messages?</Strong> Set your{" "}
+          <A href="/blog/dnd-means/">DND preferences</A>. They do not stop every kind of message.
         </LI>
         <LI>
-          <Strong>For international users needing an Indian number:</Strong> Most Indian services
-          accept international numbers now. If not, an eSIM from an Indian MVNO is a legitimate
-          long-term option.
+          <Strong>Want to read your own SMS on a PC?</Strong> That is a different job: see{" "}
+          <A href="/blog/receive-sms-messages-on-your-computer/">
+            how to receive your own SMS on a computer
+          </A>
+          .
         </LI>
       </UL>
 
-      <H2 id="if-youre-a-business">If you&apos;re a business trying to block these numbers</H2>
-      <P>
-        From the sender side, most receive-SMS services route through the same few SIM-box
-        carriers, and their numbers end up on known-bad lists shared across the industry. You
-        have three practical defences:
-      </P>
+      <H2 id="if-youre-a-business">If your business wants to limit misuse of such numbers</H2>
+      <P>No single check will catch every shared or temporary number. Consider several:</P>
       <OL>
         <LI>
-          <Strong>Number-type classification.</Strong> Most OTP vendors (including SMSLocal) flag
-          known virtual/receive-SMS numbers before you dispatch. You can choose to block them, or
-          route them through a secondary verification (email, voice call).
+          <Strong>Number checks.</Strong> Ask your OTP or fraud-check provider whether it can
+          identify virtual or high-risk numbers, and how accurate that is.
         </LI>
         <LI>
-          <Strong>Velocity checks.</Strong> If the same number requests 20 <A href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final">OTPs</A> across 20
-          different user IDs in an hour, it&apos;s almost certainly a receive-SMS box. Rate-limit
-          per-number, not just per-user.
+          <Strong>Rate limits.</Strong> Watch for one number being used across many accounts, or
+          many <A href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final">OTP</A> requests in a short
+          time.
         </LI>
         <LI>
-          <Strong>Secondary signal binding.</Strong> Tie the phone number to device ID, IP, or
-          payment method before granting account privileges — OTP alone is easy to spoof.
+          <Strong>A second check for sensitive actions.</Strong> Do not rely on one SMS code alone.
         </LI>
       </OL>
 
       <BlogFigure
         src="/blog/blocking-these-numbers-as-a-business.webp"
-        alt="Diagram showing three defences businesses can use to block receive-SMS-online numbers — number-type classification, velocity checks, and secondary signal binding."
-        caption="Number-type classification is the first line of defence; velocity checks and secondary binding close the gap for numbers that slip through."
+        alt="Flowchart for screening a new sign-up number: check whether it is virtual, whether it has been used for many sign-ups, and whether it passes a second check."
+        caption="One possible screening flow. Adjust it to your own risks, and give genuine users a way to appeal."
       />
 
       <H2 id="faq">FAQ</H2>
       <BlogFaq>
         <BlogFaqItem q={"Is receive-SMS-online illegal in India?"}>
-          The service itself isn&apos;t illegal, but using it to impersonate someone, commit fraud,
-          or violate a service&apos;s terms of use is. For personal-privacy uses on services that
-          don&apos;t prohibit it, you&apos;re fine.
+        {"It depends on how it is used. Using a number to impersonate someone or to commit fraud can break the law, and using a shared number can also break an app's terms. Check those terms first. This is general information, not legal advice."}
         </BlogFaqItem>
         <BlogFaqItem q={"Can I use a receive-SMS number for Aadhaar OTP?"}>
-          No. Aadhaar OTP is tied to the mobile number linked to your Aadhaar record. Using any
-          other number is fraud and a criminal offence.
+        {"No. Aadhaar OTPs go to the mobile number linked to your Aadhaar record, so a different number will not receive them."}
         </BlogFaqItem>
         <BlogFaqItem q={"Why do some services still let me sign up with a shared number?"}>
-          Because detecting them is imperfect. Many services don&apos;t invest heavily in
-          number-reputation checks, especially smaller apps. That doesn&apos;t mean they approve —
-          they&apos;ll ban you later if they find out.
+        {"Not every service detects shared numbers. That does not mean it allows them, and an account may be restricted later."}
         </BlogFaqItem>
         <BlogFaqItem q={"Are there privacy-safe paid alternatives?"}>
-          Yes. Signal (a secondary number), Google Voice (not India), JIO Number, Vi eSIM secondary
-          lines, and iPlum all give you a real, private-to-you number that&apos;s safer than a
-          public receive-SMS inbox and doesn&apos;t violate ToS.
+        {"The safest choice is a number that only you control, such as a second SIM or eSIM from a mobile operator. Before paying for a virtual number service, check that it offers an Indian number, can receive the codes you need and allows your intended use."}
         </BlogFaqItem>
       </BlogFaq>
 
-      <Blockquote cite="A product security engineer we spoke to">
-        The rule is simple: if you&apos;d be upset if your phone number got shared with strangers,
-        don&apos;t use a public receive-SMS service. That includes anything you want to log back
-        into later.
-      </Blockquote>
-
       <Callout variant="tip" title="Building OTP flows?">
-        If you&apos;re integrating OTP SMS into your product, SMSLocal OTP SMS handles DLT
-        registration, delivery guarantees, and number-type detection
-        out-of-the-box — so you can block virtual numbers before they cost you. See the{" "}
-        <A href="/developers/api-docs/">API reference</A> for the integration.
+        See <A href="/products/otp-sms/">SMSLocal OTP SMS</A> and the{" "}
+        <A href="/developers/api-docs/">API reference</A>.
       </Callout>
+
+      <P>Last reviewed on 30 November 2026. This is general information, not legal advice.</P>
     </>
   )
 }

@@ -1,46 +1,26 @@
 "use client"
 
 /**
- * SmsLocalForm — the in-page widget that drops into the hero banner of
- * /resources/tools/free-sms-without-registration as the equivalent of the
- * legacy [sms_local_form] WordPress shortcode.
+ * SmsLocalForm — the contact form in the hero of
+ * /resources/tools/free-sms-without-registration.
  *
- * Behaviour:
- *  - Two pre-approved, non-editable SMSLocal-branded templates (Welcome,
- *    Sample OTP). The visitor picks ONE — they cannot edit the body.
- *  - Recipient phone is the only free-text input besides the captcha.
- *  - HMAC-signed math captcha fetched from /api/tools/free-sms/captcha.
- *  - On submit POSTs /api/tools/free-sms/send which enforces:
- *      • 5 messages per IP per 7 days
- *      • 2 messages per recipient phone per 7 days
- *    Block responses (429) are rendered inline with a clear explanation
- *    and a friendly "try again in N days" countdown.
- *
- * Why not a real send? Unregistered SMS is illegal in India under TRAI's
- * DLT framework. After a successful submission we redirect to /signup so
- * the visitor can start their trial and dispatch the same
- * pre-approved template from a registered Principal Entity.
+ * It does NOT send an SMS, and must never say or suggest that it does. The
+ * visitor enters their own mobile number and, only after ticking the consent
+ * box, the number is emailed to the team (see /api/tools/free-sms/send).
+ * The number is never put in a page address.
  */
 
-import { useEffect, useId, useMemo, useState } from "react"
-import { useRouter } from "next/navigation"
+import { useEffect, useId, useState } from "react"
+import Link from "next/link"
 import {
   ArrowRight,
   CheckCircle2,
-  ChevronDown,
-  Lock,
+  Info,
   Loader2,
   MessageSquare,
   RefreshCw,
-  ShieldCheck,
-  Sparkles,
   Timer,
 } from "lucide-react"
-import {
-  DEFAULT_FREE_SMS_TEMPLATE,
-  FREE_SMS_TEMPLATES,
-  type FreeSmsTemplateId,
-} from "@/lib/free-sms/templates"
 
 const E164_IN = /^[6-9]\d{9}$/
 
@@ -52,12 +32,8 @@ type SendResponse = {
   source?: "ip" | "phone"
   retryAfterHuman?: string
   retryAfterSeconds?: number
-  template?: { id: string; label: string; body: string }
-  delivery?: { to: string; maskedTo: string }
-  quotas?: {
-    ip?: { remaining: number; limit: number; windowDays: number }
-    phone?: { remaining: number; limit: number; windowDays: number }
-  }
+  smsSent?: boolean
+  notified?: boolean
 }
 
 type CaptchaState = {
@@ -68,15 +44,10 @@ type CaptchaState = {
 }
 
 export function SmsLocalForm() {
-  const router = useRouter()
   const phoneId = useId()
   const captchaId = useId()
-  const tplGroup = useId()
 
   const [phone, setPhone] = useState("")
-  const [templateId, setTemplateId] = useState<FreeSmsTemplateId>(
-    DEFAULT_FREE_SMS_TEMPLATE.id,
-  )
   const [captcha, setCaptcha] = useState<CaptchaState>({
     question: "",
     token: "",
@@ -84,7 +55,7 @@ export function SmsLocalForm() {
     error: null,
   })
   const [captchaAnswer, setCaptchaAnswer] = useState("")
-  const [agree, setAgree] = useState(true)
+  const [agree, setAgree] = useState(false)
   const [stage, setStage] = useState<"form" | "submitting" | "sent" | "blocked">(
     "form",
   )
@@ -94,14 +65,7 @@ export function SmsLocalForm() {
     retryAfterHuman: string
     message: string
   } | null>(null)
-  const [quotas, setQuotas] = useState<SendResponse["quotas"] | null>(null)
-
-  const selectedTemplate = useMemo(
-    () =>
-      FREE_SMS_TEMPLATES.find((t) => t.id === templateId) ??
-      DEFAULT_FREE_SMS_TEMPLATE,
-    [templateId],
-  )
+  const [notified, setNotified] = useState(false)
 
   const phoneClean = phone.replace(/\D/g, "").slice(-10)
   const phoneValid = E164_IN.test(phoneClean)
@@ -159,7 +123,7 @@ export function SmsLocalForm() {
       return
     }
     if (!agree) {
-      setError("Please confirm you agree to the terms.")
+      setError("Tick the box to let us contact you on this number.")
       return
     }
     if (!captcha.token) {
@@ -174,7 +138,7 @@ export function SmsLocalForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           phone: phoneClean,
-          templateId,
+          consent: agree,
           captchaToken: captcha.token,
           captchaAnswer,
         }),
@@ -192,7 +156,7 @@ export function SmsLocalForm() {
       }
 
       if (!res.ok || !data.ok) {
-        const msg = data.message ?? "Could not send the message. Please try again."
+        const msg = data.message ?? "Could not submit your number. Please try again."
         setError(msg)
         // Re-issue captcha so a wrong answer doesn't trap the user.
         await loadCaptcha()
@@ -200,17 +164,8 @@ export function SmsLocalForm() {
         return
       }
 
-      setQuotas(data.quotas ?? null)
+      setNotified(data.notified === true)
       setStage("sent")
-
-      // After 1.2s redirect to signup with template prefilled so the user
-      // can complete the actual SMS dispatch from a registered sender.
-      const params = new URLSearchParams({
-        phone: `91${phoneClean}`,
-        templateId,
-        from: "free-sms-tool",
-      })
-      setTimeout(() => router.push(`/signup?${params.toString()}`), 1200)
     } catch (err) {
       console.log("[v0] free-sms submit failed", err)
       setError("Network error — please try again in a moment.")
@@ -233,8 +188,8 @@ export function SmsLocalForm() {
           <div className="min-w-0">
             <h3 className="text-[16px] font-semibold tracking-tight text-foreground">
               {blockInfo.source === "ip"
-                ? "This network has reached its free-SMS limit"
-                : "This mobile number has reached its free-SMS limit"}
+                ? "This network has reached the form limit"
+                : "This number was already submitted"}
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
               {blockInfo.message}
@@ -244,14 +199,13 @@ export function SmsLocalForm() {
               Unblocks in {blockInfo.retryAfterHuman}
             </div>
             <div className="mt-4 flex flex-wrap gap-2">
-              <button
-                type="button"
-                onClick={() => router.push("/signup?from=free-sms-blocked")}
+              <Link
+                href="/company/contact/"
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-[12.5px] font-semibold text-primary-foreground shadow-md shadow-primary/25 hover:brightness-110"
               >
-                Sign up for unlimited sends
+                Contact our team
                 <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+              </Link>
               <button
                 type="button"
                 onClick={() => {
@@ -270,42 +224,44 @@ export function SmsLocalForm() {
     )
   }
 
-  /* ───────────────── Sent state ───────────────── */
+  /* ───────────────── Submitted state ───────────────── */
   if (stage === "sent") {
     return (
       <aside
         aria-live="polite"
-        className="relative overflow-hidden rounded-2xl border border-emerald-300/30 bg-white/95 p-7 shadow-2xl shadow-black/30 backdrop-blur"
+        className="relative overflow-hidden rounded-2xl border border-emerald-300/30 bg-white/95 p-7 text-foreground shadow-2xl shadow-black/30 backdrop-blur"
       >
         <div className="flex items-start gap-4">
           <div className="flex h-11 w-11 flex-none items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-600 ring-1 ring-emerald-500/30">
-            <CheckCircle2 className="h-6 w-6" />
+            {notified ? <CheckCircle2 className="h-6 w-6" /> : <Info className="h-6 w-6" />}
           </div>
           <div className="min-w-0">
             <h3 className="text-[16px] font-semibold tracking-tight text-foreground">
-              Message queued — sign up to send it.
+              {notified
+                ? "Our team has your number."
+                : "We could not pass your number to our team."}
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
-              We&apos;ll take you to signup with the template saved. Verify
-              your email and the SMS lands on{" "}
-              <span className="font-mono text-foreground">
-                +91 {phoneClean.slice(0, 5)} {phoneClean.slice(5)}
-              </span>{" "}
-              within seconds.
+              No SMS has been sent.{" "}
+              {notified
+                ? "To send messages you need an SMSLocal account."
+                : "Please use the contact page, or create an account."}
             </p>
-            {quotas?.ip ? (
-              <p className="mt-3 text-[11.5px] text-muted-foreground">
-                Free-tool quota remaining for your network:{" "}
-                <span className="font-semibold text-foreground">
-                  {quotas.ip.remaining}/{quotas.ip.limit}
-                </span>{" "}
-                in the next 7 days.
-              </p>
-            ) : null}
-            <p className="mt-3 inline-flex items-center gap-1.5 text-[12px] font-semibold text-primary">
-              <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              Redirecting to signup…
-            </p>
+            <div className="mt-4 flex flex-wrap gap-2">
+              <Link
+                href="/signup/"
+                className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-primary px-4 text-[12.5px] font-semibold text-primary-foreground shadow-md shadow-primary/25 hover:brightness-110"
+              >
+                Create an account
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+              <Link
+                href="/company/contact/"
+                className="inline-flex h-9 items-center rounded-lg border border-foreground/15 bg-background px-4 text-[12.5px] font-medium hover:bg-foreground/5"
+              >
+                Contact page
+              </Link>
+            </div>
           </div>
         </div>
       </aside>
@@ -325,80 +281,27 @@ export function SmsLocalForm() {
       />
 
       {/* Header */}
-      <header className="flex items-center justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15">
-            <MessageSquare className="h-[18px] w-[18px]" aria-hidden />
-          </div>
-          <div>
-            <p className="text-[14px] font-semibold leading-none tracking-tight">
-              Send a free SMS
-            </p>
-            <p className="mt-1 text-[11.5px] text-muted-foreground">
-              Pick a template &amp; recipient — start with an email signup
-            </p>
-          </div>
+      <header className="flex items-center gap-2.5">
+        <div className="flex h-9 w-9 flex-none items-center justify-center rounded-lg bg-primary/10 text-primary ring-1 ring-primary/15">
+          <MessageSquare className="h-[18px] w-[18px]" aria-hidden />
         </div>
-        <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-2.5 py-1 text-[10.5px] font-semibold uppercase tracking-[0.12em] text-emerald-700 ring-1 ring-emerald-500/25">
-          <Sparkles className="h-3 w-3" />
-          Trial
-        </span>
-      </header>
-
-      {/* Template picker — dropdown + locked preview */}
-      <div className="mt-5 space-y-1.5">
-        <label
-          htmlFor={tplGroup}
-          className="inline-flex items-center gap-1.5 text-[12px] font-medium text-foreground/85"
-        >
-          <Lock className="h-3 w-3 text-muted-foreground" aria-hidden />
-          Pre-approved template (DLT-compliant, not editable)
-        </label>
-
-        <div className="relative">
-          <select
-            id={tplGroup}
-            value={templateId}
-            onChange={(e) => setTemplateId(e.target.value as FreeSmsTemplateId)}
-            className="w-full appearance-none rounded-lg border border-foreground/15 bg-background px-3 py-2.5 pr-9 text-[13.5px] text-foreground outline-none transition focus:border-primary/60 focus:ring-2 focus:ring-primary/15"
-          >
-            {FREE_SMS_TEMPLATES.map((t) => (
-              <option key={t.id} value={t.id}>
-                {t.label} — {t.category}
-              </option>
-            ))}
-          </select>
-          <ChevronDown
-            className="pointer-events-none absolute right-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
-            aria-hidden
-          />
-        </div>
-
-        {/* Locked body preview — visually reinforces "you cannot edit this" */}
-        <div
-          aria-live="polite"
-          className="rounded-lg border border-dashed border-foreground/15 bg-foreground/[0.03] p-3"
-        >
-          <div className="mb-1.5 flex items-center justify-between">
-            <span
-              className={`rounded-full px-2 py-0.5 text-[9.5px] font-semibold uppercase tracking-[0.1em] ${
-                selectedTemplate.category === "Transactional"
-                  ? "bg-sky-500/10 text-sky-700 ring-1 ring-sky-500/20"
-                  : "bg-emerald-500/10 text-emerald-700 ring-1 ring-emerald-500/20"
-              }`}
-            >
-              {selectedTemplate.category}
-            </span>
-            <span className="inline-flex items-center gap-1 text-[10.5px] text-muted-foreground">
-              <Lock className="h-3 w-3" aria-hidden />
-              Locked
-            </span>
-          </div>
-          <p className="text-[12.5px] leading-relaxed text-foreground/85">
-            {selectedTemplate.body}
+        <div>
+          <p className="text-[14px] font-semibold leading-tight tracking-tight">
+            Ask about sending SMS
+          </p>
+          <p className="mt-1 text-[11.5px] text-muted-foreground">
+            Leave your number and our team can contact you
           </p>
         </div>
-      </div>
+      </header>
+
+      <p className="mt-4 flex items-start gap-2 rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-[12.5px] leading-relaxed text-foreground/85">
+        <Info className="mt-0.5 h-4 w-4 flex-none text-amber-700" aria-hidden />
+        <span>
+          <strong>This form does not send an SMS.</strong> It only passes your
+          number to the SMSLocal team.
+        </span>
+      </p>
 
       {/* Phone */}
       <div className="mt-4 space-y-1.5">
@@ -406,7 +309,7 @@ export function SmsLocalForm() {
           htmlFor={phoneId}
           className="block text-[12px] font-medium text-foreground/85"
         >
-          Recipient mobile number
+          Your mobile number
         </label>
         <div className="flex items-stretch overflow-hidden rounded-lg border border-foreground/15 bg-background focus-within:border-primary/60 focus-within:ring-2 focus-within:ring-primary/15">
           <span className="flex select-none items-center gap-1 border-r border-foreground/10 bg-foreground/[0.04] px-3 text-[13px] font-medium text-muted-foreground">
@@ -431,9 +334,6 @@ export function SmsLocalForm() {
             Use a 10-digit Indian mobile starting with 6, 7, 8 or 9.
           </p>
         ) : null}
-        <p className="text-[11px] text-muted-foreground">
-          Each recipient can receive only 2 free messages per 7-day window.
-        </p>
       </div>
 
       {/* Captcha + submit */}
@@ -492,11 +392,11 @@ export function SmsLocalForm() {
           {stage === "submitting" ? (
             <>
               <Loader2 className="h-3.5 w-3.5 animate-spin" />
-              Sending…
+              Submitting…
             </>
           ) : (
             <>
-              Send free SMS
+              Send my number
               <ArrowRight className="h-3.5 w-3.5" />
             </>
           )}
@@ -511,9 +411,11 @@ export function SmsLocalForm() {
           className="mt-0.5 h-3.5 w-3.5 rounded border-foreground/25 text-primary focus:ring-primary"
         />
         <span>
-          I confirm the recipient has consented and I&apos;ll comply with TRAI
-          DLT rules. SMSLocal sends from a registered Principal Entity using
-          the template shown above (no edits possible).
+          This is my own number, and SMSLocal may contact me on it. See the{" "}
+          <Link href="/legal/privacy/" className="underline underline-offset-2 hover:text-foreground">
+            privacy policy
+          </Link>
+          .
         </span>
       </label>
 
@@ -526,15 +428,6 @@ export function SmsLocalForm() {
         </p>
       ) : null}
 
-      <footer className="mt-4 flex items-center justify-between gap-3 border-t border-foreground/10 pt-3 text-[11px] text-muted-foreground">
-        <span className="inline-flex items-center gap-1.5">
-          <ShieldCheck className="h-3.5 w-3.5 text-emerald-600" />
-          DLT-compliant · TLS encrypted
-        </span>
-        <span className="hidden sm:inline">
-          5 sends / IP / 7 days · 2 sends / number / 7 days
-        </span>
-      </footer>
     </form>
   )
 }

@@ -1,7 +1,5 @@
-"use client"
-
-import { Children, isValidElement, useState, type ReactNode } from "react"
-import { ChevronDown } from "lucide-react"
+import { Children, isValidElement, type ReactNode } from "react"
+import { BlogFaqAccordion } from "@/components/blog/blog-faq-accordion"
 
 type FaqEntry = { q: ReactNode; a: ReactNode }
 type ItemProps = { q: ReactNode; children: ReactNode }
@@ -19,11 +17,25 @@ export function BlogFaqItem(_props: ItemProps): null {
   return null
 }
 
+/** The words a reader sees inside a question or answer, as plain text. */
+function plainText(node: ReactNode): string {
+  if (typeof node === "string" || typeof node === "number") return String(node)
+  if (Array.isArray(node)) return node.map(plainText).join("")
+  if (isValidElement<{ children?: ReactNode }>(node)) return plainText(node.props.children)
+  return ""
+}
+
+const clean = (node: ReactNode) => plainText(node).replace(/\s+/g, " ").trim()
+
 /**
  * Accordion FAQ for blog posts — same open/close interaction as the home
  * page's FaqSection (components/landing/faq-section.tsx), sized to sit
  * inside the article column. Accepts either an `items` array or a set of
  * <BlogFaqItem> children.
+ *
+ * This is the only FAQ list an article has: the FAQPage structured data for
+ * search engines is built from the same entries, so the two cannot differ.
+ * Do not add a second FAQ list anywhere else.
  */
 export function BlogFaq({ items, children }: { items?: FaqEntry[]; children?: ReactNode }) {
   const entries: FaqEntry[] =
@@ -35,35 +47,23 @@ export function BlogFaq({ items, children }: { items?: FaqEntry[]; children?: Re
         return { q: p.q, a: p.children }
       })
 
-  const [open, setOpen] = useState<number | null>(0)
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: entries.map((e) => ({
+      "@type": "Question",
+      name: clean(e.q),
+      acceptedAnswer: { "@type": "Answer", text: clean(e.a) },
+    })),
+  }
 
   return (
-    <div className="mt-6 divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card">
-      {entries.map((it, i) => {
-        const on = open === i
-        return (
-          <div key={i}>
-            <button
-              type="button"
-              onClick={() => setOpen(on ? null : i)}
-              aria-expanded={on}
-              className="flex w-full items-center justify-between gap-4 px-5 py-4 text-left transition hover:bg-secondary/40"
-            >
-              <span className="text-[15px] font-semibold text-foreground">{it.q}</span>
-              <ChevronDown
-                className={`h-5 w-5 shrink-0 text-primary transition-transform duration-300 ${on ? "rotate-180" : ""}`}
-              />
-            </button>
-            <div
-              className={`grid transition-all duration-300 ease-out ${on ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"}`}
-            >
-              <div className="overflow-hidden">
-                <div className="px-5 pb-4 text-[14.5px] leading-relaxed text-muted-foreground">{it.a}</div>
-              </div>
-            </div>
-          </div>
-        )
-      })}
-    </div>
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData).replace(/</g, "\\u003c") }}
+      />
+      <BlogFaqAccordion entries={entries} />
+    </>
   )
 }

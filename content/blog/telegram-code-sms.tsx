@@ -290,32 +290,23 @@ export default function TelegramCodeSmsPost() {
 
       <BlogFaq>
         <BlogFaqItem q={"How long does the Telegram verification code take to arrive in India?"}>
-        Usually 10–30 seconds. If it hasn&apos;t arrived in 90 seconds, use the &ldquo;Call
-        me&rdquo; option — the voice call is more reliable than SMS for Telegram in India.
+        {"Delivery time varies with your network and operator. If the code does not arrive, check the number you entered and your signal, then use the resend or call option if Telegram shows one. Telegram says call codes may not be available with some carriers, or may need Two-Step Verification."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"I got the code on another device but I don't have that device with me"}>
-        The code sent to your other Telegram session is a notification inside the app, not an SMS.
-        You need to log in on the other device temporarily to retrieve it, or wait 60 seconds for
-        the SMS fallback option to appear and then use &ldquo;Call me instead.&rdquo;
+        {"A code sent to another Telegram session arrives inside the app, not by SMS. Use that device if you can. If you cannot, check which other sign-in options Telegram offers on the screen."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Can I use a virtual number or VoIP number for Telegram?"}>
-        Telegram actively blocks known VoIP number ranges for registration and verification. Real
-        Indian mobile numbers (starting with 6, 7, 8, or 9 on Jio, Airtel, Vi, or BSNL) work
-        reliably. Virtual numbers from apps like TextNow frequently fail.
+        {"A virtual or VoIP number may not work with Telegram. A number on your own SIM is the safer choice, because you may need it again to sign in. Do not use a shared public number: other people can read its codes."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"The code expired before I could enter it — what now?"}>
-        Telegram verification codes expire after 5 minutes. If the code expired, tap
-        &ldquo;Resend code&rdquo; on the verification screen to request a new one. A 60-second
-        cooldown applies between resend attempts.
+        {"Request a new code from the verification screen, then enter the newest code you receive."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Does Telegram use the same number for OTP every time?"}>
-        No. Telegram uses different sender numbers and routes across different sessions, regions,
-        and operators. The code may arrive from different international numbers on different
-        occasions — this is normal. Do not block the sender number after receiving a code.
+        {"Not necessarily. Codes can arrive from different sender names or numbers. Never share a login code with anyone, whoever asks for it."}
         </BlogFaqItem>
       </BlogFaq>
 

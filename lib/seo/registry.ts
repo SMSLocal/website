@@ -1190,9 +1190,9 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/resources/tools": {
-    title: "Free SMS Tools for India — Send a Test SMS",
+    title: "SMS Tools and Guides for India",
     description:
-      "Free SMS tools for Indian businesses — send a test SMS, read the legal alternatives to SMS bombing, and check SMS character and segment limits.",
+      "SMS resources for India: the facts on free SMS without registration, the law on SMS bombing, and how SMS character and segment limits work.",
     focusKeyword: "free SMS tools India",
     keywords: [
       "free SMS tools",
@@ -1204,19 +1204,16 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/resources/tools/free-sms-without-registration": {
-    title: "Free SMS Without Registration — No Sign-Up Needed",
+    title: "Free SMS Without Registration in India: The Facts",
     description:
-      "Free SMS without registration — send to Indian numbers, pay-as-you-go from ₹0.1050, and no credit card. DLT-compliant, live in minutes.",
+      "This page does not send SMS. Learn why we offer no open no-registration sender in India, how to send a personal text, and what business SMS needs.",
     focusKeyword: "free SMS without registration",
     keywords: [
       "free SMS without registration",
       "send free SMS online",
       "free SMS India",
-      "free bulk SMS",
       "send SMS without sign up",
-      "free SMS no credit card",
-      "free SMS sender online",
-      "trial SMS India",
+      "DLT registration SMS",
     ],
   },
   "/resources/tools/sms-bomber": {

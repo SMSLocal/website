@@ -26,11 +26,11 @@ const TOOLS = [
   {
     slug: "free-sms-without-registration",
     title: "Free SMS without registration",
-    tagline: "Send your first SMS in minutes.",
+    tagline: "What is really possible, and what to do instead.",
     description:
-      "Sign up with email only, no card, no commitment, and send your first Indian SMS in minutes on a DLT-compliant, TRAI-approved route.",
+      "How to send a personal text, and what a business needs before sending SMS in India. This page does not send SMS.",
     icon: MessageSquare,
-    tag: "Popular",
+    tag: "Guide",
     tagTone: "emerald" as const,
   },
   {
@@ -95,9 +95,8 @@ export default function ToolsIndexPage() {
             Free SMS tools — built the right way.
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-pretty text-[15px] leading-relaxed text-white/75 sm:text-base">
-            Utilities for anyone sending SMS in India. Everything here runs on
-            DLT-compliant, TRAI-approved infrastructure — so what you send actually
-            lands, and what you learn actually applies.
+            Plain guides for anyone sending SMS in India: what is possible, what
+            the rules are, and how message length works.
           </p>
         </div>
       </section>

@@ -131,11 +131,11 @@ export default function SendSmsOnlinePost() {
       <Callout variant="tip" title="Our take">
         <A href="/products/bulk-sms/">SMSLocal Bulk SMS</A> is our web-to-SMS product, built for
         exactly this use case. DLT onboarding, NCPR scrub, scheduling, and DLR are all
-        out-of-the-box. If you just want to{" "}
+        out-of-the-box. If you are looking for{" "}
         <A href="/resources/tools/free-sms-without-registration/">
-          send free SMS without registration
-        </A>{" "}
-        to test the waters, we have a trial to start. For personal sending from a browser
+          free SMS without registration
+        </A>
+        , read what is really possible first; that page does not send SMS. For personal sending from a browser
         using your own SIM, see our{" "}
         <A href="/blog/free-sms/">guide to free SMS in India</A> — operator portals like MyJio
         and Airtel Thanks let you send from your real number at no cost.
@@ -281,10 +281,7 @@ export default function SendSmsOnlinePost() {
       <H2 id="faq">FAQ</H2>
       <BlogFaq>
         <BlogFaqItem q={"Can I send SMS online for free?"}>
-        Some platforms offer a trial (SMSLocal does too), which is
-        enough for a few hundred test messages. Beyond that, expect ₹0.10–0.40 per SMS depending
-        on volume and route. Any &quot;totally free&quot; service for ongoing use is either
-        running illegally without DLT, or is going to sell your data.
+        {"Some platforms offer a trial. For regular use, expect to pay per message, and check each provider's current terms. Be careful with services that promise unlimited free business SMS, and read how they use your data."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Do I need a separate account for each sender ID?"}>
@@ -299,15 +296,11 @@ export default function SendSmsOnlinePost() {
         </BlogFaqItem>
 
         <BlogFaqItem q={"How fast is online SMS delivery?"}>
-        For transactional messages, expect sub-second carrier delivery (the time the recipient
-        actually sees it depends on their phone/network). For promotional at scale, the batch
-        clears within a few minutes to an hour depending on volume and your send rate.
+        {"It depends on the operator, the route and the recipient's phone and network. Large campaigns take longer than a single message. Use delivery reports to see how your own messages perform."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"What's the difference between SMS API and email API?"}>
-        Same architecture, different channel. SMS APIs dispatch via telecom carriers; email APIs
-        dispatch via SMTP. In India, SMS has DLT + NCPR requirements that email doesn&apos;t, so
-        SMS onboarding is more paperwork-heavy but delivery rates are higher.
+        {"They work in a similar way, but SMS goes through telecom operators and email goes through mail servers. In India, business SMS also has DLT registration and customer preference rules, so setting it up takes more paperwork than email."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Can I send SMS in Hindi or regional languages?"}>

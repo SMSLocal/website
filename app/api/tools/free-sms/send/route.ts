@@ -1,11 +1,6 @@
 import { NextResponse } from "next/server"
 import { isCaptchaConfigured, verifyCaptcha } from "@/lib/seo/captcha"
 import {
-  DEFAULT_FREE_SMS_TEMPLATE,
-  type FreeSmsTemplateId,
-  getFreeSmsTemplate,
-} from "@/lib/free-sms/templates"
-import {
   checkLimit,
   getClientIdentifier,
   isRateLimitConfigured,
@@ -14,33 +9,25 @@ import { htmlTable, sendMail, textBlock } from "@/lib/email/mailer"
 
 /**
  * POST /api/tools/free-sms/send
- *   body: { phone: "9876543210", templateId: "welcome" | "otp-sample",
- *           captchaToken, captchaAnswer }
+ *   body: { phone: "9876543210", consent: true, captchaToken, captchaAnswer }
  *
- * Defence layers, in order:
+ * This route does NOT send an SMS. It is a contact request: after the checks
+ * below, the visitor's number is emailed to the team. The response says whether
+ * that email went out (`notified`), so the page never claims more than happened.
+ *
+ * Checks, in order:
  *   1. Captcha verification (HMAC-signed, 5-min TTL).
  *   2. Phone format validation (10-digit Indian mobile).
- *   3. Per-IP rolling cap — 5 sends per 7 days. Once tripped, the IP is
- *      effectively blocked from the tool until the oldest send falls out
- *      of the 7-day window.
- *   4. Per-recipient-phone rolling cap — 2 sends per 7 days, same logic.
- *
- * Both caps are enforced via Upstash sliding-window limiters, so "block for
- * 7 days" reads naturally as "this IP / phone has hit its cap; the next
- * send is allowed when one of its previous sends ages past the 7-day mark".
- *
- * On success this route does NOT actually dispatch SMS through a gateway:
- * unregistered SMS is illegal in India under TRAI DLT, so the tool records
- * the intent, returns success, and the page redirects the visitor to /signup
- * to complete the send from a registered Principal Entity. The rate limits
- * still apply so abusers can't spam the funnel.
+ *   3. The visitor ticked the consent box.
+ *   4. Per-IP rolling cap — 5 requests per 7 days.
+ *   5. Per-phone rolling cap — 2 requests per 7 days.
  */
 
 const E164_IN = /^[6-9]\d{9}$/
 
 type SendBody = {
   phone?: string
-  templateId?: FreeSmsTemplateId
+  consent?: boolean
   captchaToken?: string
   captchaAnswer?: string | number
 }
@@ -64,8 +51,8 @@ function blockedResponse(
 
   const message =
     source === "ip"
-      ? `This IP address has reached the free-SMS limit (5 messages per 7 days). Try again in ${friendly}, or sign up for a free account to send more.`
-      : `This mobile number has already received the maximum of 2 free messages in a 7-day window. Try again in ${friendly}, or sign up to send more.`
+      ? `This network has reached the limit of 5 requests in 7 days. Try again in ${friendly}, or contact our team.`
+      : `This number has already been submitted twice in 7 days. Try again in ${friendly}, or contact our team.`
 
   return NextResponse.json(
     {
@@ -143,10 +130,16 @@ export async function POST(req: Request) {
     )
   }
 
-  // 3) Template resolution. We ONLY accept the IDs of the pre-approved
-  //    templates — the body is not user-editable.
-  const template =
-    getFreeSmsTemplate(body.templateId) ?? DEFAULT_FREE_SMS_TEMPLATE
+  // 3) Consent: without it the number is not passed on.
+  if (body.consent !== true) {
+    return NextResponse.json(
+      {
+        error: "consent_required",
+        message: "Tick the box to let SMSLocal contact you on this number.",
+      },
+      { status: 400 },
+    )
+  }
 
   // 4) Per-IP cap
   const ip = getClientIdentifier(req)
@@ -163,57 +156,31 @@ export async function POST(req: Request) {
 
   // Audit log so /dev/security can show this (the rate-limiter already
   // tracks aggregates; this is just for the operator's terminal).
-  console.log("[v0] free-sms send", {
+  console.log("[v0] free-sms contact request", {
     ip,
     phone: `${phone.slice(0, 5)}xxxxx`,
-    template: template.id,
     ipRemaining: ipLimit.remaining,
     phoneRemaining: phoneLimit.remaining,
   })
 
-  // Notify the team — this tool is a lead source, not just a demo. Opt-out
-  // with FREE_SMS_NOTIFY="false" if the volume ever becomes noisy.
+  // Email the number to the team. FREE_SMS_NOTIFY="false" turns this off.
+  let notified = false
   if (process.env.FREE_SMS_NOTIFY !== "false") {
     const rows: [string, string | undefined][] = [
       ["Phone", `+91${phone}`],
-      ["Template", `${template.label} (${template.id})`],
+      ["Consent", "Visitor agreed to be contacted. No SMS was sent."],
       ["Source", "smslocal.in — /resources/tools/free-sms-without-registration/"],
     ]
     const mail = await sendMail({
-      subject: `Free-SMS tool lead — +91${phone}`,
+      subject: `Free SMS page: contact request from +91${phone}`,
       text: textBlock(rows),
       html: htmlTable(rows),
     })
+    notified = mail.ok === true && !mail.skipped
     if (!mail.ok && !mail.skipped) {
       console.error("[v0] free-sms notification failed", { error: mail.error })
     }
   }
 
-  // Hand back the recorded send + the (read-only) message body so the
-  // form can show exactly what would be delivered. The actual dispatch
-  // happens after signup from a DLT-registered sender.
-  return NextResponse.json({
-    ok: true,
-    template: {
-      id: template.id,
-      label: template.label,
-      body: template.body,
-    },
-    delivery: {
-      to: `+91${phone}`,
-      maskedTo: `+91 ${phone.slice(0, 5)} xxxxx`,
-    },
-    quotas: {
-      ip: {
-        remaining: Math.max(0, ipLimit.remaining),
-        limit: ipLimit.limit,
-        windowDays: 7,
-      },
-      phone: {
-        remaining: Math.max(0, phoneLimit.remaining),
-        limit: phoneLimit.limit,
-        windowDays: 7,
-      },
-    },
-  })
+  return NextResponse.json({ ok: true, smsSent: false, notified })
 }

@@ -529,7 +529,7 @@ export const RELATED_CONTENT: Record<string, RelatedContent> = {
     eyebrow: "Related reading",
     title: "For a few SMS or a few million.",
     subtitle:
-      "Free tools cover a handful of sends. Our paid plans include the DLT onboarding you'll need to scale.",
+      "If you need to send business SMS, start with these.",
     groups: [
       products("bulkSms", "otp", "quickSms"),
       {

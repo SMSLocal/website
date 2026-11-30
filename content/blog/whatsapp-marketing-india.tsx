@@ -390,12 +390,7 @@ export default function WhatsappMarketingIndiaPost() {
       </BlogFaqItem>
 
       <BlogFaqItem q={"Do I need DLT registration for WhatsApp marketing in India?"}>
-        No. DLT registration is a TRAI requirement for SMS, not WhatsApp. WhatsApp is governed by
-        Meta&apos;s own Business Policy — you don&apos;t need a DLT sender ID, header, or
-        template. You do need explicit opt-in consent, a verified WhatsApp Business Account, and
-        approved templates. If you run SMS alongside WhatsApp, read our{" "}
-        <A href="/blog/dlt-registration-guide/">DLT registration guide</A> for the SMS compliance
-        side.
+        {"No. DLT registration is a TRAI requirement for SMS, not for WhatsApp. WhatsApp follows Meta's own business policy. You need each customer's opt-in, a business account on the WhatsApp Business Platform, and approved templates for messages outside the 24-hour customer service window. If you also send SMS, read our "}<A href="/blog/dlt-registration-guide/">DLT registration guide</A>{"."}
       </BlogFaqItem>
 
       <BlogFaqItem q={"How is WhatsApp marketing different from bulk WhatsApp messaging?"}>
@@ -408,18 +403,11 @@ export default function WhatsappMarketingIndiaPost() {
       </BlogFaqItem>
 
       <BlogFaqItem q={"Can WhatsApp marketing work for B2B?"}>
-        Yes — often better than B2C, because B2B buyers are more likely to answer a relevant
-        WhatsApp message than an email buried in their inbox. CTWA ads on LinkedIn or Google,
-        paired with an AI that qualifies the lead, are a surprisingly strong top-of-funnel for
-        complex sales cycles.
+        {"It can, with contacts who have opted in. Click-to-WhatsApp ads run on Facebook and Instagram. Do not send marketing messages to business prospects who have not agreed to hear from you."}
       </BlogFaqItem>
 
       <BlogFaqItem q={"What's the difference between the WhatsApp Business App and the API?"}>
-        The Business App is a free app for very small businesses — one user, no broadcasting, no
-        API, a cap of a few hundred conversations. The <A href="/products/whatsapp-business-api/">
-        WhatsApp Business API</A> (via a BSP) is for businesses that need bulk sending, multiple
-        agents on one inbox, automated replies, and CRM integration. If you&apos;re doing
-        marketing, you need the API.
+        {"The Business App is a free app aimed at small businesses, with limited broadcast features. The WhatsApp Business API, usually used through a provider, is for sending templates at scale, shared team inboxes, automation and CRM integration."}
       </BlogFaqItem>
       </BlogFaq>
 

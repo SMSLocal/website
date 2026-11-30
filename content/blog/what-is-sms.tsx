@@ -296,34 +296,19 @@ export default function WhatIsSmsPost() {
         </BlogFaqItem>
 
         <BlogFaqItem q={"What is the difference between SMS and MMS?"}>
-          MMS (Multimedia Messaging Service) extends SMS to allow images, audio, and short video
-          clips. MMS requires a data connection and is significantly more expensive than SMS. In
-          India, MMS is rarely used for business messaging — WhatsApp Business API serves the same
-          purpose at better cost with richer features.
+        {"SMS sends text. MMS (Multimedia Messaging Service) can also carry images, audio and short video. MMS needs mobile data and is usually charged separately. For richer business messages in India, look at WhatsApp or RCS."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Can I send SMS from a computer?"}>
-          Yes — through a web-to-SMS platform or SMS API. You write the message in a browser
-          dashboard or integrate via API, and the platform routes it through operator connectivity to
-          the recipient's handset. See our guide on{" "}
-          <A href="/blog/send-sms-online/">how to send SMS online</A> for a comparison of the four
-          main approaches.
+        {"Yes. To text from your own number, use an option such as Google Messages for web. Businesses can use a web-to-SMS platform or an SMS API. See our guide on "}<A href="/blog/send-sms-online/">how to send SMS online</A>{"."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Why does an SMS sometimes take hours to arrive?"}>
-          When the recipient's phone is off or out of coverage, the SMSC holds the message and
-          retries. The default validity period is 72 hours. If you need near-instant delivery
-          guarantees (for OTPs especially), use a platform with direct operator connectivity and
-          real-time delivery receipts rather than a reseller with aggregated routes.
+        {"If the recipient's phone is off or out of coverage, the network can hold the message and try again for a limited time. Network congestion can also cause delays. No SMS route can promise instant delivery."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Is SMS encrypted?"}>
-          SMS is encrypted between your handset and the cell tower (over-the-air encryption), but
-          messages are stored in plaintext on the operator's SMSC and can be accessed by the operator
-          and, under legal authority, by law enforcement. SMS is not end-to-end encrypted the way
-          WhatsApp or iMessage are. For sensitive personal communications, a dedicated encrypted
-          messaging app is more appropriate. For business OTPs and alerts, SMS's traceability and
-          reliability remain the industry standard.
+        {"Standard SMS is not end-to-end encrypted, and messages can be accessed within the mobile operator's systems. For sensitive conversations, use an end-to-end encrypted messaging app."}
         </BlogFaqItem>
       </BlogFaq>
 

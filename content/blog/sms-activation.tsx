@@ -1,9 +1,7 @@
 import {
   A,
-  Blockquote,
   BlogFigure,
   Callout,
-  FigureTable,
   H2,
   H3,
   InlineCode,
@@ -21,269 +19,231 @@ export default function SmsActivationPost() {
   return (
     <>
       <Lead>
-        If SMS has stopped working on your phone — messages won&apos;t send, OTPs don&apos;t
-        arrive, or you keep getting &quot;not activated on this device&quot; errors — the fix is
-        almost always simpler than it looks. This guide walks through every layer (device,
-        carrier, account) you need to check.
+        If your phone will not send or receive SMS, or codes are not arriving, work from the
+        simple checks to the harder ones. This guide covers your phone first, then your mobile
+        operator, then the sender.
       </Lead>
 
       <Callout variant="info" title="Start here">
-        In 9 out of 10 cases, SMS that stopped working is fixed by one of three things:
-        toggling airplane mode, setting the correct SMSC (Short Message Service Centre) number,
-        or asking your carrier to re-provision your account. Work through the checks below in
-        order.
+        Check your signal, restart the phone and try one ordinary SMS before you change any
+        settings. If your SIM is new or was just replaced, your operator may not have turned SMS
+        on yet.
       </Callout>
 
-      <H2 id="quick-fix">The 30-second fix to try first</H2>
+      <H2 id="quick-fix">Quick checks to try first</H2>
       <OL>
         <LI>
-          <Strong>Toggle airplane mode.</Strong> Turn it on, wait 10 seconds, turn it off. This
-          forces your phone to re-register with the carrier and fixes most SMS issues caused by
-          tower hand-offs.
+          <Strong>Toggle Airplane mode.</Strong> Turn it on, wait a few seconds and turn it off,
+          so the phone connects to the network again.
         </LI>
         <LI>
-          <Strong>Restart the phone.</Strong> Full reboot — not just screen-off. This clears any
-          stuck cellular state.
+          <Strong>Restart the phone.</Strong> Use a full restart, not only locking the screen.
         </LI>
         <LI>
-          <Strong>Send an SMS to yourself.</Strong> If it arrives within 30 seconds, SMS is
-          working. If it doesn&apos;t, proceed to the deeper checks below.
+          <Strong>Send a test SMS.</Strong> Send one to another phone you can see, and ask for a
+          reply. This tells you whether sending, receiving or both are failing.
         </LI>
       </OL>
+      <P>
+        <Strong>To check whether SMS is active on your number,</Strong> use that two-way test. If
+        it fails, look for your plan and service status in your operator&apos;s app, or ask its
+        customer care.
+      </P>
 
       <H2 id="device-level">Device-level checks</H2>
+      <P>Menu names differ between phone models and software versions.</P>
 
       <H3>iPhone</H3>
       <UL>
         <LI>
-          <Strong>Settings → Messages → Send &amp; Receive:</Strong> ensure your phone number
-          (not just email) is checked under &quot;You can be reached&quot;.
+          <Strong>Messages settings:</Strong> check that your phone number is selected for sending
+          and receiving.
         </LI>
         <LI>
-          <Strong>Settings → Messages → iMessage:</Strong> if iMessage is on but your SMS
-          isn&apos;t going through, toggle it off for a minute then back on. iMessage sometimes
-          intercepts what should be a normal SMS.
+          <Strong>iMessage:</Strong> if messages to other people behave oddly, turn iMessage off
+          and on again, then test.
         </LI>
         <LI>
-          <Strong>Settings → Cellular → SIM:</Strong> confirm your SIM is enabled and has the
-          right label (primary line).
-        </LI>
-        <LI>
-          <Strong>Settings → Cellular → Cellular Data Options → Voice &amp; Data:</Strong> make
-          sure it&apos;s set to 5G, LTE, or 4G. Some carriers (Vi especially) drop SMS when the
-          phone falls back to 2G.
+          <Strong>Mobile service settings:</Strong> check that the SIM or eSIM you want to use is
+          turned on.
         </LI>
       </UL>
 
       <H3>Android</H3>
       <UL>
         <LI>
-          <Strong>Settings → Apps → Messages → Permissions:</Strong> SMS permission must be
-          granted. Required on Android 12+ after certain updates.
+          <Strong>Default SMS app:</Strong> in your phone&apos;s app settings, check which app
+          handles SMS. You can compare <A href="/blog/best-sms-apps-for-android/">Android SMS apps</A>.
         </LI>
         <LI>
-          <Strong>Settings → Apps → Messages → Set as default app:</Strong> if you switched to
-          WhatsApp or <A href="/blog/best-sms-apps-for-android/">another messenger</A> as your
-          default, SMS may be disabled.
+          <Strong>Permissions:</Strong> check that your messaging app is allowed to send and read
+          SMS.
         </LI>
         <LI>
-          <Strong>Settings → Mobile Network → SIM:</Strong> confirm the SIM is enabled and check
-          the <Strong>APN settings</Strong> match your carrier&apos;s defaults (each operator has
-          specific APN values on their website).
+          <Strong>SIM:</Strong> check that the SIM is turned on, and on a dual-SIM phone that the
+          right SIM is chosen for SMS.
         </LI>
         <LI>
-          <Strong>Messages app → Settings → Advanced → Message Centre:</Strong> this is the SMSC
-          number and it must match your carrier. Wrong SMSC is the #1 Android SMS issue.
+          <Strong>Message centre (SMSC):</Strong> some phones show this number in the messaging
+          app or SIM settings. See below before changing it.
         </LI>
       </UL>
 
       <BlogFigure
         src="/blog/device-level-checks.webp"
-        alt="Hand holding an open empty smartphone SIM tray with a single nano-SIM card and a small metal ejector pin resting on a clean wooden desk in warm window light."
-        caption="Where the SMSC lives on most Android builds. A blank or wrong value here is a silent killer for outbound SMS."
+        alt="Checklist graphic of phone settings to check: Airplane mode, network type, access point names, message storage, default SMS app and SIM status."
+        caption="Phone settings worth checking before you contact your operator."
       />
 
-      <H2 id="smsc-numbers">Correct SMSC numbers for Indian carriers</H2>
+      <H2 id="smsc-numbers">The SMSC (message centre) number: get it from your operator</H2>
       <P>
-        If your SMSC is wrong, outgoing SMS fails silently or gets stuck at &quot;sending&quot;.
-        Here are the current defaults:
+        The message centre number tells your phone where to send outgoing SMS. We no longer list
+        one number for each operator here: numbers can differ by operator and region, and a wrong
+        number can stop your messages. Use your operator&apos;s own information.
       </P>
-      <FigureTable
-        columns={["Carrier", "Default SMSC number"]}
-        rows={[
-          [<Strong key="jio">Jio</Strong>, "+917010075099"],
-          [<Strong key="airtel">Airtel</Strong>, "+919895051914"],
-          [<Strong key="vi">Vodafone Idea (Vi)</Strong>, "+919821099999"],
-          [<Strong key="bsnl">BSNL</Strong>, "+919434099999"],
-          [<Strong key="mtnl">MTNL Delhi</Strong>, "+919868001111"],
-        ]}
-        caption="Regional SMSCs can differ — check with your carrier&apos;s self-service app if these don&apos;t work."
-      />
-      <Callout variant="warning" title="Don&apos;t guess the SMSC">
-        If SMS starts failing after you change the SMSC, change it back to your carrier&apos;s
-        published value. An SMSC mismatch can cause messages to be silently dropped for days.
+      <UL>
+        <LI>
+          <Strong>Jio:</Strong>{" "}
+          <A href="https://jio.com/help/faq/mobile/services/messaging/i-am-not-able-to-send-sms-from-my-jio-number-what-do-i-do">
+            Jio&apos;s help page
+          </A>{" "}
+          says that if the message centre field is blank, enter <InlineCode>1234</InlineCode>.
+        </LI>
+        <LI>
+          <Strong>Airtel:</Strong> Airtel publishes{" "}
+          <A href="https://www.airtel.in/blog/prepaid/list-of-airtel-sms-message-center-numbers/">
+            different message centre numbers by state
+          </A>
+          . If your state is not clear, ask Airtel.
+        </LI>
+        <LI>
+          <Strong>Vi, BSNL, MTNL and others:</Strong> ask your operator&apos;s customer care for
+          the number that applies to your SIM.
+        </LI>
+      </UL>
+      <Callout variant="warning" title="Do not guess the number">
+        Before you edit the field, note down what is there now so that you can put it back. Do not
+        copy a number from an unofficial list.
       </Callout>
 
       <BlogInlineCta
-        title="Sending OTPs your customers actually receive"
-        body="SMSLocal delivers DLT-compliant transactional OTP SMS across Jio, Airtel, Vi and BSNL, with per-message delivery receipts so you can see exactly where a message stopped."
+        title="Does your business send OTPs?"
+        body="SMSLocal offers OTP SMS for businesses. Ask our team how delivery reports can help you trace a message that did not arrive."
         primary={{ label: "Start your trial", href: "/signup/" }}
       />
+
       <H2 id="carrier-level">Carrier-level issues</H2>
       <P>
-        If device settings are correct and <A href="/blog/what-is-sms/">SMS</A> still
-        doesn&apos;t work, the issue is probably on
-        the carrier side.
+        If your phone settings look right and <A href="/blog/what-is-sms/">SMS</A> still fails,
+        check with your operator.
       </P>
 
-      <H3>New SIM not activated</H3>
+      <H3>New or replaced SIM</H3>
       <P>
-        When you insert a new SIM, activation can take 4–24 hours. During that window, voice and
-        data might work but SMS doesn&apos;t. If you&apos;re past 24 hours, call your
-        carrier&apos;s activation helpline:
-      </P>
-      <UL>
-        <LI>Jio: 199 (from the Jio SIM) or 18008899999</LI>
-        <LI>Airtel: 121 or 18001034444</LI>
-        <LI>Vi: 199 or 19826200000</LI>
-        <LI>BSNL: 1503</LI>
-      </UL>
-
-      <H3>Postpaid overage or unpaid bill</H3>
-      <P>
-        On postpaid, some carriers block outbound SMS (but not incoming) when you&apos;re past
-        due. Check your balance in the carrier app or pay the outstanding amount.
+        After a SIM change,{" "}
+        <A href="https://jio.com/help/faq/mobile/services/messaging/i-am-not-able-to-send-sms-from-my-jio-number-what-do-i-do">
+          Jio says
+        </A>{" "}
+        incoming and outgoing SMS stay barred for 24 hours under regulatory rules. If you use
+        another operator, ask how long it applies to your SIM. If SMS is still not working after
+        that, contact customer care using the number on your operator&apos;s website or app.
       </P>
 
-      <H3>Prepaid balance insufficient</H3>
+      <H3>Plan, balance and bills</H3>
       <P>
-        If your plan doesn&apos;t include free SMS and your main balance is zero, outbound SMS
-        will fail. Top up or upgrade to a plan with SMS included.
+        Check that your plan includes SMS or that you have enough balance. On postpaid, check for
+        an unpaid bill or a service restriction.
       </P>
 
-      <H3>International roaming</H3>
+      <H3>Roaming abroad</H3>
       <P>
-        When you&apos;re roaming internationally, outbound SMS costs ₹3–20 per message depending
-        on the destination. If roaming SMS isn&apos;t enabled on your account, it silently fails.
-        Enable &quot;International SMS&quot; in your carrier&apos;s app.
+        SMS charges and roaming settings differ by plan. Check in your operator&apos;s app before
+        and during travel that roaming and SMS are allowed.
       </P>
 
       <BlogFigure
         src="/blog/carrier-level-issues.webp"
-        alt="Cell-phone tower silhouetted against a warm golden-hour sky over a suburban Indian neighborhood."
-        caption="The last layer to rule out before calling your carrier: the tower itself. A weak cell or a stuck hand-off shows up as SMS-only failures more often than you&apos;d think."
+        alt="Diagram showing an SMS leaving a phone and cell tower, then failing inside the carrier network before it reaches the recipient."
+        caption="A message can leave your phone and still fail later in the network."
       />
 
-      <H2 id="otp-not-arriving">When OTPs specifically aren&apos;t arriving</H2>
-      <P>
-        If your SIM works for regular SMS but{" "}
-        <A href="https://csrc.nist.gov/pubs/sp/800/63/b/4/final">OTPs</A> from specific services
-        don&apos;t arrive, the
-        issue is upstream. Check in order:
-      </P>
+      <H2 id="otp-not-arriving">When OTPs specifically are not arriving</H2>
+      <P>If other SMS arrive but codes from one service do not, check these in order:</P>
       <OL>
         <LI>
-          <Strong>Is the service&apos;s SMS provider having an outage?</Strong> Some providers
-          experience partial delivery failures with specific carriers. Check the service&apos;s
-          status page.
+          <Strong>The number on file.</Strong> Check that the service has your current number.
         </LI>
         <LI>
-          <Strong>Is your number on DND?</Strong>{" "}
-          <InlineCode>BLOCK PROMO</InlineCode> on DND only blocks promotional messages, not
-          transactional or service ones, so OTPs should still arrive. If they have stopped, call
-          1909 or your operator&apos;s customer care to check which preferences you registered.
+          <Strong>Blocked and spam folders.</Strong> Your phone or messaging app may be filtering
+          the sender.
         </LI>
         <LI>
-          <Strong>Have you blocked the sender?</Strong> If you previously reported the service as
-          spam, your phone may be filtering them. Check your blocked list.
+          <Strong>Request limits.</Strong> Do not press resend again and again. Wait, then use the
+          newest code only.
         </LI>
         <LI>
-          <Strong>Is your phone&apos;s SMS storage full?</Strong> Rare but happens — some phones
-          silently drop new SMS when storage is full. Delete old threads.
+          <Strong>Phone storage.</Strong> If your phone says storage is full, free some space.
         </LI>
         <LI>
-          <Strong>Is the phone number on file with the service still correct?</Strong> If you
-          ported to a new number (MNP), the service might still be sending to your old number.
+          <Strong>The service itself.</Strong> Check its status page or support, and see whether it
+          offers another way to sign in.
         </LI>
       </OL>
-
-      <BlogFigure
-        src="/blog/when-otps-specifically-arent-arriving.webp"
-        alt="Smartphone screen showing an empty SMS inbox with a loading spinner, illustrating an OTP that never arrived."
-        caption="OTP failures are usually upstream — DND filters, a suspended DLT template, or a carrier-side rate limit."
-      />
-
-      <H2 id="business-side">If you&apos;re the business sending the OTP</H2>
       <P>
-        When customers report &quot;not receiving your OTP&quot;, the issue is almost always
-        one of these on your side:
+        <A href="/blog/dnd-means/">DND</A> is meant to block promotional messages, not one-time
+        passwords, so do not switch off your DND preferences just to receive a code.
       </P>
+
+      <H2 id="business-side">If you are the business sending the OTP</H2>
+      <P>When customers report a missing code, check your own side:</P>
       <UL>
         <LI>
-          <Strong>Template or header suspended</Strong> at the DLT layer. Check your SMSLocal
-          dashboard for delivery failures tagged &quot;Header rejected&quot; or &quot;Template
-          mismatch&quot;.
+          <Strong>Delivery reports.</Strong> Look at the status and any failure reason for that
+          message.
         </LI>
         <LI>
-          <Strong>Customer is on DND with strict filtering.</Strong> Make sure your header is
-          correctly categorised as transactional.
+          <Strong>DLT registration.</Strong> Check that the sender ID and template are active, in
+          the right category, and that the message matches the template.
         </LI>
         <LI>
-          <Strong>Rate-limiting on carrier side.</Strong> Sending 50 OTPs to the same number in
-          5 minutes triggers carrier-level abuse protection.
+          <Strong>Number format.</Strong> Check that the country code and number are what your SMS
+          provider&apos;s documentation asks for.
         </LI>
         <LI>
-          <Strong>International format issues.</Strong> Indian numbers should be stored as{" "}
-          <InlineCode>+91XXXXXXXXXX</InlineCode>, not <InlineCode>0XXXXXXXXXX</InlineCode> or
-          plain 10-digit.
+          <Strong>Resend behaviour.</Strong> Limit repeated requests, and make clear that only the
+          newest code works.
         </LI>
       </UL>
-
-      <BlogFigure
-        src="/blog/if-youre-the-business-sending-the-otp.webp"
-        alt="Developer looking at an SMS delivery report dashboard on a laptop, checking OTP delivery status."
-        caption="Check your SMSLocal delivery report first — it shows whether the failure is at the DLT layer, the carrier, or the end device."
-      />
 
       <H2 id="faq">FAQ</H2>
       <BlogFaq>
         <BlogFaqItem q={"My SIM works for calls but not SMS. Why?"}>
-          Usually a wrong SMSC number on Android or a stuck iMessage registration on iPhone. Work
-          through the device-level checks above first.
+        {"Check the message centre (SMSC) setting and, on an iPhone or after moving from one, your iMessage settings. Confirm the message centre number with your own operator before you change it. For a blank field on Jio, Jio's help page gives 1234."}
         </BlogFaqItem>
         <BlogFaqItem q={"I switched from iPhone to Android and SMS stopped working."}>
-          Known issue — iMessage &quot;captures&quot; your number even after you switch. Fix it by{" "}
-          <A href="https://selfsolve.apple.com/deregister-imessage/">de-registering your number from
-          iMessage</A> using Apple&apos;s official deregister tool.
+          Your number may still be registered with iMessage.{" "}
+          <A href="https://support.apple.com/en-us/102455">Apple explains how to deregister it</A>,
+          on the iPhone or online. Apple says you should be able to receive texts right away,
+          though some Apple devices can take a few hours to notice the change.
         </BlogFaqItem>
         <BlogFaqItem q={"SMS works but sending is stuck at \"sending\" forever."}>
-          This is almost always a wrong SMSC or a network issue. Toggle airplane mode, verify SMSC,
-          and retry. If it keeps happening, delete the stuck message and restart.
+        {"Check your signal, switch Airplane mode on and off, confirm the message centre number with your operator and try again. If it still fails, contact your operator."}
         </BlogFaqItem>
         <BlogFaqItem q={"My phone got a software update and SMS stopped working."}>
-          Some updates reset SMSC to a generic default. Re-set your carrier&apos;s SMSC number in
-          Messages → Settings → Advanced. On iPhone, sign out of iMessage and back in.
+        {"Check that your messaging app is still the default SMS app and has SMS permission. Then check the message centre setting. On an iPhone, check your Messages and iMessage settings."}
         </BlogFaqItem>
         <BlogFaqItem q={"Can I send SMS from a computer?"}>
-          Yes — using web-to-SMS services, your carrier&apos;s portal, or an API like{" "}
-          <A href="/products/bulk-sms/">SMSLocal Bulk SMS</A>. See our guide on{" "}
-          <A href="/blog/send-sms-online/">sending SMS online</A> for the full breakdown.
+        {"Yes. To text from your own number, use a computer option for your phone, such as Google Messages for web or Windows Phone Link. Businesses can send through a web dashboard or an API such as "}<A href="/products/bulk-sms/">SMSLocal Bulk SMS</A>{". See our guide on "}<A href="/blog/send-sms-online/">sending SMS online</A>{"."}
         </BlogFaqItem>
       </BlogFaq>
 
-      <Blockquote cite="Support engineer, SMSLocal">
-        Half the &quot;SMS broken&quot; tickets we see are solved by airplane-mode toggle. The
-        other half are SMSC mismatches or a stuck iMessage number. Almost none are ever carrier
-        outages.
-      </Blockquote>
-
       <Callout variant="tip" title="For developers integrating SMS">
-        If you&apos;re building a product that sends SMS and customers are reporting non-delivery,
-        start with delivery receipts. <A href="/products/otp-sms/">SMSLocal OTP SMS</A> gives you
-        per-message DLR showing carrier, template match, and failure reason — so you know whether
-        the issue is your side or theirs. The <A href="/developers/api-docs/">API reference</A>
-        covers the DLR endpoint.
+        If your customers report missing messages, start with your delivery reports. See{" "}
+        <A href="/products/otp-sms/">SMSLocal OTP SMS</A> and the{" "}
+        <A href="/developers/api-docs/">API reference</A>.
       </Callout>
+
+      <P>Operator and Apple help pages linked here were checked on 30 November 2026.</P>
     </>
   )
 }

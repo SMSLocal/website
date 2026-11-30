@@ -34,9 +34,9 @@ export default function FreeSmsPost() {
       </P>
       <UL>
         <LI>
-          <Strong>Send a free SMS right now</Strong> — use our{" "}
-          <A href="/resources/tools/free-sms-without-registration/">free SMS tool (no registration)</A>{" "}
-          to send a message from your browser in seconds.
+          <Strong>Wondering about “no registration” SMS?</Strong> — read{" "}
+          <A href="/resources/tools/free-sms-without-registration/">what is really possible</A>.
+          That page does not send SMS.
         </LI>
         <LI>
           <Strong>Pick the best free SMS app</Strong> — compare Google Messages, AirDroid,
@@ -265,17 +265,11 @@ export default function FreeSmsPost() {
         </BlogFaqItem>
 
         <BlogFaqItem q={"Can I send free SMS to DND numbers?"}>
-          Not with commercial SMS services. DND (Do Not Disturb) blocks promotional messages at the
-          operator level regardless of which platform you use. Transactional SMS (OTPs, order
-          updates) bypasses DND — but you need a properly registered DLT header to send these, which
-          requires a paid business SMS account.
+        {"DND depends on what the recipient has blocked, not on which service you use. A promotion to someone who has blocked it can be delivered only if that person has given explicit digital consent that is properly recorded. DND does not block OTPs or order updates, and business senders need DLT registration."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Can I send bulk SMS for free?"}>
-          No free service supports genuine bulk SMS at any meaningful scale. Daily caps of 5–25 SMS
-          exist to prevent abuse. If you need to reach hundreds or thousands of contacts, a paid bulk
-          SMS platform is the only viable option — typical costs in India are ₹0.10–0.18 per SMS for
-          promotional and ₹0.03–0.08 per SMS for OTP routes.
+        {"Not reliably. Free options are meant for small, personal use, and their limits vary. To message hundreds or thousands of people, you need a business SMS platform and DLT registration."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Is WhatsApp a replacement for free SMS?"}>
@@ -286,10 +280,7 @@ export default function FreeSmsPost() {
         </BlogFaqItem>
 
         <BlogFaqItem q={"What happened to Way2SMS?"}>
-          Way2SMS shut down its free service around 2022. The combination of WhatsApp eating personal
-          messaging and Indian operators bundling 100 free SMS/day into virtually every recharge made
-          the ad-funded free SMS business model unsustainable. Several sites operate in the same
-          space today but none has replicated Way2SMS&apos;s scale or reliability.
+        {"Do not rely on the old model of unlimited free web SMS. Services using the Way2SMS name, or similar ones, may work differently today, so check what a service really offers before you give it your number."}
         </BlogFaqItem>
       </BlogFaq>
 

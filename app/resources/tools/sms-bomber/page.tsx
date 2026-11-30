@@ -161,7 +161,7 @@ const RELATED_TERMS = [
     what: "Tools promising unlimited or spam sending to any number with no registration. There is no legal no-registration bulk route in India — every commercial SMS must flow through a DLT entity, so these operate outside the law.",
     legal: "The legal “start fast” path is a registered platform that handles the DLT work for you.",
     href: "/resources/tools/free-sms-without-registration/",
-    label: "Free SMS, done legally",
+    label: "Free SMS: what is possible",
   },
 ] as const
 
