@@ -586,9 +586,8 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       readingTime: "7 min read",
       category: "Getting started",
       author: TEAM,
-      coverImage: "/blog/google-messages-web-browser-sms.webp",
       coverAlt:
-        "Messaging conversation open in a desktop browser tab beside a phone on the same thread.",
+        "RCS messaging in India.",
       toc: [
         { id: "what-is-rcs", label: "What RCS actually is" },
         { id: "how-it-differs", label: "How RCS differs from SMS" },
