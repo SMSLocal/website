@@ -583,6 +583,7 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       description:
         "How RCS messaging works in India: device and carrier support, verified sender branding, the real comparison with SMS and WhatsApp, and when it is worth using.",
       date: "2026-08-20",
+      updatedDate: "2026-12-01",
       readingTime: "7 min read",
       category: "Getting started",
       author: TEAM,

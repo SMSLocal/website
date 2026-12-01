@@ -58,9 +58,10 @@ const FAQ_ITEMS = [
     q: "Do I still need DLT registration for RCS in India?",
     a: (
       <>
-        Yes. RCS traffic to Indian numbers runs over the same operator relationships as SMS, so the
-        usual entity, sender and template registration still applies. Budget for the same approval
-        process before your first campaign.
+        DLT rules apply to SMS, so the SMS fallback behind your RCS campaign needs a
+        DLT-registered sender and an approved template. RCS has its own sender verification and
+        approval. Ask your provider whether it or the carriers need anything more for the RCS
+        messages themselves before your first campaign.
       </>
     ),
   },
@@ -171,8 +172,9 @@ export default function RcsMessagingIndiaPost() {
         sets out the agent model, the verification steps and the message formats in full.
       </P>
       <Callout variant="tip" title="Plan for two approvals, not one">
-        Brand verification with the RCS provider is separate from Indian DLT registration. Both
-        must be complete before a campaign goes out, and they run on independent timelines.
+        RCS sender verification is separate from DLT registration, which your SMS fallback needs.
+        If your campaign uses SMS fallback, complete both before it goes out and allow time for
+        each.
       </Callout>
 
       <H2 id="rcs-vs-whatsapp">RCS versus WhatsApp</H2>
@@ -187,10 +189,23 @@ export default function RcsMessagingIndiaPost() {
         rows={[
           ["Where it lands", "Default messaging app", "WhatsApp app"],
           ["Needs an install", "No", "Yes"],
-          ["Opt-in model", "Operator and brand verification", "Explicit user opt-in"],
-          ["Fallback to SMS", "Built in", "Not native"],
+          ["Sender approval", "Verified RCS sender (agent)", "WhatsApp Business account and approved templates"],
+          ["Customer opt-in", "Required, with a way to opt out", "Required"],
+          ["Fallback to SMS", "Set up through your platform", "Set up through your platform"],
         ]}
       />
+      <P>
+        Verifying your business does not give you permission to message someone. On both channels,
+        get the customer&apos;s opt-in first. See Google&apos;s{" "}
+        <A href="https://developers.google.com/business-communications/rcs-business-messaging/terms-and-policies/aup">
+          RCS for Business acceptable use policy
+        </A>{" "}
+        and Meta&apos;s{" "}
+        <A href="https://developers.facebook.com/documentation/business-messaging/whatsapp/getting-opt-in">
+          WhatsApp opt-in guidance
+        </A>
+        .
+      </P>
       <P>
         Neither is strictly better. RCS reaches people who never installed WhatsApp and inherits
         the credibility of the native inbox; WhatsApp has deeper session mechanics and near-total
