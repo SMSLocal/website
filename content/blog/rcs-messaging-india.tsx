@@ -215,12 +215,6 @@ export default function RcsMessagingIndiaPost() {
           the per-message premium.
         </LI>
       </UL>
-      <BlogFigure
-        src="/blog/what-is-mms.webp"
-        alt="Phone screen showing a picture message rendered inside a chat thread."
-        caption="India skipped MMS almost entirely; RCS is the first rich format with a realistic path into the default inbox."
-      />
-
       <H2 id="faq">Frequently asked questions</H2>
       <BlogFaq items={FAQ_ITEMS} />
     </>
