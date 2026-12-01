@@ -119,14 +119,14 @@ export default function ContactPage() {
 
           <aside className="space-y-4">
             <div className="rounded-2xl border border-border bg-card p-6 shadow-sm">
-              <h3 className="text-sm font-semibold text-foreground">Registered office</h3>
+              <h3 className="text-sm font-semibold text-foreground">Contact details</h3>
               <div className="mt-4 space-y-3 text-sm text-muted-foreground">
                 <p className="flex items-start gap-2.5">
                   <MapPin className="mt-0.5 h-4 w-4 flex-none text-primary" />
                   <span>
                     SMSLocal
                     <br />
-                    India — full address pending launch.
+                    1108, Sureshwari Techno IT Park Premises CHS, Link Road, Borivali West, Mumbai, Maharashtra 400092
                   </span>
                 </p>
                 <p className="flex items-center gap-2.5">
