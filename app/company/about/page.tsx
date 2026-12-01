@@ -4,15 +4,12 @@ import {
   ArrowRight,
   Award,
   Bot,
-  Building2,
   Gauge,
-  Globe2,
   Languages,
   MessageCircle,
   MessageSquare,
   ShieldCheck,
   Sparkles,
-  Users,
   Zap,
 } from "lucide-react"
 import { AnnouncementStrip } from "@/components/landing/announcement-strip"
@@ -26,16 +23,12 @@ import { getPageMetadata } from "@/lib/seo"
 // ─── SEO — edit lib/seo/registry.ts or open /dev/seo to preview ──────────────
 export const metadata: Metadata = getPageMetadata("/company/about")
 
-const PLACEHOLDER_CHIP =
-  "inline-flex items-center gap-1 rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-amber-600"
-
 const STATS = [
   { value: "7", label: "Years building for Indian business", icon: Gauge },
   { value: "10+", label: "Indian language scripts supported on SMS", icon: Languages },
   { value: "8", label: "Languages our AI WhatsApp agent speaks", icon: Bot },
   { value: "99.99%", label: "Platform uptime, measured monthly", icon: ShieldCheck },
   { value: "Sub-1s", label: "Typical SMS delivery on Indian operators", icon: Zap },
-  { value: "PLACEHOLDER", label: "Active Indian businesses using SMSLocal", icon: Users, isPlaceholder: true },
 ]
 
 const WHAT_WE_DO = [
@@ -133,47 +126,6 @@ export default function AboutPage() {
           </div>
         </section>
 
-        {/* Our story */}
-        <Section className="border-b border-foreground/5">
-          <div className="mx-auto grid max-w-6xl gap-12 lg:grid-cols-[1fr_1.2fr]">
-            <div>
-              <SectionHeader
-                eyebrow="Our story"
-                title="Built by engineers who were tired of paying US prices for tools that didn't fit India."
-                subtitle="Seven years in, we still ship with the same conviction: Indian business deserves messaging infrastructure that understands Indian operators, Indian languages, and Indian compliance."
-              />
-              <div className="mt-8 inline-flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/5 px-3 py-2 text-xs text-amber-700 dark:text-amber-300">
-                <span className={PLACEHOLDER_CHIP}>Placeholder</span>
-                Founder voice draft below — replace with Sajid&apos;s final copy before launch.
-              </div>
-            </div>
-
-            <div className="space-y-5 text-[15px] leading-relaxed text-foreground/80">
-              <p>
-                SMSLocal started in 2019 because the CPaaS market was failing Indian businesses. The global platforms
-                were priced in dollars, their documentation assumed US carriers, and their dashboards had no concept of
-                DLT, DND regulations, or regional-language SMS scripts. The local platforms that did exist were either
-                single-channel, closed-API, or built for a 2015 world without WhatsApp.
-              </p>
-              <p>
-                We set out to build the platform we wished we had while running our own businesses — one dashboard for
-                SMS and, later, WhatsApp and AI; priced in rupees; compliant with DLT and DPDPA by default; and
-                developer-ready from day one. Every decision gets tested against a simple question: does this make it
-                easier for an Indian SMB or developer to ship a message that actually lands?
-              </p>
-              <p>
-                Today SMSLocal powers messaging for businesses across e-commerce, fintech, healthcare, education,
-                logistics, real estate, and retail — from five-person startups to listed enterprises. We&apos;re still a
-                small, opinionated team. We still write our own routing logic. And we still answer our own support
-                tickets.
-              </p>
-              <p className="text-sm italic text-muted-foreground">
-                — The SMSLocal team, Bengaluru
-              </p>
-            </div>
-          </div>
-        </Section>
-
         {/* What we do today */}
         <Section className="bg-muted/30 border-b border-foreground/5">
           <SectionHeader
@@ -208,29 +160,21 @@ export default function AboutPage() {
         <Section className="border-b border-foreground/5">
           <SectionHeader
             eyebrow="By the numbers"
-            title="Only verified facts. Nothing fabricated."
-            subtitle="If you see a PLACEHOLDER chip, it means we won't quote a number until it's been independently reconciled."
+            title="SMSLocal in numbers"
             center
           />
-          <div className="mx-auto mt-12 grid max-w-6xl gap-4 sm:grid-cols-2 md:grid-cols-3">
+          <div className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-center gap-4">
             {STATS.map((stat) => (
               <div
                 key={stat.label}
-                className="relative flex flex-col gap-3 rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm"
+                className="relative flex w-full flex-col gap-3 rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.7rem)]"
               >
-                <div className="flex items-center justify-between">
-                  <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                    <stat.icon className="h-4 w-4" />
-                  </div>
-                  {stat.isPlaceholder && <span className={PLACEHOLDER_CHIP}>Pending</span>}
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                  <stat.icon className="h-4 w-4" />
                 </div>
                 <div>
-                  <div
-                    className={`font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight ${
-                      stat.isPlaceholder ? "text-muted-foreground/50" : "text-foreground"
-                    }`}
-                  >
-                    {stat.isPlaceholder ? "—" : stat.value}
+                  <div className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-foreground">
+                    {stat.value}
                   </div>
                   <p className="mt-1 text-sm leading-snug text-muted-foreground">{stat.label}</p>
                 </div>
@@ -239,31 +183,9 @@ export default function AboutPage() {
           </div>
         </Section>
 
-        {/* Offices + Careers */}
+        {/* Careers */}
         <Section>
-          <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
-            {/* Offices */}
-            <div className="relative overflow-hidden rounded-3xl border border-foreground/10 bg-gradient-to-br from-primary/5 via-background to-background p-8">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary">
-                  <Building2 className="h-5 w-5" />
-                </div>
-                <h3 className="text-lg font-semibold">Our offices</h3>
-                <span className={`${PLACEHOLDER_CHIP} ml-auto`}>Placeholder</span>
-              </div>
-              <div className="mt-6 space-y-4 text-sm leading-relaxed text-muted-foreground">
-                <p>
-                  Primary office address will go here, sourced directly from our company-KYC records. Map embed and
-                  directions will follow once the address is finalized.
-                </p>
-                <div className="flex items-center gap-2 text-xs">
-                  <Globe2 className="h-3.5 w-3.5" />
-                  Operating across India with customers in every major metro.
-                </div>
-              </div>
-            </div>
-
-            {/* Careers */}
+          <div className="mx-auto max-w-6xl">
             <div className="relative overflow-hidden rounded-3xl border border-foreground/10 bg-[#041715] p-8 text-white">
               <div
                 aria-hidden
@@ -288,9 +210,6 @@ export default function AboutPage() {
                     See open roles
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
-                  <span className={`${PLACEHOLDER_CHIP} bg-amber-500/15 text-amber-300`}>
-                    Pending — roles live only when hiring
-                  </span>
                 </div>
               </div>
             </div>

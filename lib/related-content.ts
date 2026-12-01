@@ -141,7 +141,7 @@ const LINKS = {
   about: {
     href: "/company/about/",
     label: "About SMSLocal",
-    blurb: "Built by engineers who were tired of paying US prices for tools built for the US.",
+    blurb: "What SMSLocal does and who it is built for.",
   },
 
   // Developer docs
