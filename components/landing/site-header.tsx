@@ -29,6 +29,7 @@ import {
   Package,
   PhoneCall,
   Puzzle,
+  ScrollText,
   Send,
   Share2,
   ShieldCheck,
@@ -154,27 +155,18 @@ const NAV: NavItem[] = [
         items: [
           { label: "Blog", href: "/blog/", icon: FileText },
           { label: "DLT registration guide", href: "/blog/dlt-registration-guide/", icon: BookOpen },
-          { label: "Bulk SMS guide", href: "/blog/bulk-sms/", icon: BookOpen },
-          { label: "WhatsApp marketing guide", href: "/blog/whatsapp-marketing-india/", icon: BookOpen },
+          { label: "Long SMS guide", href: "/long-sms-messages/", icon: ScrollText },
         ],
       },
       {
         heading: "Support",
         items: [
           { label: "Help centre", href: "/resources/help/", icon: LifeBuoy },
-          { label: "Glossary", href: "/resources/glossary/", icon: BookOpen },
           { label: "Tools", href: "/resources/tools/", icon: Wrench },
-          { label: "Customer stories", href: "/resources/customer-stories/", icon: Users },
-        ],
-      },
-      {
-        heading: "Stay updated",
-        items: [
-          { label: "Status", href: "/resources/status/", icon: Activity },
-          { label: "Changelog", href: "/resources/changelog/", icon: FileClock },
         ],
       },
     ],
+    footer: { label: "All resources", href: "/resources/" },
   },
 ]
 
