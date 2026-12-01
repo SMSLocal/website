@@ -170,11 +170,6 @@ export default function RcsMessagingIndiaPost() {
         </A>{" "}
         sets out the agent model, the verification steps and the message formats in full.
       </P>
-      <BlogFigure
-        src="/blog/business-sms-web-dashboard-no-phone.webp"
-        alt="Web console listing message threads with status indicators beside each conversation."
-        caption="Approved agents send from the same console as your SMS campaigns, with per-message delivery and read events flowing back."
-      />
       <Callout variant="tip" title="Plan for two approvals, not one">
         Brand verification with the RCS provider is separate from Indian DLT registration. Both
         must be complete before a campaign goes out, and they run on independent timelines.
@@ -201,12 +196,6 @@ export default function RcsMessagingIndiaPost() {
         the credibility of the native inbox; WhatsApp has deeper session mechanics and near-total
         smartphone penetration in India.
       </P>
-      <BlogFigure
-        src="/blog/bulk-whatsapp-broadcast-metrics.webp"
-        alt="Campaign dashboard charting delivery and read rates across a broadcast audience."
-        caption="Both channels report read state, so compare them on real engagement rather than on delivered counts alone."
-      />
-
       <H2 id="when-to-use">When RCS is worth it</H2>
       <P>
         RCS earns its place when the message benefits from being seen rather than merely delivered
