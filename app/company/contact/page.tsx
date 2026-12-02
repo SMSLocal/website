@@ -141,8 +141,8 @@ export default function ContactPage() {
                 </p>
                 <p className="flex items-center gap-2.5">
                   <Mail className="h-4 w-4 flex-none text-primary" />
-                  <Link href="mailto:hello@smslocal.in" className="hover:text-foreground">
-                    hello@smslocal.in
+                  <Link href="mailto:info@smslocal.in" className="hover:text-foreground">
+                    info@smslocal.in
                   </Link>
                 </p>
               </div>

@@ -109,7 +109,7 @@ export function ContactForm() {
         setError({
           message:
             body?.message ??
-            "We couldn't send that just now. Please try again or email hello@smslocal.in directly.",
+            "We couldn't send that just now. Please try again or email info@smslocal.in directly.",
         })
         setStage("error")
         return
@@ -121,7 +121,7 @@ export function ContactForm() {
     } catch {
       setError({
         message:
-          "Network error. Please check your connection, or email hello@smslocal.in directly.",
+          "Network error. Please check your connection, or email info@smslocal.in directly.",
       })
       setStage("error")
     }
