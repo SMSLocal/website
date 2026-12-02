@@ -159,11 +159,6 @@ export default function ContactPage() {
                 ))}
               </ul>
             </div>
-
-            <div className="rounded-2xl border border-dashed border-border bg-muted/40 p-6 text-xs leading-relaxed text-muted-foreground">
-              All addresses, numbers, and email aliases on this page will be replaced with verified contact
-              details before the public launch.
-            </div>
           </aside>
         </div>
       </section>
