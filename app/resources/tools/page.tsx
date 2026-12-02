@@ -35,10 +35,10 @@ const TOOLS = [
   },
   {
     slug: "sms-bomber",
-    title: "SMS bomber: is it legal in India?",
-    tagline: "An honest explainer — plus the legal way to send high-volume SMS.",
+    title: "SMS bomber: how to stop it",
+    tagline: "What to do if you are flooded with SMS or fake OTPs.",
     description:
-      "No law names SMS bombers, but using one can break the IT Act, the Bharatiya Nyaya Sanhita and TRAI rules. Learn what it is, the real consequences, and how to send high-volume messages the right way.",
+      "First steps, how to filter spam on Android and iPhone, where to report SMS bombing in India, and what the law says.",
     icon: ShieldAlert,
     tag: "Explainer",
     tagTone: "amber" as const,

@@ -87,6 +87,22 @@ const SECTIONS = [
   },
 ] as const
 
+// Every comparison page, so each one sits a click away from this hub
+// (a site audit found some of them 4–5 clicks deep).
+const COMPARES = [
+  { competitor: "MSG91", slug: "smslocal-vs-msg91" },
+  { competitor: "WATI", slug: "smslocal-vs-wati" },
+  { competitor: "Fast2SMS", slug: "smslocal-vs-fast2sms" },
+  { competitor: "AiSensy", slug: "smslocal-vs-aisensy" },
+  { competitor: "Interakt", slug: "smslocal-vs-interakt" },
+  { competitor: "Gupshup", slug: "smslocal-vs-gupshup" },
+  { competitor: "Textlocal", slug: "smslocal-vs-textlocal" },
+  { competitor: "Twilio", slug: "smslocal-vs-twilio" },
+  { competitor: "Haptik", slug: "haptik" },
+  { competitor: "Infobip", slug: "infobip" },
+  { competitor: "Twixor", slug: "twixor" },
+] as const
+
 // Map category slug → icon (mirrors lib/help-center.ts ordering)
 const CATEGORY_ICONS: Record<string, typeof Play> = {
   "getting-started": Play,
@@ -319,6 +335,34 @@ export default function ResourcesIndexPage() {
             >
               All customer stories <ArrowRight className="h-3.5 w-3.5" />
             </Link>
+          </div>
+        </section>
+
+        {/* ── Comparisons ─────────────────────────────────────────────────── */}
+        <section className="border-t border-border">
+          <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-16 sm:px-8 sm:py-20 lg:grid-cols-3">
+            <div>
+              <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Compare</p>
+              <h2 className="mt-2 text-2xl font-semibold tracking-tight text-foreground">
+                SMSLocal compared with other platforms
+              </h2>
+              <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
+                Side-by-side looks at features, DLT support and channels.
+              </p>
+            </div>
+            <ul className="grid gap-x-8 sm:grid-cols-2 lg:col-span-2 lg:grid-cols-3">
+              {COMPARES.map((c) => (
+                <li key={c.slug} className="border-b border-border">
+                  <Link
+                    href={`/compare/${c.slug}/`}
+                    className="group flex items-center justify-between py-3 text-[14px] font-medium text-foreground transition hover:text-primary"
+                  >
+                    SMSLocal vs {c.competitor}
+                    <ArrowRight className="h-3.5 w-3.5 text-muted-foreground/50 transition group-hover:translate-x-0.5 group-hover:text-primary" />
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </div>
         </section>
 

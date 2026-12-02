@@ -1,173 +1,108 @@
 import type { Metadata } from "next"
 import Link from "next/link"
-import {
-  AlertTriangle,
-  ArrowRight,
-  Ban,
-  CheckCircle2,
-  Gavel,
-  Scale,
-  Shield,
-  ShieldAlert,
-  Siren,
-  XCircle,
-} from "lucide-react"
-import { AnnouncementStrip } from "@/components/landing/announcement-strip"
+import { ArrowRight, ShieldCheck, Smartphone } from "lucide-react"
 import { SiteHeader } from "@/components/landing/site-header"
 import { SiteFooter } from "@/components/landing/site-footer"
-import {
-  ProductFinalCta,
-  Section,
-  SectionHeader,
-} from "@/components/product/product-page"
+import { ProductFinalCta, Section, SectionHeader } from "@/components/product/product-page"
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld"
 import { getPageMetadata } from "@/lib/seo"
-import { SmsBomberSimulator } from "@/components/lazy"
 
 // ─── SEO — edit lib/seo/registry.ts or open /dev/seo to preview ──────────────
 export const metadata: Metadata = getPageMetadata("/resources/tools/sms-bomber")
 
+// Victim-first rewrite (Dec 2026). The old demo simulator was removed from
+// this page on purpose: most searches that reach it come from people being
+// flooded with messages and fake OTPs who want it to stop.
+
+const FIRST_STEPS = [
+  {
+    title: "Don’t reply and don’t tap links",
+    body: "Replying or tapping a link tells the sender the number is live. Leave the messages unread if you can.",
+  },
+  {
+    title: "Never share an OTP",
+    body: "No bank, app or government office will ask you to read out an OTP. If someone calls or messages asking for one, it is a scam.",
+  },
+  {
+    title: "Take screenshots",
+    body: "Capture the messages with the sender names and times visible. You will need them for a complaint.",
+  },
+  {
+    title: "Check your accounts",
+    body: "If the OTPs are for a service you use, someone may be trying to log in. Change that password and turn on app-based two-factor login where offered.",
+  },
+] as const
+
+const REPORT_ROUTES = [
+  {
+    where: "Chakshu on Sanchar Saathi",
+    href: "https://sancharsaathi.gov.in/sfc/",
+    linkLabel: "sancharsaathi.gov.in/sfc",
+    use: "Report suspected fraud messages and spam (unsolicited commercial SMS) to the Department of Telecommunications. Also available in the Sanchar Saathi app.",
+    note: "Report within 30 days for action.",
+  },
+  {
+    where: "Your operator, on 1909",
+    href: "https://www.trai.gov.in/complain-or-report-against-ucc",
+    linkLabel: "TRAI: how to complain",
+    use: "Complain about unsolicited commercial messages by SMS or call to 1909, through the operator’s app, or the TRAI DND app. You get a complaint ID to track.",
+    note: "TRAI says complaints made within 3 days can lead to action against the sender.",
+  },
+  {
+    where: "National Cybercrime Reporting Portal",
+    href: "https://cybercrime.gov.in",
+    linkLabel: "cybercrime.gov.in",
+    use: "File a complaint if the messages harass, threaten or target you, or are part of a scam. Attach your screenshots.",
+    note: "If you have lost money, call 1930 straight away.",
+  },
+] as const
+
 const LAWS = [
   {
-    icon: Gavel,
-    title: "IT Act, 2000 and the Bharatiya Nyaya Sanhita, 2023",
-    body: "Section 66A of the IT Act, which punished annoying or menacing messages, was struck down by the Supreme Court in 2015, so it cannot be used. What remains is Section 43, which covers acts such as disrupting a computer system or denying access to someone entitled to use it, and Section 66, which punishes a dishonest or fraudulent act under Section 43 with up to three years in prison, a fine of up to ₹5 lakh, or both. The Bharatiya Nyaya Sanhita (BNS), which replaced the IPC in July 2024, adds criminal intimidation (Section 351) when messages carry a threat, and stalking (Section 78) when a man repeatedly contacts a woman who has shown no interest.",
+    name: "IT Act, 2000",
+    body: "Abusing other services’ sign-up or OTP forms to flood a number can fall under Sections 43 and 66. Section 66A, which covered offensive messages, was struck down in 2015.",
   },
   {
-    icon: Scale,
-    title: "TRAI TCCCPR, 2018 (Telecom Commercial Communications)",
-    body: "TCCCPR covers commercial communication: messages whose main purpose is to advertise or solicit business. A bomber that floods a number with promotional or sales content breaks the rules on registered senders, approved Headers (Sender IDs) and approved Templates. For unsolicited commercial messages, operators can restrict, disconnect and blacklist a sender, and complaints through 1909 feed into that process. A prank or abusive message with no commercial purpose is outside TCCCPR and falls under the laws on the left.",
+    name: "Bharatiya Nyaya Sanhita, 2023",
+    body: "Messages that carry a threat can be criminal intimidation (Section 351). Repeatedly contacting a woman who has shown no interest can be stalking (Section 78).",
   },
   {
-    icon: Shield,
-    title: "DPDPA, 2023 (Digital Personal Data Protection Act)",
-    body: "The DPDPA applies to organisations that process digital personal data, such as phone numbers, and generally requires consent or another lawful basis. It does not apply to personal data an individual processes for personal or domestic purposes (Section 3(c)(i)), so it matters most for businesses that message people without consent. The Data Protection Board sets penalties under Section 33 and the Schedule: up to ₹250 crore for failing to keep reasonable security safeguards and up to ₹50 crore for breach of any other provision.",
-  },
-] as const
-
-const CONSEQUENCES = [
-  {
-    title: "Your number can be restricted or disconnected",
-    body: "If the messages are commercial, TCCCPR lets operators restrict a sender’s telecom resources, disconnect them and blacklist the sender. A personal SIM used for repeated unsolicited messages is easy for an operator to spot in its traffic.",
-    icon: Ban,
-  },
-  {
-    title: "A complaint can lead to an investigation",
-    body: "The recipient can file a complaint at cybercrime.gov.in or with the local cyber cell. Operators hold subscriber and traffic records, and investigators can ask for them, so a personal number is rarely anonymous.",
-    icon: Gavel,
-  },
-  {
-    title: "Criminal charges depend on what the messages do",
-    body: "Messages that carry a threat can amount to criminal intimidation (BNS Section 351), and repeated contact with a woman who has shown no interest can amount to stalking (Section 78). Abusing another service’s sign-up or OTP forms can fall under IT Act Sections 43 and 66.",
-    icon: ShieldAlert,
-  },
-  {
-    title: "Businesses face DPDPA penalties",
-    body: "A business that messages people without a lawful basis can be a data fiduciary under the DPDPA, and the Data Protection Board can impose penalties of up to ₹250 crore for security failures and up to ₹50 crore for most other breaches. The Act does not cover an individual’s purely personal use.",
-    icon: Scale,
-  },
-] as const
-
-const REASONS = [
-  {
-    q: "“I need to test what happens when my app sends a lot of SMS.”",
-    a: "Use our sandbox. SMSLocal provides free test numbers that return real delivery receipts without actually billing or touching a live subscriber. You can simulate burst traffic, retry storms, and failed routes safely.",
-    cta: { label: "Explore SMS API", href: "/developers/sms-api/" },
-  },
-  {
-    q: "“I want to prank a friend.”",
-    a: "This is where people get into trouble. Repeated messages can become harassment, and if they carry a threat they can amount to criminal intimidation under Section 351 of the Bharatiya Nyaya Sanhita. Whatever you intend, the recipient can file a complaint. Send them a meme on WhatsApp instead.",
-    cta: null,
-  },
-  {
-    q: "“I need to send bulk SMS for my class / event / office.”",
-    a: "That is exactly what DLT-registered Bulk SMS is designed for. You get an approved Sender ID, approved templates, per-recipient delivery receipts, and pay-as-you-go pricing starting at ₹0.1050 / SMS — fully legal, fully auditable.",
-    cta: { label: "See Bulk SMS", href: "/products/bulk-sms/" },
-  },
-  {
-    q: "“I want to teach myself the SMS protocol.”",
-    a: "Read the SMPP specification, run SMPPSim locally, and use our developer sandbox for end-to-end tests on a real gateway — none of which involves sending unwanted messages to real people.",
-    cta: { label: "Read the docs", href: "/developers/api-docs/" },
+    name: "TRAI TCCCPR, 2018",
+    body: "Covers commercial messages. Operators can restrict, disconnect and blacklist senders of unsolicited commercial communication.",
   },
 ] as const
 
 const FAQ = [
   {
+    q: "What is an SMS bomber?",
+    a: "A script or website that fires many messages at one phone number, usually by triggering OTPs from the sign-up and login forms of real apps. The aim is to annoy the person or bury a real message among fake ones.",
+  },
+  {
+    q: "Why am I getting so many OTPs I never asked for?",
+    a: "Usually because someone entered your number into many apps’ login or sign-up forms, often with a bomber tool. Sometimes it is a person trying to get into one of your accounts. Do not share any of the codes, and change the password of any service whose OTP you did not request.",
+  },
+  {
+    q: "Can I block fake OTP messages completely?",
+    a: "Not completely. Each OTP comes from a different, genuine sender, so blocking one does not stop the rest. Spam filters on your phone hide most of them, and reporting helps operators act on the source.",
+  },
+  {
+    q: "Will DND stop an SMS bomber?",
+    a: "DND blocks promotional messages from registered businesses. OTPs are transactional, so DND does not stop them. It is still worth setting so the noise from promotional SMS drops.",
+  },
+  {
     q: "Is using an SMS bomber illegal in India?",
-    a: "No law names SMS bombers, but using one can be illegal. Depending on what it does, it can fall under the IT Act (Sections 43 and 66, if it abuses another service’s forms), the Bharatiya Nyaya Sanhita (criminal intimidation or stalking, if the messages threaten or repeatedly target someone), and TRAI’s TCCCPR 2018 (if the messages are commercial). Section 66A, which covered offensive messages, was struck down in 2015.",
-  },
-  {
-    q: "Will the victim be able to trace me?",
-    a: "Often, yes. Operators keep subscriber and traffic records, and a complaint to cybercrime.gov.in or the local cyber cell lets investigators ask for them. Do not assume a personal SIM or an app hides who sent the messages.",
-  },
-  {
-    q: "My number is being SMS-bombed — what do I do?",
-    a: "Screenshot the messages, note the exact timestamps, and file a complaint at cybercrime.gov.in. File a parallel complaint with your operator (via 1909 for DND violations, or customer care for harassment). Do not reply — replies confirm the number is active.",
-  },
-  {
-    q: "What if the bomber uses international numbers?",
-    a: "Messages that start abroad and reach an Indian subscriber can still be reported. Tell your operator and file at cybercrime.gov.in. Tracing a foreign sender is harder and depends on cooperation across borders.",
+    a: "No law names SMS bombers, but using one can be illegal. Depending on what it does, it can fall under the IT Act, the Bharatiya Nyaya Sanhita and, for commercial messages, TRAI’s TCCCPR 2018.",
   },
   {
     q: "Does SMSLocal offer an SMS bomber?",
-    a: "No — and we never will. SMSLocal exists to send legitimate, consented messages for Indian businesses. Any account attempting abuse is terminated immediately and the trace data is shared with operators and, where required, law enforcement.",
-  },
-  {
-    q: "What’s the legitimate way to send high-volume SMS?",
-    a: "Register a Principal Entity on any operator DLT (Jio / Airtel / Vi / BSNL), get a 6-character Sender ID approved, register your message templates, and route through a registered aggregator like SMSLocal. Full walkthrough in our DLT Registration Guide.",
-  },
-  {
-    q: "What is a fake message sender, and is it legal in India?",
-    a: "A fake message sender (or fake SMS tool) spoofs the sender identity so a message appears to come from someone else. That can be cheating by personation under IT Act Section 66D (up to three years and a fine of up to ₹1 lakh) and forgery of an electronic record under Section 336 of the Bharatiya Nyaya Sanhita, which can reach seven years when done to cheat. Legitimate senders use a verified, DLT-approved Sender ID that recipients can trust.",
-  },
-  {
-    q: "Are OTP bombers and OTP prank tools illegal?",
-    a: "They can be. An OTP bomber triggers repeated one-time-password SMS to a target by hammering the login and signup forms of other services. That can fall under Sections 43 and 66 of the IT Act and breaches the abused platforms’ terms of service. Real OTP delivery runs through a rate-limited, DLT-registered transactional route with delivery receipts — never a burst tool.",
-  },
-  {
-    q: "Is an SMS blaster different from an SMS bomber?",
-    a: "No. 'SMS blaster' and 'message blaster' are just other names for the same tool — software that fires a high volume of messages at one number or list. The same laws can apply, depending on what is sent. Sending high volume to consented recipients is done legally through DLT-registered Bulk SMS.",
-  },
-  {
-    q: "Is there an 'unlimited' or 'no registration' SMS sender that is legal?",
-    a: "No. Every commercial SMS in India must flow through a DLT-registered Principal Entity, an approved Sender ID, and an approved template — there is no lawful 'unlimited, no-registration' bulk route. Platforms that manage DLT for you are the compliant way to start sending quickly.",
-  },
-] as const
-
-const RELATED_TERMS = [
-  {
-    term: "“Fake message sender” / “fake SMS”",
-    what: "Tools that spoof the sender name so a message looks like it came from someone else. In India this can be cheating by personation (IT Act 66D) and forgery of electronic records (BNS 336) — separate offences from bombing itself.",
-    legal: "Businesses send under their own DLT-approved Sender ID, which is verified, traceable and trusted by recipients.",
-    href: "/products/bulk-sms/",
-    label: "Compliant Bulk SMS",
-  },
-  {
-    term: "“OTP bomber” / “OTP prank” / “OTP spam”",
-    what: "Tools that trigger repeated one-time-password SMS to a target by abusing the login and signup forms of other services. Beyond the bombing itself, this breaches those platforms’ terms and can fall under the IT Act.",
-    legal: "Real OTP delivery runs through a rate-limited, DLT-registered transactional route with delivery receipts.",
-    href: "/products/otp-sms/",
-    label: "OTP SMS",
-  },
-  {
-    term: "“SMS blaster” / “message blaster”",
-    what: "Another name for an SMS bomber — software that fires a high volume of messages at one number or list. Same tool, and the same laws can apply.",
-    legal: "High-volume sending to consented recipients is exactly what DLT-registered Bulk SMS is for — approved templates, per-recipient receipts, pay-as-you-go.",
-    href: "/products/bulk-sms/",
-    label: "See Bulk SMS",
-  },
-  {
-    term: "“Unlimited” / “spam message sender”",
-    what: "Tools promising unlimited or spam sending to any number with no registration. There is no legal no-registration bulk route in India — every commercial SMS must flow through a DLT entity, so these operate outside the law.",
-    legal: "The legal “start fast” path is a registered platform that handles the DLT work for you.",
-    href: "/resources/tools/free-sms-without-registration/",
-    label: "Free SMS: what is possible",
+    a: "No, and it never will. SMSLocal sends consented messages for Indian businesses through DLT-registered routes. Accounts that try to abuse the platform are closed.",
   },
 ] as const
 
 export default function SmsBomberPage() {
   return (
-    <>      <SiteHeader />
+    <>
+      <SiteHeader />
       <BreadcrumbJsonLd
         crumbs={[
           { name: "Home", path: "/" },
@@ -184,7 +119,7 @@ export default function SmsBomberPage() {
           className="absolute inset-0 opacity-70"
           style={{
             background:
-              "radial-gradient(1100px 480px at 20% 10%, oklch(0.66 0.22 35 / 0.22), transparent 60%), radial-gradient(900px 420px at 80% 40%, oklch(0.55 0.16 230 / 0.18), transparent 55%)",
+              "radial-gradient(1100px 480px at 20% 10%, oklch(0.55 0.16 230 / 0.22), transparent 60%), radial-gradient(900px 420px at 85% 40%, oklch(0.62 0.14 160 / 0.14), transparent 55%)",
           }}
         />
         <div className="relative mx-auto max-w-4xl px-4 py-20 sm:px-6 sm:py-24">
@@ -206,433 +141,204 @@ export default function SmsBomberPage() {
             </ol>
           </nav>
 
-          <div className="mt-6 inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-500/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-amber-200">
-            <AlertTriangle className="h-3.5 w-3.5" /> Educational explainer
-          </div>
+          <p className="mt-6 inline-flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.15em] text-emerald-300">
+            <ShieldCheck className="h-4 w-4" /> Help for people being targeted
+          </p>
 
-          <h1 className="mt-5 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
-            Is an SMS bomber legal in India? What the law says, and what to do
-            instead.
+          <h1 className="mt-4 text-balance text-4xl font-semibold tracking-tight sm:text-5xl">
+            Being flooded with SMS or fake OTPs? Here’s how to stop it.
           </h1>
           <p className="mt-5 max-w-2xl text-pretty text-[15.5px] leading-relaxed text-white/80">
-            An SMS bomber sends dozens or hundreds of messages to a single
-            Indian mobile number in a short burst. No law names SMS bombers, but
-            using one can break the IT Act and the Bharatiya Nyaya Sanhita and,
-            for commercial messages, TRAI’s TCCCPR 2018. This page explains which
-            laws apply, the realistic consequences, and the legitimate path if
-            you need to send high-volume SMS. Last reviewed on 2 November 2026.
+            An SMS bomber sends a burst of messages, often OTPs from real apps, to one phone number.
+            This page shows what to do first, how to filter the messages on your phone, and where to
+            report it in India.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Link
-              href="/products/bulk-sms/"
+            <a
+              href="#first-steps"
               className="inline-flex items-center gap-2 rounded-lg bg-primary px-4 py-2.5 text-[13px] font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:brightness-110"
             >
-              See the legitimate alternative <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-            <Link
-              href="/blog/dlt-registration-guide/"
+              What to do now <ArrowRight className="h-3.5 w-3.5" />
+            </a>
+            <a
+              href="#report"
               className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-white/10"
             >
-              Read the DLT guide
-            </Link>
-            <Link
-              href="/resources/help/sms/way2sms-alternative-website/"
-              className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-white/5 px-4 py-2.5 text-[13px] font-semibold text-white transition hover:bg-white/10"
-            >
-              Way2SMS alternatives
-            </Link>
+              Where to report
+            </a>
           </div>
         </div>
       </section>
 
-      {/* Simulator — fully client-side, sends nothing. The educational
-          legal sections below it are still the primary purpose of this
-          page; the simulator just demonstrates the UX so visitors who
-          searched for "SMS bomber" land on the honest answer instead of a
-          working tool elsewhere. */}
+      {/* First steps — numbered two-column list */}
       <Section>
-        <SectionHeader
-          eyebrow="Simulator"
-          title="How an SMS bomber UI works (demo only — sends nothing)."
-          subtitle="A faithful reproduction of the typical interface so you can see exactly what these tools do, with a built-in counter, schedule list and a Protect Number block-list. Every action runs locally in your browser; no SMS is ever transmitted from this page."
-        />
-        <div className="mx-auto mt-10 max-w-6xl">
-          <SmsBomberSimulator />
-        </div>
-      </Section>
-
-      {/* What is an SMS bomber */}
-      <Section>
-        <SectionHeader
-          eyebrow="Definition"
-          title="What is an SMS bomber?"
-          subtitle="Plain English, no euphemisms."
-        />
-        <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm sm:p-8">
-          <p className="text-[15px] leading-relaxed text-foreground/85">
-            An SMS bomber is a script or web tool that triggers dozens to
-            thousands of SMS from public sign-up forms, OTP endpoints, or low-cost
-            gateways — all aimed at a single target mobile number. The intent is
-            to overwhelm the recipient so they cannot see legitimate messages
-            (such as banking OTPs or work notifications).
-          </p>
-          <p className="mt-4 text-[15px] leading-relaxed text-foreground/85">
-            India has no law that names SMS bombers, but the conduct is not a
-            grey area in practice. Even when the sender uses public forms (where
-            each message is technically a separate legitimate SMS), aiming them
-            at a single target can amount to harassment or intimidation, abuse
-            of other services’ forms can breach the IT Act, and commercial
-            content breaks TRAI’s rules.
-          </p>
-          <div className="mt-6 rounded-lg border border-amber-500/30 bg-amber-500/10 p-4">
-            <div className="flex items-start gap-3">
-              <ShieldAlert className="mt-0.5 h-4 w-4 flex-none text-amber-600 dark:text-amber-400" />
-              <p className="text-[13.5px] leading-relaxed text-foreground/90">
-                <strong>SMSLocal does not provide a bomber tool</strong> and
-                never will. This page exists because the term is searched often,
-                and the honest answer deserves to rank — not the tools
-                themselves.
-              </p>
-            </div>
-          </div>
-        </div>
-      </Section>
-
-      {/* Laws that apply */}
-      <Section tone="muted">
-        <SectionHeader
-          eyebrow="The law"
-          title="Three laws that can apply to SMS bombing."
-          subtitle="Which one applies depends on what the messages say, who sends them and who receives them."
-        />
-        <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-3">
-          {LAWS.map((law) => {
-            const Icon = law.icon
-            return (
-              <div
-                key={law.title}
-                className="rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm"
-              >
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary/10 text-primary ring-1 ring-primary/15">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="mt-5 text-base font-semibold">{law.title}</h3>
-                <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
-                  {law.body}
-                </p>
-              </div>
-            )
-          })}
-        </div>
-        <p className="mx-auto mt-6 max-w-5xl text-[12.5px] leading-relaxed text-muted-foreground">
-          Sources, read on 2 November 2026:{" "}
-          <a
-            href="https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf"
-            target="_blank"
-            rel="noopener"
-            className="font-semibold text-primary hover:underline"
-          >
-            IT Act, 2000
-          </a>
-          ,{" "}
-          <a
-            href="https://egazette.gov.in/WriteReadData/2023/250883.pdf"
-            target="_blank"
-            rel="noopener"
-            className="font-semibold text-primary hover:underline"
-          >
-            Bharatiya Nyaya Sanhita, 2023
-          </a>
-          ,{" "}
-          <a
-            href="https://www.meity.gov.in/static/uploads/2024/06/2bf1f0e9f04e6fb4f8fef35e82c42aa5.pdf"
-            target="_blank"
-            rel="noopener"
-            className="font-semibold text-primary hover:underline"
-          >
-            DPDPA, 2023
-          </a>{" "}
-          and{" "}
-          <a
-            href="https://www.trai.gov.in/sites/default/files/2025-02/Regulation_12022025.pdf"
-            target="_blank"
-            rel="noopener"
-            className="font-semibold text-primary hover:underline"
-          >
-            TRAI’s TCCCPR amendment, 2025
-          </a>
-          . This page is general information, not legal advice.
-        </p>
-      </Section>
-
-      {/* Consequences */}
-      <Section>
-        <SectionHeader
-          eyebrow="Consequences"
-          title="What can happen to senders."
-          subtitle="Not hypothetical. These are the standard enforcement paths operators and the Cyber Cell use every day."
-        />
-        <div className="mx-auto mt-10 grid max-w-5xl gap-4 sm:grid-cols-2">
-          {CONSEQUENCES.map((c) => {
-            const Icon = c.icon
-            return (
-              <div
-                key={c.title}
-                className="flex gap-4 rounded-2xl border border-foreground/10 bg-background p-5 shadow-sm"
-              >
-                <div className="flex h-10 w-10 flex-none items-center justify-center rounded-xl bg-amber-500/10 text-amber-600 ring-1 ring-amber-500/25 dark:text-amber-400">
-                  <Icon className="h-5 w-5" />
-                </div>
+        <div id="first-steps" className="mx-auto max-w-5xl scroll-mt-24">
+          <SectionHeader
+            eyebrow="Right now"
+            title="Four things to do first."
+            subtitle="These keep you safe while the messages are still arriving."
+          />
+          <ol className="mt-12 grid gap-x-12 gap-y-10 sm:grid-cols-2">
+            {FIRST_STEPS.map((s, i) => (
+              <li key={s.title} className="flex gap-5">
+                <span className="text-3xl font-semibold tabular-nums text-primary/70">{i + 1}</span>
                 <div>
-                  <h3 className="text-sm font-semibold">{c.title}</h3>
-                  <p className="mt-1.5 text-[13px] leading-relaxed text-muted-foreground">
-                    {c.body}
-                  </p>
+                  <h3 className="text-base font-semibold text-foreground">{s.title}</h3>
+                  <p className="mt-1.5 text-[14px] leading-relaxed text-muted-foreground">{s.body}</p>
                 </div>
-              </div>
-            )
-          })}
-        </div>
-      </Section>
-
-      {/* Why people search for it */}
-      <Section tone="muted">
-        <SectionHeader
-          eyebrow="Reasons people look this up"
-          title="Four common reasons — and the legitimate answer for each."
-        />
-        <div className="mx-auto mt-10 grid max-w-4xl gap-4">
-          {REASONS.map((r) => (
-            <div
-              key={r.q}
-              className="rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm"
-            >
-              <div className="flex items-start gap-3">
-                <div className="mt-0.5 flex h-7 w-7 flex-none items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <CheckCircle2 className="h-4 w-4" />
-                </div>
-                <div className="flex-1">
-                  <p className="text-[14.5px] font-semibold text-foreground/90">
-                    {r.q}
-                  </p>
-                  <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">
-                    {r.a}
-                  </p>
-                  {r.cta ? (
-                    <Link
-                      href={r.cta.href}
-                      className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary hover:brightness-110"
-                    >
-                      {r.cta.label}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </Link>
-                  ) : null}
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* Other names people search for — same abuse, same legal answer */}
-      <Section>
-        <SectionHeader
-          eyebrow="Other names for the same thing"
-          title="Fake message senders, OTP bombers, SMS blasters & spam senders."
-          subtitle="Different search terms, the same abuse — and the same legal answer for each."
-        />
-        <div className="mx-auto mt-10 grid max-w-4xl gap-4 sm:grid-cols-2">
-          {RELATED_TERMS.map((t) => (
-            <div
-              key={t.term}
-              className="rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm"
-            >
-              <h3 className="text-[15px] font-semibold text-foreground">{t.term}</h3>
-              <p className="mt-2 text-[13.5px] leading-relaxed text-muted-foreground">{t.what}</p>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-foreground/85">
-                <span className="font-semibold text-foreground">The legal way: </span>
-                {t.legal}
-              </p>
-              <Link
-                href={t.href}
-                className="mt-3 inline-flex items-center gap-1.5 text-[13px] font-semibold text-primary hover:brightness-110"
-              >
-                {t.label}
-                <ArrowRight className="h-3.5 w-3.5" />
-              </Link>
-            </div>
-          ))}
-        </div>
-      </Section>
-
-      {/* If you're being targeted */}
-      <Section>
-        <div className="mx-auto max-w-3xl rounded-2xl border border-foreground/10 bg-background p-7 shadow-sm sm:p-9">
-          <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.15em] text-primary">
-            <Siren className="h-4 w-4" /> If you’re the target
-          </div>
-          <h2 className="mt-3 text-balance text-2xl font-semibold sm:text-3xl">
-            What to do if your number is being SMS-bombed.
-          </h2>
-          <ol className="mt-6 space-y-4 text-[14px] leading-relaxed text-foreground/85">
-            <li className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md bg-primary/10 text-[11px] font-bold text-primary">
-                01
-              </span>
-              <span>
-                <strong>Don’t reply.</strong> Replies confirm the number is
-                active and in use, which is what the bomber is checking for.
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md bg-primary/10 text-[11px] font-bold text-primary">
-                02
-              </span>
-              <span>
-                <strong>Capture evidence.</strong> Screenshot the flood — full
-                screens showing the sender IDs, timestamps, and your own
-                clock/battery for context. Export SMS logs if your phone
-                supports it.
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md bg-primary/10 text-[11px] font-bold text-primary">
-                03
-              </span>
-              <span>
-                <strong>File a cybercrime complaint.</strong> Go to{" "}
-                <a
-                  href="https://cybercrime.gov.in"
-                  target="_blank"
-                  rel="noopener"
-                  className="font-semibold text-primary hover:underline"
-                >
-                  cybercrime.gov.in
-                </a>{" "}
-                and file under the “Report Other Cybercrimes” flow. Attach your
-                screenshots. You will get a complaint reference number you can
-                track.
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md bg-primary/10 text-[11px] font-bold text-primary">
-                04
-              </span>
-              <span>
-                <strong>Notify your operator.</strong> Send the complaint
-                reference to your mobile operator’s customer care and ask for
-                CLI barring or enhanced anti-spam on your line. For DND
-                violations specifically, complain via SMS to 1909 with the
-                offending sender ID, date and time.
-              </span>
-            </li>
-            <li className="flex gap-3">
-              <span className="mt-0.5 flex h-6 w-6 flex-none items-center justify-center rounded-md bg-primary/10 text-[11px] font-bold text-primary">
-                05
-              </span>
-              <span>
-                <strong>Rotate OTPs during the attack.</strong> If the flood is
-                hiding a real attack (e.g. credential stuffing triggering OTPs),
-                disable SMS 2FA temporarily, switch to an authenticator app, and
-                review bank / email login alerts for the last 24 hours.
-              </span>
-            </li>
+              </li>
+            ))}
           </ol>
         </div>
       </Section>
 
-      {/* FAQ */}
+      {/* Filter on your phone — side-by-side columns */}
       <Section tone="muted">
-        <SectionHeader eyebrow="FAQ" title="Frequently asked questions." />
-        <div className="mx-auto mt-10 max-w-3xl divide-y divide-foreground/10 rounded-2xl border border-foreground/10 bg-background shadow-sm">
+        <SectionHeader
+          eyebrow="On your phone"
+          title="Filter the messages on Android and iPhone."
+          subtitle="Bombers use many different senders, so blocking one number rarely helps. Spam filters do more."
+        />
+        <div className="mx-auto mt-12 grid max-w-5xl gap-12 md:grid-cols-2">
+          <div className="border-l-2 border-primary/40 pl-6">
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+              <Smartphone className="h-5 w-5 text-primary" /> Android (Google Messages)
+            </h3>
+            <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-foreground/85">
+              <li>Open Messages, tap your profile picture, then Messages settings.</li>
+              <li>Go to Spam protection and turn it on.</li>
+              <li>Long-press a spam conversation and choose Block, then tick Report spam.</li>
+            </ul>
+            <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
+              Menu names can differ on Samsung and other phones that use their own messaging app.
+            </p>
+          </div>
+          <div className="border-l-2 border-primary/40 pl-6">
+            <h3 className="flex items-center gap-2 text-lg font-semibold text-foreground">
+              <Smartphone className="h-5 w-5 text-primary" /> iPhone
+            </h3>
+            <ul className="mt-4 space-y-3 text-[14px] leading-relaxed text-foreground/85">
+              <li>Open Settings, then Messages (Settings, Apps, Messages on newer iOS).</li>
+              <li>Turn on Filter Unknown Senders so messages from unknown numbers go to a separate list.</li>
+              <li>To block a sender, open the message, tap the name at the top and choose Block Caller.</li>
+            </ul>
+            <p className="mt-4 text-[13px] leading-relaxed text-muted-foreground">
+              Filtering does not delete OTPs. You can still find a real code when you need one.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      {/* Report — row list */}
+      <Section>
+        <div id="report" className="mx-auto max-w-5xl scroll-mt-24">
+          <SectionHeader
+            eyebrow="Report it"
+            title="Where to report SMS bombing in India."
+            subtitle="Use the route that fits what is happening. You can use more than one."
+          />
+          <div className="mt-12 divide-y divide-foreground/10 border-y border-foreground/10">
+            {REPORT_ROUTES.map((r) => (
+              <div key={r.where} className="grid gap-3 py-7 md:grid-cols-3 md:gap-10">
+                <div>
+                  <h3 className="text-base font-semibold text-foreground">{r.where}</h3>
+                  <a
+                    href={r.href}
+                    target="_blank"
+                    rel="noopener"
+                    className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-primary hover:underline"
+                  >
+                    {r.linkLabel} <ArrowRight className="h-3 w-3" />
+                  </a>
+                </div>
+                <div className="md:col-span-2">
+                  <p className="text-[14px] leading-relaxed text-foreground/85">{r.use}</p>
+                  <p className="mt-2 text-[13px] text-muted-foreground">{r.note}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+          <p className="mt-6 text-[12.5px] leading-relaxed text-muted-foreground">
+            Details checked on 2 December 2026 on the Sanchar Saathi, TRAI and cybercrime.gov.in websites.
+          </p>
+        </div>
+      </Section>
+
+      {/* Law — short prose with a definition list */}
+      <Section tone="muted">
+        <div className="mx-auto grid max-w-5xl gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.15em] text-primary">The law</p>
+            <h2 className="mt-3 text-balance text-3xl font-semibold tracking-tight">
+              Is SMS bombing illegal in India?
+            </h2>
+            <p className="mt-4 text-[14.5px] leading-relaxed text-muted-foreground">
+              No law names SMS bombers, but using one can break several. Operators keep subscriber and
+              traffic records, so the sender is often traceable after a complaint.
+            </p>
+          </div>
+          <dl className="space-y-6">
+            {LAWS.map((l) => (
+              <div key={l.name}>
+                <dt className="text-[15px] font-semibold text-foreground">{l.name}</dt>
+                <dd className="mt-1 text-[14px] leading-relaxed text-muted-foreground">{l.body}</dd>
+              </div>
+            ))}
+            <p className="text-[12.5px] leading-relaxed text-muted-foreground">
+              Sources:{" "}
+              <a
+                href="https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf"
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-primary hover:underline"
+              >
+                IT Act, 2000
+              </a>
+              ,{" "}
+              <a
+                href="https://egazette.gov.in/WriteReadData/2023/250883.pdf"
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-primary hover:underline"
+              >
+                Bharatiya Nyaya Sanhita, 2023
+              </a>{" "}
+              and{" "}
+              <a
+                href="https://www.trai.gov.in/sites/default/files/2025-02/Regulation_12022025.pdf"
+                target="_blank"
+                rel="noopener"
+                className="font-semibold text-primary hover:underline"
+              >
+                TRAI’s TCCCPR amendment, 2025
+              </a>
+              . General information, not legal advice.
+            </p>
+          </dl>
+        </div>
+      </Section>
+
+      {/* FAQ */}
+      <Section>
+        <SectionHeader eyebrow="FAQ" title="Common questions." />
+        <div className="mx-auto mt-10 max-w-3xl divide-y divide-foreground/10 border-y border-foreground/10">
           {FAQ.map((f) => (
-            <details key={f.q} className="group p-5 sm:p-6">
+            <details key={f.q} className="group py-5">
               <summary className="flex cursor-pointer list-none items-start justify-between gap-4">
-                <span className="text-[15px] font-semibold text-foreground/90">
-                  {f.q}
-                </span>
-                <span className="mt-1 flex h-5 w-5 flex-none items-center justify-center rounded-full bg-primary/10 text-primary transition group-open:rotate-45">
-                  <span className="text-[14px] leading-none">+</span>
-                </span>
+                <span className="text-[15px] font-semibold text-foreground/90">{f.q}</span>
+                <span className="mt-0.5 text-lg leading-none text-primary transition group-open:rotate-45">+</span>
               </summary>
-              <p className="mt-3 text-[13.5px] leading-relaxed text-muted-foreground">
-                {f.a}
-              </p>
+              <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{f.a}</p>
             </details>
           ))}
         </div>
       </Section>
 
-      {/* Comparison strip */}
-      <Section>
-        <SectionHeader
-          eyebrow="The honest choice"
-          title="SMS bomber vs. SMSLocal Bulk SMS."
-        />
-        <div className="mx-auto mt-10 grid max-w-5xl gap-4 md:grid-cols-2">
-          <div className="rounded-2xl border border-amber-500/30 bg-amber-500/5 p-6">
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-amber-700 dark:text-amber-300">
-              <XCircle className="h-4 w-4" /> SMS Bomber
-            </div>
-            <ul className="mt-5 space-y-3 text-[13.5px] leading-relaxed text-foreground/85">
-              <li className="flex gap-2.5">
-                <XCircle className="mt-0.5 h-4 w-4 flex-none text-amber-600" />
-                Can break the IT Act, the Bharatiya Nyaya Sanhita and, for commercial messages, TRAI’s TCCCPR 2018.
-              </li>
-              <li className="flex gap-2.5">
-                <XCircle className="mt-0.5 h-4 w-4 flex-none text-amber-600" />
-                A number used for commercial spam can be restricted, disconnected and blacklisted.
-              </li>
-              <li className="flex gap-2.5">
-                <XCircle className="mt-0.5 h-4 w-4 flex-none text-amber-600" />
-                Traceable — operators hold subscriber and traffic records that investigators can request.
-              </li>
-              <li className="flex gap-2.5">
-                <XCircle className="mt-0.5 h-4 w-4 flex-none text-amber-600" />
-                Unreliable — many OTP endpoints now rate-limit repeated requests.
-              </li>
-              <li className="flex gap-2.5">
-                <XCircle className="mt-0.5 h-4 w-4 flex-none text-amber-600" />
-                No delivery reports, no compliance trail, no legitimate use case.
-              </li>
-            </ul>
-          </div>
-
-          <div className="rounded-2xl border border-primary/30 bg-primary/5 p-6">
-            <div className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-primary">
-              <CheckCircle2 className="h-4 w-4" /> SMSLocal Bulk SMS
-            </div>
-            <ul className="mt-5 space-y-3 text-[13.5px] leading-relaxed text-foreground/85">
-              <li className="flex gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-primary" />
-                DLT-registered, TRAI-compliant — every send is auditable.
-              </li>
-              <li className="flex gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-primary" />
-                Send 1M+ messages in minutes with approved Sender IDs and templates.
-              </li>
-              <li className="flex gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-primary" />
-                Per-recipient delivery receipts via webhook or dashboard.
-              </li>
-              <li className="flex gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-primary" />
-                Pay-as-you-go starting at ₹0.1050 / SMS.
-              </li>
-              <li className="flex gap-2.5">
-                <CheckCircle2 className="mt-0.5 h-4 w-4 flex-none text-primary" />
-                Legal, scalable, and the only path that works at enterprise scale.
-              </li>
-            </ul>
-          </div>
-        </div>
-      </Section>
-
       <ProductFinalCta
-        title="Send bulk SMS the right way."
-        description="DLT-registered infrastructure and a team that has onboarded over 30,000 Indian businesses on compliant messaging."
-        primaryCta={{ label: "Start your trial", href: "/signup/" }}
+        title="Need to send SMS to many people, legally?"
+        description="Businesses send bulk SMS to customers who opted in, through DLT-registered Sender IDs and approved templates."
+        primaryCta={{ label: "See Bulk SMS", href: "/products/bulk-sms/" }}
         secondaryCta={{ label: "Read DLT guide", href: "/blog/dlt-registration-guide/" }}
       />
       <SiteFooter />

@@ -351,7 +351,7 @@ export function SecuritySplit() {
             </ul>
             <div className="flex items-center justify-between border-t border-border bg-secondary/40 px-5 py-3.5 text-[14px] sm:px-7">
               <span className="font-semibold tabular-nums text-foreground">{done} of {TASKS.length} handled for you</span>
-              <Link href="/platform/security/" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">Learn about security <ArrowRight className="h-4 w-4" /></Link>
+              <Link href="/platform/" className="inline-flex items-center gap-1.5 font-semibold text-primary hover:underline">Learn about security <ArrowRight className="h-4 w-4" /></Link>
             </div>
           </div>
         </div>

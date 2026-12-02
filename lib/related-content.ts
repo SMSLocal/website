@@ -138,6 +138,21 @@ const LINKS = {
     label: "DPDPA notice",
     blurb: "How we handle your data under India's Digital Personal Data Protection Act.",
   },
+  glossary: {
+    href: "/resources/glossary/",
+    label: "Messaging glossary",
+    blurb: "Plain-English meanings of DLT, Sender ID, DLR and other Indian messaging terms.",
+  },
+  changelog: {
+    href: "/resources/changelog/",
+    label: "Changelog",
+    blurb: "New features and fixes, release by release.",
+  },
+  status: {
+    href: "/resources/status/",
+    label: "System status",
+    blurb: "Current platform health and past incidents.",
+  },
   about: {
     href: "/company/about/",
     label: "About SMSLocal",
@@ -398,7 +413,7 @@ export const RELATED_CONTENT: Record<string, RelatedContent> = {
     groups: [
       products("bulkSms", "whatsapp", "otp"),
       solutions("ecommerce", "banking", "healthcare"),
-      resources("developers", "dpdpa", "pricing"),
+      resources("developers", "glossary", "changelog", "status", "dpdpa"),
     ],
   },
   "/company/about": {
