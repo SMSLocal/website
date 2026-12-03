@@ -29,7 +29,6 @@ import { RelatedContent } from "@/components/shared/related-content"
 import { SaasFaq } from "@/components/solution/saas-faq"
 import {
   CapabilityGrid,
-  CompareTable,
   HowItWorks,
   ProductFinalCta,
   Section,
@@ -578,22 +577,6 @@ export default function LiveChatPage() {
             </div>
           </div>
         </Section>
-
-        {/* ── Compare table ── */}
-        <CompareTable
-          eyebrow="Compared"
-          title="SMSLocal vs Other Live Chat Tools"
-          columns={["SMSLocal", "Intercom", "Crisp", "Tidio", "Freshchat"]}
-          rows={[
-            { feature: "Free forever plan", cells: ["yes", "no", "yes", "yes", "yes"] },
-            { feature: "WhatsApp integration", cells: ["yes", "yes", "partial", "partial", "yes"] },
-            { feature: "AI suggested replies", cells: ["yes", "yes", "no", "yes", "partial"] },
-            { feature: "Unified SMS + Chat inbox", cells: ["yes", "no", "no", "no", "partial"] },
-            { feature: "No per-seat pricing on free", cells: ["yes", "no", "yes", "yes", "no"] },
-            { feature: "Indian rupee billing", cells: ["yes", "no", "no", "no", "yes"] },
-          ]}
-          footnote="Competitor feature sets change — re-verify before publishing."
-        />
 
         {/* ── FAQ ── */}
         <SaasFaq

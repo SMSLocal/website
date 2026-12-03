@@ -115,8 +115,8 @@ const LINKS = {
   // Resources / conversion
   pricing: {
     href: "/company/contact/",
-    label: "Talk to sales",
-    blurb: "Volume-tier SMS, pay-as-you-go WhatsApp, and 24-month wallet validity.",
+    label: "Book a demo",
+    blurb: "See the platform with our team and get answers for your use case.",
   },
   developers: {
     href: "/developers/",
@@ -131,7 +131,7 @@ const LINKS = {
   msg91: {
     href: "/compare/smslocal-vs-msg91/",
     label: "SMSLocal vs MSG91",
-    blurb: "Fifteen-row comparison of routing, pricing, WhatsApp depth, and support.",
+    blurb: "How the two compare on SMS, OTP, WhatsApp, DLT support and developer tools.",
   },
   dpdpa: {
     href: "/legal/dpdpa/",

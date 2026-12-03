@@ -20,7 +20,6 @@ import { SiteFooter } from "@/components/landing/site-footer"
 import { RelatedContent } from "@/components/shared/related-content"
 import {
   ProductHero,
-  LogosStrip,
   FeatureGrid,
   BulletList,
   CompareTable,
@@ -127,7 +126,6 @@ export default function ResellerPage() {
           visual={<ResellerVisual />}
         />
 
-        <LogosStrip label="Trusted by agencies, ISVs, and telecom resellers across India" count={7} />
 
         <Section>
           <SectionHeader

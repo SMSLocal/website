@@ -21,7 +21,7 @@ import { SiteFooter } from "@/components/landing/site-footer"
 import { RelatedContent } from "@/components/shared/related-content"
 import {
   CapabilityGrid,
-  CompareTable,
+  CompareLinks,
   DeepDiveFeatures,
   Faq,
   HowItWorks,
@@ -58,13 +58,13 @@ export default function BulkSmsPage() {
           compact
           eyebrow="Bulk SMS"
           title={<>Bulk SMS that actually gets delivered</>}
-          subtitle="Launch DLT-compliant bulk SMS campaigns with smart route failover, real-time delivery reports, and AI-powered routing that hits 98% delivery in under one second. Built for Indian businesses since 2019."
+          subtitle="Launch DLT-compliant bulk SMS campaigns with smart route failover, real-time delivery reports, and smart routing across Jio, Airtel, Vi and BSNL."
           primaryCta={{ label: "Start your trial", href: "/signup/" }}
-          secondaryCta={{ label: "Talk to sales", href: "/company/contact/" }}
+          secondaryCta={{ label: "Book a demo", href: "/company/contact/" }}
           trustBar={[
-            { icon: Zap, label: "98% delivery in under 1 second" },
-            { icon: ShieldCheck, label: "99.99% platform uptime" },
-            { icon: ShieldCheck, label: "DLT-compliant · TRAI-approved" },
+            { icon: Zap, label: "Real-time delivery reports" },
+            { icon: ShieldCheck, label: "Smart route failover" },
+            { icon: ShieldCheck, label: "DLT-compliant templates" },
             { icon: Languages, label: "10+ Indian languages (Unicode)" },
           ]}
           visual={<BulkSmsVisual />}
@@ -83,12 +83,12 @@ export default function BulkSmsPage() {
             {
               icon: Search,
               title: "Wrong-number detection",
-              body: "Invalid numbers are flagged before send, so your credits aren't wasted on numbers that will never receive. Saves 5–15% on typical campaign lists.",
+              body: "Invalid numbers are flagged before send, so your credits aren't wasted on numbers that will never receive.",
             },
             {
               icon: RefreshCw,
               title: "Failed-campaign resend",
-              body: "Messages that fail on the primary route are automatically retried on an alternate route. Recovers 10–30% of deliveries other platforms simply write off.",
+              body: "Messages that fail on the primary route are automatically retried on an alternate route.",
             },
             {
               icon: Waypoints,
@@ -100,12 +100,12 @@ export default function BulkSmsPage() {
 
         <HowItWorks
           eyebrow="How it works"
-          title="From signup to live campaign in a morning"
+          title="From signup to your first campaign"
           subtitle="DLT registration support is included — our team handles the portal dance across Jio, Airtel, Vi and BSNL."
           steps={[
             {
               title: "Sign up free",
-              body: "Create your account in 2 minutes. Start your trial to test every feature. No card, no commitment.",
+              body: "Create your account and start your trial to test every feature.",
             },
             {
               title: "Register your DLT entity",
@@ -157,10 +157,10 @@ export default function BulkSmsPage() {
           src="/products/bulk-sms-delivery-reports-dashboard.png"
           imageWidth={1400}
           imageHeight={500}
-          alt="SMSLocal bulk SMS delivery dashboard showing every send, real-time delivery receipts, per-carrier breakdown and automatic retries for millions of messages in a single view."
+          alt="SMSLocal bulk SMS delivery dashboard showing every send, real-time delivery receipts, per-carrier breakdown and automatic retries in a single view."
           eyebrow="Built for scale"
           headline="Every send, every delivery receipt, every retry — in one view."
-          caption="Teams running millions of messages a month need to see what shipped, what bounced, and what&apos;s still in the queue without opening five tools."
+          caption="Teams sending large campaigns need to see what shipped, what bounced, and what&apos;s still in the queue without opening five tools."
         />
 
         <UseCasesGrid
@@ -195,44 +195,37 @@ export default function BulkSmsPage() {
         <Faq
           eyebrow="FAQs"
           title="Bulk SMS — the common questions"
+          schemaPath="/products/bulk-sms"
           items={[
-            { q: "What's the minimum amount to start sending bulk SMS?", a: "Top up from ₹100 onwards, or start your trial to test the platform first." },
             { q: "Do I need DLT registration to send bulk SMS in India?", a: "Yes — DLT is mandatory under TRAI rules. Our team helps you register across every operator." },
+            { q: "What's the difference between promotional, transactional and service SMS?", a: "Promotional SMS carries offers and ads, and does not reach people who have blocked promotions. Transactional SMS covers OTPs and alerts such as bank transaction messages. Service SMS covers updates a customer expects, like order, delivery or booking confirmations. Each type needs its own DLT-approved template." },
             { q: "Can I send promotional SMS to DND numbers?", a: "Only with the customer's explicit digital consent. Without it, promotional SMS goes only to customers who have not blocked promotions, between 9 AM and 9 PM IST. Transactional and service SMS are not blocked by DND and are not limited to those hours." },
-            { q: "How fast are messages delivered?", a: "98% of messages land in under 1 second thanks to direct operator connections." },
+            { q: "Can I send transactional SMS and OTPs from my own app?", a: "Yes. The REST API sends SMS from your own software using your DLT-approved templates, and webhooks return a delivery receipt for every message. For login and payment codes, see the OTP SMS API." },
             { q: "Can I send SMS in Hindi, Tamil, or other Indian languages?", a: "Yes. Unicode is built in; 10+ Indian scripts are supported." },
-            { q: "Do credits expire?", a: "Tier 1 (₹100–₹3,999) has unlimited validity. Every higher tier is valid for 24 months." },
-            { q: "Is there a monthly subscription or setup fee?", a: "No. No setup fee, no monthly plan, no commitment." },
-            { q: "What's the delivery rate I should expect?", a: "98–99% on clean DLT-compliant traffic. Wrong numbers and failed campaigns are recovered automatically." },
+            { q: "Can I schedule a campaign?", a: "Yes. Upload your list, choose an approved template, and send it now or schedule it for later." },
+            { q: "What reports do I get?", a: "A live delivery feed while a campaign sends, a breakdown by operator, click tracking on links, and reports you can export." },
+            { q: "What happens to numbers that are wrong or fail?", a: "Invalid numbers are flagged before you send, and messages that fail on the main route are retried on a backup route." },
           ]}
         />
 
-        <CompareTable
-          eyebrow="Compared"
-          title="SMSLocal vs other Indian bulk SMS providers"
-          subtitle="A quick look at the capabilities that decide whether your campaign lands."
-          columns={["SMSLocal", "Fast2SMS", "Textlocal", "MSG91"]}
-          rows={[
-            { feature: "Volume-tier pricing", cells: ["yes", "yes", "partial", "yes"] },
-            { feature: "Wrong-number detection", cells: ["yes", "no", "no", "no"] },
-            { feature: "Failed-campaign resend", cells: ["yes", "no", "no", "partial"] },
-            { feature: "Smart route failover", cells: ["yes", "no", "partial", "partial"] },
-            { feature: "DLT fully managed in-app", cells: ["yes", "partial", "yes", "yes"] },
-            { feature: "WhatsApp Business API integrated", cells: ["yes", "partial", "no", "yes"] },
-            { feature: "AI agents in 8 Indian languages", cells: ["yes", "no", "no", "no"] },
+        <CompareLinks
+          title="Comparing bulk SMS providers?"
+          subtitle="Side-by-side looks at SMSLocal and other SMS providers used in India."
+          links={[
+            { href: "/compare/smslocal-vs-msg91/", label: "SMSLocal vs MSG91" },
+            { href: "/compare/smslocal-vs-fast2sms/", label: "SMSLocal vs Fast2SMS" },
+            { href: "/compare/smslocal-vs-textlocal/", label: "SMSLocal vs Textlocal" },
+            { href: "/compare/smslocal-vs-twilio/", label: "SMSLocal vs Twilio" },
           ]}
-          footnote="Tick marks reflect publicly documented capabilities at time of publication and should be re-verified before launch."
-          ctaLabel="See the full Bulk SMS comparison"
-          ctaHref="/compare/smslocal-vs-msg91"
         />
 
         <RelatedContent path="/products/bulk-sms" />
 
         <ProductFinalCta
           title="Ready to send?"
-          subtitle="Two-minute signup. DLT registration support included."
+          subtitle="Create your account and send your first campaign. DLT registration support included."
           primaryCta={{ label: "Start your trial", href: "/signup/" }}
-          secondaryCta={{ label: "Talk to sales", href: "/company/contact/" }}
+          secondaryCta={{ label: "Book a demo", href: "/company/contact/" }}
         />
       </main>
       <SiteFooter />

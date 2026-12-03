@@ -13,7 +13,6 @@ import {
   ShoppingBag,
   Sparkles,
   Workflow,
-  Zap,
 } from "lucide-react"
 import { AnnouncementStrip } from "@/components/landing/announcement-strip"
 import { SiteHeader } from "@/components/landing/site-header"
@@ -21,7 +20,7 @@ import { SiteFooter } from "@/components/landing/site-footer"
 import { RelatedContent } from "@/components/shared/related-content"
 import {
   CapabilityGrid,
-  CompareTable,
+  CompareLinks,
   DeepDiveFeatures,
   Faq,
   HowItWorks,
@@ -58,14 +57,14 @@ export default function WhatsAppPage() {
           compact
           eyebrow="WhatsApp Business API"
           title={<>WhatsApp Business API with AI agents in 8 Indian languages</>}
-          subtitle="Run broadcasts, build visual chatbot flows, and let AI agents handle routine customer queries across eight Indian languages. Zero setup fee, no monthly plan — only pay for the conversations you actually have."
+          subtitle="Run broadcasts, build visual chatbot flows, and let AI agents handle routine customer queries across eight Indian languages. All from one shared inbox."
           primaryCta={{ label: "Start your trial", href: "/signup/" }}
-          secondaryCta={{ label: "Talk to sales", href: "/company/contact/" }}
+          secondaryCta={{ label: "Book a demo", href: "/company/contact/" }}
           trustBar={[
             { icon: ShieldCheck, label: "Native WhatsApp BSP" },
             { icon: Languages, label: "Templates in 11 Indian languages" },
-            { icon: CheckCircle2, label: "Zero setup · no monthly plan" },
-            { icon: Zap, label: "Live in 10 min after Meta verification" },
+            { icon: CheckCircle2, label: "Meta-approved message templates" },
+            { icon: Inbox, label: "Shared team inbox with AI handoff" },
           ]}
           visual={<WhatsAppVisual />}
         />
@@ -82,24 +81,24 @@ export default function WhatsAppPage() {
             {
               icon: Workflow,
               title: "Visual chatbot builder",
-              body: "Drag-and-drop flow designer. Conditional branches. CRM integration. Publish an AI-powered flow in under an hour without writing a line of code.",
+              body: "Drag-and-drop flow designer. Conditional branches. CRM integration. Publish flows without writing code.",
             },
             {
               icon: Inbox,
               title: "Shared team inbox",
-              body: "Multi-agent inbox with assignment, tags, and internal notes. AI handles the first line; humans pick up complex queries. No per-seat licence fees.",
+              body: "Multi-agent inbox with assignment, tags, and internal notes. AI handles the first line; humans pick up complex queries.",
             },
             {
               icon: Bot,
               title: "AI agents (optional add-on)",
-              body: "Plug an AI agent into the same inbox to deflect 40–60% of repeat queries. Trained only on your docs, replies in whichever Indian language the customer writes in, clean handoff to humans on complex threads.",
+              body: "Plug an AI agent into the same inbox to answer repeat queries. Trained only on your docs, replies in whichever Indian language the customer writes in, clean handoff to humans on complex threads.",
             },
           ]}
         />
 
         <HowItWorks
           eyebrow="How it works"
-          title="From Meta verification to first broadcast — same day"
+          title="From Meta verification to your first broadcast"
           steps={[
             {
               title: "Sign up free",
@@ -107,15 +106,15 @@ export default function WhatsAppPage() {
             },
             {
               title: "Connect your Meta account",
-              body: "Standard Meta Business Manager verification — usually takes under 48 hours.",
+              body: "Verify your business in Meta Business Manager. We guide you through each step.",
             },
             {
-              title: "Top up your wallet",
-              body: "Minimum ₹100. Use the balance for broadcasts, AI conversations, or utility messages.",
+              title: "Get templates approved",
+              body: "Write your message templates in the dashboard and submit them to Meta for approval.",
             },
             {
               title: "Launch",
-              body: "Build your first broadcast, chatbot flow, or AI agent — no monthly plan, no commitment.",
+              body: "Send your first broadcast, publish a chatbot flow, or switch on an AI agent.",
             },
           ]}
         />
@@ -125,66 +124,27 @@ export default function WhatsAppPage() {
           title="Built for how Indian customers actually chat"
           items={[
             {
-              title: "Per-message pricing, transparent and auditable",
-              body: "Meta bills WhatsApp per delivered message, priced by category — marketing, utility, authentication, or service — at its published India rates. We don't mark them up and we don't add a platform fee on top. Your invoice shows the message count against every category, with GST added once at the bottom.",
+              title: "Templates in your customers' language",
+              body: "Write message templates in English or any of 11 Indian languages, submit them to Meta from the dashboard, and follow each one from draft to approved. When customers reply, the AI agent answers in whichever of eight Indian languages they write in.",
               visual: (
-                <svg viewBox="0 0 480 360" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="WhatsApp message invoice showing utility, marketing, authentication and service categories billed at Meta India rates with GST and zero platform markup">
+                <svg viewBox="0 0 480 360" width="100%" xmlns="http://www.w3.org/2000/svg" aria-label="WhatsApp template list with the same order update written in English, Hindi, Tamil and Bengali, each showing its Meta approval status">
                   <rect width="480" height="360" fill="#0a1f18" rx="12"/>
                   <rect x="16" y="16" width="448" height="328" rx="10" fill="#0d2820" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
-                  <rect x="16" y="16" width="448" height="46" rx="10" fill="#0f3025"/>
-                  <rect x="16" y="46" width="448" height="16" fill="#0f3025"/>
-                  <text x="32" y="44" fontFamily="system-ui,sans-serif" fontSize="13" fontWeight="700" fill="rgba(255,255,255,0.9)">Sample invoice · October 2026</text>
-                  <rect x="326" y="24" width="122" height="22" rx="11" fill="rgba(37,211,102,0.12)" stroke="rgba(37,211,102,0.3)" strokeWidth="1"/>
-                  <text x="387" y="39" textAnchor="middle" fontFamily="system-ui,sans-serif" fontSize="10" fontWeight="600" fill="#25d366">Meta rates · No markup</text>
-                  <text x="32" y="82" fontFamily="system-ui,sans-serif" fontSize="10" fontWeight="600" fill="rgba(255,255,255,0.35)" letterSpacing="0.5">CATEGORY</text>
-                  <text x="230" y="82" fontFamily="system-ui,sans-serif" fontSize="10" fontWeight="600" fill="rgba(255,255,255,0.35)" letterSpacing="0.5">MESSAGES</text>
-                  <text x="336" y="82" fontFamily="system-ui,sans-serif" fontSize="10" fontWeight="600" fill="rgba(255,255,255,0.35)" letterSpacing="0.5">RATE</text>
-                  <text x="456" y="82" textAnchor="end" fontFamily="system-ui,sans-serif" fontSize="10" fontWeight="600" fill="rgba(255,255,255,0.35)" letterSpacing="0.5">AMOUNT</text>
-                  <line x1="24" y1="88" x2="456" y2="88" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
-                  <rect x="24" y="95" width="10" height="10" rx="2" fill="#3b82f6"/>
-                  <text x="40" y="105" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.8)">Utility</text>
-                  <text x="230" y="105" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.7)">12,400</text>
-                  <text x="336" y="105" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.55)">₹0.115</text>
-                  <text x="456" y="105" textAnchor="end" fontFamily="system-ui,sans-serif" fontSize="12" fontWeight="600" fill="rgba(255,255,255,0.85)">₹1,426</text>
-                  <line x1="24" y1="114" x2="456" y2="114" stroke="rgba(255,255,255,0.04)" strokeWidth="1"/>
-                  <rect x="24" y="119" width="10" height="10" rx="2" fill="#f59e0b"/>
-                  <text x="40" y="129" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.8)">Marketing</text>
-                  <text x="230" y="129" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.7)">3,800</text>
-                  <text x="336" y="129" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.55)">₹0.8631</text>
-                  <text x="456" y="129" textAnchor="end" fontFamily="system-ui,sans-serif" fontSize="12" fontWeight="600" fill="rgba(255,255,255,0.85)">₹3,280</text>
-                  <line x1="24" y1="138" x2="456" y2="138" stroke="rgba(255,255,255,0.04)" strokeWidth="1"/>
-                  <rect x="24" y="143" width="10" height="10" rx="2" fill="#a78bfa"/>
-                  <text x="40" y="153" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.8)">Authentication</text>
-                  <text x="230" y="153" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.7)">8,200</text>
-                  <text x="336" y="153" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.55)">₹0.115</text>
-                  <text x="456" y="153" textAnchor="end" fontFamily="system-ui,sans-serif" fontSize="12" fontWeight="600" fill="rgba(255,255,255,0.85)">₹943</text>
-                  <line x1="24" y1="162" x2="456" y2="162" stroke="rgba(255,255,255,0.04)" strokeWidth="1"/>
-                  <rect x="24" y="167" width="10" height="10" rx="2" fill="#25d366"/>
-                  <text x="40" y="177" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.8)">Service (first 1,000 free)</text>
-                  <text x="230" y="177" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.7)">6,200</text>
-                  <text x="336" y="177" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.55)">₹0.115</text>
-                  <text x="456" y="177" textAnchor="end" fontFamily="system-ui,sans-serif" fontSize="12" fontWeight="600" fill="rgba(255,255,255,0.85)">₹598</text>
-                  <line x1="24" y1="186" x2="456" y2="186" stroke="rgba(255,255,255,0.07)" strokeWidth="1"/>
-                  <text x="280" y="205" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.45)">Subtotal</text>
-                  <text x="456" y="205" textAnchor="end" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.7)">₹6,247</text>
-                  <text x="280" y="223" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.45)">GST 18%</text>
-                  <text x="456" y="223" textAnchor="end" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.7)">₹1,124</text>
-                  <text x="280" y="241" fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.45)">Platform fee</text>
-                  <text x="456" y="241" textAnchor="end" fontFamily="system-ui,sans-serif" fontSize="12" fontWeight="700" fill="#25d366">₹0</text>
-                  <line x1="270" y1="248" x2="456" y2="248" stroke="rgba(255,255,255,0.08)" strokeWidth="1"/>
-                  <rect x="270" y="254" width="186" height="34" rx="7" fill="rgba(37,211,102,0.08)" stroke="rgba(37,211,102,0.2)" strokeWidth="1"/>
-                  <text x="284" y="276" fontFamily="system-ui,sans-serif" fontSize="13" fontWeight="700" fill="rgba(255,255,255,0.9)">Total due</text>
-                  <text x="448" y="276" textAnchor="end" fontFamily="system-ui,sans-serif" fontSize="15" fontWeight="800" fill="#25d366">₹7,371</text>
-                  <text x="32" y="306" fontFamily="system-ui,sans-serif" fontSize="10" fill="rgba(255,255,255,0.3)" letterSpacing="0.5">MESSAGE MIX · OCT 2026</text>
-                  <rect x="32" y="314" width="148" height="16" rx="3" fill="#3b82f6" opacity="0.75"/>
-                  <rect x="182" y="314" width="46" height="16" rx="3" fill="#f59e0b" opacity="0.75"/>
-                  <rect x="230" y="314" width="97" height="16" rx="3" fill="#a78bfa" opacity="0.75"/>
-                  <rect x="329" y="314" width="75" height="16" rx="3" fill="#25d366" opacity="0.75"/>
-                  <text x="106" y="325" textAnchor="middle" fontFamily="system-ui,sans-serif" fontSize="9" fill="#fff">Utility 41%</text>
-                  <text x="205" y="325" textAnchor="middle" fontFamily="system-ui,sans-serif" fontSize="9" fill="#fff">Mktg</text>
-                  <text x="278" y="325" textAnchor="middle" fontFamily="system-ui,sans-serif" fontSize="9" fill="#fff">Auth 27%</text>
-                  <text x="366" y="325" textAnchor="middle" fontFamily="system-ui,sans-serif" fontSize="9" fill="#fff">Svc 20%</text>
-                  <text x="32" y="346" fontFamily="system-ui,sans-serif" fontSize="10" fill="rgba(255,255,255,0.22)">Billed at Meta India rates · GST invoice issued monthly · Zero platform markup</text>
+                  <text x="36" y="48" fontFamily="system-ui,sans-serif" fontSize="13" fontWeight="700" fill="rgba(255,255,255,0.9)">order_shipped</text>
+                  <text x="36" y="66" fontFamily="system-ui,sans-serif" fontSize="10" fill="rgba(255,255,255,0.4)">Utility template · 4 languages</text>
+                  {[
+                    { lang: "English", text: "Hi {{1}}, your order has shipped.", status: "Approved", color: "#25d366", y: 88 },
+                    { lang: "हिन्दी", text: "नमस्ते {{1}}, आपका ऑर्डर भेज दिया गया है।", status: "Approved", color: "#25d366", y: 150 },
+                    { lang: "தமிழ்", text: "வணக்கம் {{1}}, உங்கள் ஆர்டர் அனுப்பப்பட்டது.", status: "Approved", color: "#25d366", y: 212 },
+                    { lang: "বাংলা", text: "নমস্কার {{1}}, আপনার অর্ডার পাঠানো হয়েছে।", status: "In review", color: "#f59e0b", y: 274 },
+                  ].map((r) => (
+                    <g key={r.lang}>
+                      <rect x="32" y={r.y} width="416" height="50" rx="8" fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.06)" strokeWidth="1"/>
+                      <text x="46" y={r.y + 20} fontFamily="system-ui,sans-serif" fontSize="10" fontWeight="600" fill="rgba(255,255,255,0.45)">{r.lang}</text>
+                      <text x="46" y={r.y + 38} fontFamily="system-ui,sans-serif" fontSize="12" fill="rgba(255,255,255,0.85)">{r.text}</text>
+                      <text x="434" y={r.y + 20} textAnchor="end" fontFamily="system-ui,sans-serif" fontSize="10" fontWeight="600" fill={r.color}>{r.status}</text>
+                    </g>
+                  ))}
                 </svg>
               ),
             },
@@ -363,42 +323,39 @@ export default function WhatsAppPage() {
         <Faq
           eyebrow="FAQs"
           title="WhatsApp Business API — the common questions"
+          schemaPath="/products/whatsapp-business-api"
           items={[
             { q: "Do I need Meta verification?", a: "Yes. WhatsApp Business API requires a verified Meta Business Manager account. We help you through it." },
-            { q: "How long does WhatsApp go-live take?", a: "Typically 24–48 hours after Meta verification." },
-            { q: "Is there a setup or activation fee?", a: "No. Zero setup, zero activation." },
-            { q: "Is there a monthly subscription?", a: "No. You pay only for messages you send, at Meta's published rate." },
-            { q: "What's the difference between utility, marketing, authentication, and service messages?", a: "Meta bills each delivered message by its category. Utility messages (like order updates and KYC reminders), authentication messages (OTPs) and service messages (replies to a customer who wrote first, inside the 24-hour customer service window) cost ₹0.115 each in India, and marketing messages (promotions) cost ₹0.8631 each, per Meta's rate card effective 1 October 2026. Each business number gets 1,000 free service messages a month, and messages inside a free entry-point window from a Click to WhatsApp ad are not charged. Meta can change rates on the first day of any quarter. Our dashboard tags every message category automatically and shows the current month's bill broken down by category." },
+            { q: "Do customers need to opt in before I message them?", a: "Yes. WhatsApp's rules require a customer's opt-in before you start a conversation with them. Keep a record of how each contact opted in, and let people opt out easily." },
+            { q: "What types of WhatsApp messages can I send?", a: "Meta groups business messages into four categories: marketing (offers and promotions), utility (order and account updates), authentication (one-time passwords) and service (replies to a customer who wrote to you first). Any conversation you start must use a template that Meta has approved." },
+            { q: "Can I send images, PDFs and videos?", a: "Yes. Broadcasts and templates support images, PDFs, videos and location cards." },
+            { q: "Which languages are supported?", a: "You can write templates in English and 11 Indian languages. The AI agent replies in eight Indian languages, in whichever one the customer writes in." },
+            { q: "Can I get the green tick on my number?", a: "The green tick is given by Meta, not by SMSLocal or any other provider. Meta decides who gets it based on its own criteria." },
             { q: "Can I switch from my current WhatsApp BSP?", a: "Yes — number porting is supported. Our team handles the migration." },
             { q: "Does my WhatsApp number stay the same?", a: "Yes. Your existing business number is used." },
             { q: "Can AI conversations hand off to humans mid-chat?", a: "Yes. Set handoff rules in the flow builder and the human agent picks up with full context." },
+            { q: "Can I connect WhatsApp to my own systems?", a: "Yes. The REST API and webhooks let you send messages, receive replies and manage templates from your own software." },
           ]}
         />
 
-        <CompareTable
-          eyebrow="Compared"
-          title="SMSLocal vs other Indian WhatsApp BSPs"
-          columns={["SMSLocal", "WATI", "AiSensy", "Interakt", "Gupshup"]}
-          rows={[
-            { feature: "Zero setup fee", cells: ["yes", "yes", "yes", "yes", "partial"] },
-            { feature: "No monthly plan required", cells: ["yes", "no", "no", "no", "no"] },
-            { feature: "AI agents in 8 Indian languages", cells: ["yes", "partial", "partial", "partial", "yes"] },
-            { feature: "Visual flow builder", cells: ["yes", "yes", "yes", "yes", "yes"] },
-            { feature: "Shared team inbox", cells: ["yes", "yes", "yes", "yes", "yes"] },
-            { feature: "Pay-as-you-go wallet", cells: ["yes", "no", "no", "no", "partial"] },
+        <CompareLinks
+          title="Comparing WhatsApp providers?"
+          subtitle="Side-by-side looks at SMSLocal and other WhatsApp Business API providers in India."
+          links={[
+            { href: "/compare/smslocal-vs-wati/", label: "SMSLocal vs WATI" },
+            { href: "/compare/smslocal-vs-aisensy/", label: "SMSLocal vs AiSensy" },
+            { href: "/compare/smslocal-vs-interakt/", label: "SMSLocal vs Interakt" },
+            { href: "/compare/smslocal-vs-gupshup/", label: "SMSLocal vs Gupshup" },
           ]}
-          footnote="Competitor feature sets change — re-verify tick marks before publishing."
-          ctaLabel="See the full WhatsApp comparison"
-          ctaHref="/compare/smslocal-vs-wati"
         />
 
         <RelatedContent path="/products/whatsapp-business-api" />
 
         <ProductFinalCta
-          title="Launch WhatsApp in 10 minutes."
-          subtitle="Zero setup. Zero monthly plan. Pay only for what you send."
+          title="Start talking to customers on WhatsApp."
+          subtitle="Broadcasts, chatbot flows, AI agents and a shared team inbox on one platform."
           primaryCta={{ label: "Start your trial", href: "/signup/" }}
-          secondaryCta={{ label: "Talk to sales", href: "/company/contact/" }}
+          secondaryCta={{ label: "Book a demo", href: "/company/contact/" }}
         />
       </main>
       <SiteFooter />

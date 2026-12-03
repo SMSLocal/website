@@ -394,7 +394,7 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
   "/products/whatsapp-business-api": {
     title: "WhatsApp Business API India: Broadcasts & AI",
     description:
-      "WhatsApp Business API for India: broadcasts, a chatbot builder, a shared team inbox and AI agents that reply in 8 Indian languages. Start with",
+      "WhatsApp Business API for India: broadcasts, a chatbot builder, a shared team inbox and AI agents that reply in 8 Indian languages.",
     focusKeyword: "WhatsApp Business API",
     keywords: [
       "WhatsApp Business API",

@@ -1,6 +1,7 @@
 import Image from "next/image"
 import Link from "next/link"
 import type { ReactNode } from "react"
+import { FaqJsonLd } from "@/components/seo/json-ld"
 import {
   ArrowRight,
   Check,
@@ -453,13 +454,17 @@ export function Faq({
   eyebrow,
   title,
   items,
+  schemaPath,
 }: {
   eyebrow?: string
   title?: string
   items: FaqItem[]
+  /** Page path. When set, the questions are also output as FAQPage structured data. */
+  schemaPath?: string
 }) {
   const grid = (
     <div className={`${title ? "mt-10" : ""} columns-1 gap-4 md:columns-2`}>
+      {schemaPath ? <FaqJsonLd items={items} path={schemaPath} /> : null}
       {items.map((item) => (
         <details
           key={item.q}
@@ -483,6 +488,42 @@ export function Faq({
     <Section>
       <SectionHeader eyebrow={eyebrow} title={title} />
       {grid}
+    </Section>
+  )
+}
+
+/* ---------- Compare links (no competitor tick marks) ---------- */
+
+export function CompareLinks({
+  title,
+  subtitle,
+  links,
+}: {
+  title: string
+  subtitle?: string
+  links: { href: string; label: string }[]
+}) {
+  return (
+    <Section>
+      <div className="grid gap-8 md:grid-cols-3 md:gap-12">
+        <div>
+          <h2 className="text-pretty text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">{title}</h2>
+          {subtitle ? <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">{subtitle}</p> : null}
+        </div>
+        <ul className="divide-y divide-border md:col-span-2">
+          {links.map((l) => (
+            <li key={l.href}>
+              <Link
+                href={l.href}
+                className="group flex items-center justify-between gap-4 py-4 text-[16px] font-medium text-foreground transition hover:text-primary"
+              >
+                {l.label}
+                <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground transition group-hover:translate-x-0.5 group-hover:text-primary" />
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   )
 }

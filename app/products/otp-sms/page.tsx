@@ -7,13 +7,11 @@ import { SiteFooter } from "@/components/landing/site-footer"
 import { RelatedContent } from "@/components/shared/related-content"
 import {
   ProductHero,
-  LogosStrip,
   FeatureGrid,
   BulletList,
   CompareTable,
   HowItWorks,
   UseCaseGrid,
-  StatsBand,
   Faq,
   ProductEditorialBand,
   ProductFinalCta,
@@ -88,7 +86,7 @@ export default function OtpSmsPage() {
     <div className="flex min-h-screen flex-col bg-background">
       <ProductServiceJsonLd
         name="OTP SMS API"
-        description="Priority OTP routes, sub-second delivery on Indian operators, DLT-compliant templates, and retry/fallback logic for login, signup and transaction flows."
+        description="Priority OTP routes on Indian operators, DLT-compliant templates, and retry/fallback logic for login, signup and transaction flows."
         path="/products/otp-sms"
         category="Authentication & verification messaging"
       />
@@ -104,11 +102,11 @@ export default function OtpSmsPage() {
           compact
           eyebrow="OTP SMS API"
           title="OTP delivery that your users actually receive — on the first try."
-          description="Priority routes to Indian operators, DLT-compliant templates, automatic fallbacks, and a simple API that your team can ship in an afternoon. Built for login, signup, payment, and high-value transaction flows."
+          description="Priority routes to Indian operators, DLT-compliant templates, automatic fallbacks, and a simple REST API. Built for login, signup, payment, and high-value transaction flows."
           primaryCta={{ label: "Get OTP API keys", href: "/signup/" }}
           secondaryCta={{ label: "Read the docs", href: "/developers/api-docs/" }}
           trustItems={[
-            "Sub-second typical delivery",
+            "Signed delivery webhooks",
             "DLT-compliant templates",
             "Priority OTP routes",
             "Automatic retry & fallback",
@@ -116,18 +114,17 @@ export default function OtpSmsPage() {
           visual={<OtpVisual />}
         />
 
-        <LogosStrip label="Powering authentication across Indian fintech, e-commerce, logistics and SaaS" count={7} />
 
         <Section>
           <SectionHeader
             eyebrow="Why OTP on SMSLocal"
             title="Authentication infrastructure your security team can defend."
-            description="OTPs are on the critical path of your signup and checkout funnels. A 2-second delay costs you conversions; a failed delivery costs you the user entirely. SMSLocal is engineered for the boring, unglamorous reliability those flows need."
+            description="OTPs are on the critical path of your signup and checkout funnels. A slow code costs you conversions; a failed delivery costs you the user entirely. SMSLocal is engineered for the boring, unglamorous reliability those flows need."
           />
           <FeatureGrid
             items={[
               { icon: <Zap className="h-5 w-5" />, title: "Priority operator routes", description: "OTP traffic is routed on transactional-priority paths with the major Indian carriers — separate from promotional queues." },
-              { icon: <Timer className="h-5 w-5" />, title: "Sub-second delivery target", description: "Typical delivery completes in under a second across major operators under normal network conditions." },
+              { icon: <Timer className="h-5 w-5" />, title: "Delivery status in real time", description: "Follow every OTP from sent to delivered, failed or expired, and see delivery by operator in the dashboard." },
               { icon: <ShieldCheck className="h-5 w-5" />, title: "DLT-compliant templates", description: "Pre-approved OTP template library plus an in-dashboard template workflow aligned to TRAI DLT norms." },
               { icon: <RefreshCw className="h-5 w-5" />, title: "Automatic retry & fallback", description: "Configurable retry logic and secondary routes kick in automatically on operator timeouts or failures." },
               { icon: <Lock className="h-5 w-5" />, title: "Tamper-resistant delivery", description: "Signed webhooks, TLS everywhere, and per-key scoping keep OTP pipelines isolated from marketing traffic." },
@@ -154,7 +151,7 @@ export default function OtpSmsPage() {
         <Section>
           <SectionHeader
             eyebrow="Developer experience"
-            title="Integrate in minutes, not sprints."
+            title="One endpoint, one API key, one template."
             description="A single REST endpoint, an API key, and a DLT template. That is all you need to ship OTPs to production. Idiomatic snippets in the languages your stack already runs."
           />
           <CodeTabs
@@ -185,7 +182,7 @@ export default function OtpSmsPage() {
               title="Safe by default"
               items={[
                 "Scoped API keys per environment — dev, staging, and production are isolated.",
-                "IP allowlists and per-key rate limits available on all paid plans.",
+                "IP allowlists and per-key rate limits.",
                 "Automatic PII redaction in logs; full request payloads available on enterprise plans.",
               ]}
             />
@@ -204,7 +201,7 @@ export default function OtpSmsPage() {
               { icon: <Globe2 className="h-5 w-5" />, title: "Indian + international", description: "Optimised for Indian carriers out of the box with global delivery available on request for cross-border flows." },
               { icon: <Clock className="h-5 w-5" />, title: "Configurable expiry", description: "Set code validity per template, from 30 seconds for high-risk flows up to 15 minutes for slower UX flows." },
               { icon: <MessageSquare className="h-5 w-5" />, title: "WhatsApp fallback", description: "Automatically fall back from SMS to WhatsApp OTP on delivery failure (enterprise plans)." },
-              { icon: <Receipt className="h-5 w-5" />, title: "Transparent billing", description: "Per-SMS pricing with no markups on failed deliveries and consolidated monthly invoicing with GST." },
+              { icon: <Receipt className="h-5 w-5" />, title: "Audit-ready records", description: "Every OTP keeps its template version, status history and delivery receipt, ready to export for audits and reconciliation." },
             ]}
           />
         </Section>
@@ -219,7 +216,7 @@ export default function OtpSmsPage() {
             rows={[
               { label: "Priority operator routes", values: ["Yes — dedicated transactional lanes", "Mixed with promotional traffic", "Not applicable"] },
               { label: "DLT template workflow", values: ["Built into dashboard", "Partial — often manual", "Not applicable"] },
-              { label: "Typical delivery latency", values: ["Sub-second on major carriers", "Variable, often seconds to minutes", "Dependent on push reliability"] },
+              { label: "Delivery tracking", values: ["Every message, with signed webhooks", "Varies by vendor", "Dependent on push reliability"] },
               { label: "Retry & fallback logic", values: ["Automatic, configurable", "Usually manual", "Not applicable"] },
               { label: "Signed delivery webhooks", values: ["Yes, HMAC-signed", "Varies by vendor", "N/A"] },
               { label: "Indian support coverage", values: ["India-based, product-trained team", "Often offshore", "N/A"] },
@@ -235,7 +232,7 @@ export default function OtpSmsPage() {
           alt="SMSLocal OTP SMS delivery performance dashboard showing 2.3-second delivery speed, a 99.6% success rate and per-channel performance across WhatsApp, SMS, voice and email, with smart routing, auto-retries and WhatsApp fallback."
           eyebrow="The critical 30 seconds"
           headline="Every OTP is a trust decision. Make it instant, make it arrive."
-          caption="Fastest-route selection, automatic retries, and WhatsApp fallback on enterprise — built around the one metric that matters: sub-5-second delivery."
+          caption="Fastest-route selection, automatic retries, and WhatsApp fallback on enterprise plans, so the code arrives while your user is still waiting."
         />
 
         <Section tone="muted">
@@ -253,20 +250,10 @@ export default function OtpSmsPage() {
           />
         </Section>
 
-        <Section>
-          <StatsBand
-            items={[
-              { value: "Sub-1s", label: "typical OTP delivery on major Indian carriers" },
-              { value: "99.99%", label: "platform uptime, measured monthly" },
-              { value: "24/7", label: "priority routing for DND and non-DND numbers" },
-              { value: "Minutes", label: "from API key to first OTP in production" },
-            ]}
-          />
-        </Section>
-
         <Section tone="muted">
           <SectionHeader eyebrow="FAQs" title="OTP SMS, answered." />
           <Faq
+            schemaPath="/products/otp-sms"
             items={[
               { q: "How is OTP delivery different from regular bulk SMS?", a: "OTP traffic is routed on transactional-priority paths, uses pre-approved DLT templates, includes built-in retry and fallback logic, and is isolated from promotional queues so it does not compete with marketing blasts for operator bandwidth." },
               { q: "Do I need to register DLT templates myself?", a: "You need a registered DLT header and template, yes — but our dashboard walks you through it and we maintain a library of common OTP templates you can clone and customise." },
@@ -274,7 +261,7 @@ export default function OtpSmsPage() {
               { q: "Can SMSLocal generate and verify the OTP for me?", a: "Yes. You can either generate the code yourself and pass it in, or use our managed /send + /verify endpoints where we generate the code, handle expiry, and verify server-side so you never store the OTP." },
               { q: "Is OTP SMS secure for high-value transactions?", a: "OTP SMS is industry standard for banking, payments, and government flows in India, and we add signed webhooks, per-key scoping, IP allowlists, and rate limiting on top. For very high-risk flows we recommend combining OTP with additional signals like device fingerprinting." },
               { q: "What about fallback to WhatsApp?", a: "On our enterprise plan, failed SMS OTP attempts can automatically fall back to WhatsApp OTP for WhatsApp-active users, maximising delivery success across networks." },
-              { q: "What does OTP SMS cost in India?", a: "OTP is priced separately from promotional traffic and gets cheaper at volume. There's no setup fee or monthly minimum — you pay per message from your wallet balance. See the pricing page for current per-message rates." },
+              { q: "Can I send OTPs to numbers outside India?", a: "The OTP API is optimised for Indian operators. Delivery to other countries is available on request for cross-border flows." },
             ]}
           />
         </Section>
@@ -284,9 +271,9 @@ export default function OtpSmsPage() {
         <Section>
           <ProductFinalCta
             title="Give your users OTPs that just work."
-            description="Get an API key in minutes, ship OTPs in an afternoon, and stop losing signups to bad delivery."
+            description="Get an API key, send your first OTP, and stop losing signups to bad delivery."
             primaryCta={{ label: "Get OTP API keys", href: "/signup/" }}
-            secondaryCta={{ label: "Talk to our team", href: "/company/contact/" }}
+            secondaryCta={{ label: "Book a demo", href: "/company/contact/" }}
           />
         </Section>
       </main>

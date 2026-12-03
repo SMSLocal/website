@@ -25,7 +25,6 @@ import { SiteFooter } from "@/components/landing/site-footer"
 import { RelatedContent } from "@/components/shared/related-content"
 import {
   ProductHero,
-  LogosStrip,
   FeatureGrid,
   BulletList,
   CompareTable,
@@ -77,7 +76,6 @@ export default function QuickSmsPage() {
           visual={<QuickSmsVisual />}
         />
 
-        <LogosStrip label="Used every day by ops, marketing, and support teams across India" count={7} />
 
         <Section>
           <SectionHeader
