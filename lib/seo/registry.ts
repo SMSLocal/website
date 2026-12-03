@@ -137,15 +137,14 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
   },
 
   "/products/live-chat": {
-    title: "Live Chat for Websites — Free Forever Plan",
+    title: "Live Chat for Websites with WhatsApp and AI Replies",
     description:
-      "Install SMSLocal Live Chat in minutes and engage website visitors in real time. Capture leads, answer instantly, and manage every chat from one shared inbox.",
+      "Add live chat to your website and talk to visitors in real time. Capture leads, reply with AI suggestions and manage every chat, WhatsApp included, in one inbox.",
     focusKeyword: "live chat software",
     keywords: [
       "live chat",
       "live chat software",
       "website live chat",
-      "free live chat",
       "live chat India",
       "customer support chat",
       "lead capture chat",
@@ -326,7 +325,7 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
   "/products/reseller": {
     title: "White-Label SMS & WhatsApp Platform for Resellers",
     description:
-      "Launch your own branded SMS and WhatsApp platform with SMSLocal white-label — a custom domain, your logo, sub-accounts, margin control, and full API access.",
+      "Launch your own branded SMS and WhatsApp platform with SMSLocal white-label — a custom domain, your logo, client sub-accounts, and full API access.",
     focusKeyword: "SMS reseller white-label India",
     keywords: [
       "SMS reseller India",

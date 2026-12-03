@@ -18,7 +18,6 @@ import {
   Smartphone,
   ShoppingBag,
   Sparkles,
-  Star,
   Users,
   Zap,
 } from "lucide-react"
@@ -48,7 +47,7 @@ export default function LiveChatPage() {
     <>
       <ProductServiceJsonLd
         name="SMSLocal Live Chat"
-        description="Website live chat widget with shared team inbox, WhatsApp integration, AI suggested replies, and multi-agent support. Free forever on one website."
+        description="Website live chat widget with shared team inbox, WhatsApp integration, AI suggested replies, and multi-agent support."
         path="/products/live-chat"
         category="Live chat software"
       />
@@ -80,7 +79,7 @@ export default function LiveChatPage() {
             {/* Copy */}
             <div>
               <span className="inline-flex rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.15em] text-white/80 backdrop-blur-md">
-                Live Chat · Free Forever on One Website
+                Live Chat for Websites
               </span>
               <h1 className="mt-3 text-balance text-4xl font-semibold leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
                 Connect Visitors.{" "}
@@ -88,7 +87,7 @@ export default function LiveChatPage() {
                 Into Customers.
               </h1>
               <p className="mt-3 max-w-xl text-pretty text-base leading-relaxed text-white/60 sm:text-[17px]">
-                Install SMSLocal Live Chat in minutes and engage website visitors in real time.
+                Add SMSLocal Live Chat to your website and engage visitors in real time.
                 Capture leads, answer questions instantly, and manage conversations from a single inbox.
               </p>
 
@@ -107,17 +106,13 @@ export default function LiveChatPage() {
                   <ArrowRight className="h-4 w-4" />
                 </Link>
               </div>
-              <p className="mt-2 text-[12px] text-white/40">
-                Free plan includes one website widget with SMSLocal branding.
-              </p>
-
               {/* Trust bar */}
               <div className="mt-4 grid grid-cols-2 gap-3 border-t border-white/10 pt-4 sm:grid-cols-4">
                 {[
-                  { icon: CheckCircle2, label: "Free Forever" },
-                  { icon: Zap, label: "5-Minute Setup" },
-                  { icon: ShieldCheck, label: "No Credit Card" },
-                  { icon: ShieldCheck, label: "99.9% Uptime" },
+                  { icon: CheckCircle2, label: "Shared team inbox" },
+                  { icon: Zap, label: "AI suggested replies" },
+                  { icon: ShieldCheck, label: "WhatsApp in the same inbox" },
+                  { icon: ShieldCheck, label: "Works on any website" },
                 ].map(({ icon: Icon, label }) => (
                   <div key={label} className="flex items-start gap-2 text-[12.5px] text-white/50">
                     <span className="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-primary/15 text-primary">
@@ -189,8 +184,8 @@ export default function LiveChatPage() {
             <div>
               <SectionHeader
                 eyebrow="Installation"
-                title="Install In Minutes"
-                subtitle="Copy one script tag and go live instantly. No developers required. Works on any website."
+                title="Install With One Script Tag"
+                subtitle="Copy one script tag onto your site. No developers required. Works on any website."
               />
               <div className="mt-8 flex flex-wrap gap-3">
                 {["Shopify", "WordPress", "React", "Next.js", "HTML", "Webflow"].map((p) => (
@@ -200,21 +195,6 @@ export default function LiveChatPage() {
                   >
                     {p}
                   </span>
-                ))}
-              </div>
-              <div className="mt-8 grid grid-cols-3 gap-4">
-                {[
-                  { val: "100", label: "Lighthouse Score" },
-                  { val: "<4 KB", label: "Widget Size" },
-                  { val: "~0ms", label: "Page Impact" },
-                ].map((s) => (
-                  <div
-                    key={s.label}
-                    className="rounded-xl border border-border bg-background p-4 text-center shadow-sm"
-                  >
-                    <p className="text-2xl font-semibold text-primary">{s.val}</p>
-                    <p className="mt-1 text-[11px] text-muted-foreground">{s.label}</p>
-                  </div>
                 ))}
               </div>
             </div>
@@ -251,7 +231,7 @@ export default function LiveChatPage() {
               <div className="border-t border-white/10 bg-primary/10 px-5 py-3">
                 <div className="flex items-center gap-2 text-[12px] text-primary">
                   <Check className="h-4 w-4" />
-                  Widget live in under 60 seconds
+                  One script tag, on any website
                 </div>
               </div>
             </div>
@@ -262,11 +242,11 @@ export default function LiveChatPage() {
         <HowItWorks
           eyebrow="Setup"
           title="Live in 4 Steps"
-          subtitle="From zero to your first live conversation in under 5 minutes."
+          subtitle="From sign-up to your first live conversation."
           steps={[
             {
-              title: "Create a free account",
-              body: "Sign up with your email — no credit card, no commitment. Your widget is ready immediately.",
+              title: "Create your account",
+              body: "Sign up with your email and your widget is ready in your dashboard.",
             },
             {
               title: "Paste one line of code",
@@ -504,108 +484,30 @@ export default function LiveChatPage() {
         </Section>
 
 
-        {/* ── Section 8: Social proof ── */}
-        <Section tone="muted">
-          <SectionHeader eyebrow="Testimonials" title="Trusted By Growing Businesses" center />
-          <style>{`
-            @keyframes livechat-marquee {
-              from { transform: translateX(0); }
-              to   { transform: translateX(-50%); }
-            }
-            .livechat-marquee-track {
-              animation: livechat-marquee 30s linear infinite;
-            }
-            .livechat-marquee-track:hover {
-              animation-play-state: paused;
-            }
-            @media (prefers-reduced-motion: reduce) {
-              .livechat-marquee-track { animation: none; }
-            }
-          `}</style>
-          <div className="relative mt-10 overflow-hidden">
-            <div aria-hidden className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-muted/40 to-transparent" />
-            <div aria-hidden className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-muted/40 to-transparent" />
-            <div className="livechat-marquee-track flex w-max gap-5">
-              {[...Array(4)].flatMap((_, copy) =>
-                [
-                  {
-                    quote: "Stripe MRR and HubSpot lifecycle sit right on every conversation. One Customer 360 means no more tab-switching mid-chat.",
-                    name: "Vikram Mehta",
-                    role: "VP Support · fintech SaaS, Mumbai",
-                    initials: "VM",
-                    color: "bg-teal-500",
-                  },
-                  {
-                    quote: "We connected Zapier, HubSpot, and WhatsApp in one afternoon. The REST API is clean and the docs are actually good.",
-                    name: "Rahul Nair",
-                    role: "Founder · LogiTrack, Bengaluru",
-                    initials: "RN",
-                    color: "bg-violet-500",
-                  },
-                  {
-                    quote: "The Linear integration converts a chat into a tracked issue in one click. No copy-paste, no lost context — massive time saver.",
-                    name: "Neha Joshi",
-                    role: "Engineering Lead · Razorpay, Mumbai",
-                    initials: "NJ",
-                    color: "bg-rose-500",
-                  },
-                ].map((t, i) => (
-                  <div
-                    key={`${copy}-${i}`}
-                    className="flex w-[320px] shrink-0 flex-col overflow-hidden rounded-2xl border border-border bg-card p-6 shadow-sm"
-                  >
-                    <div className="flex gap-0.5">
-                      {Array.from({ length: 5 }).map((_, si) => (
-                        <Star key={si} className="h-4 w-4 fill-amber-400 text-amber-400" />
-                      ))}
-                    </div>
-                    <blockquote className="mt-4 flex-1 text-[14px] leading-relaxed text-foreground">
-                      &ldquo;{t.quote}&rdquo;
-                    </blockquote>
-                    <div className="mt-5 flex items-center gap-3 border-t border-border pt-4">
-                      <div className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[12px] font-bold text-white ${t.color}`}>
-                        {t.initials}
-                      </div>
-                      <div>
-                        <p className="text-[13.5px] font-semibold text-foreground">{t.name}</p>
-                        <p className="text-[12px] text-muted-foreground">{t.role}</p>
-                      </div>
-                    </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </div>
-        </Section>
-
         {/* ── FAQ ── */}
         <SaasFaq
           eyebrow="FAQs"
           title="Common Questions About SMSLocal Live Chat"
           items={[
             {
-              q: "Is Live Chat really free?",
-              a: "Yes. Our free plan includes one website widget with SMSLocal branding, one agent seat, and full live chat functionality — forever. No time limit, no credit card required.",
-            },
-            {
               q: "Does it slow down my website?",
-              a: "No. The SMSLocal Live Chat widget loads asynchronously and weighs under 4 KB. It has zero impact on your page speed or Lighthouse score.",
+              a: "The widget script loads asynchronously, so it doesn't hold up the rest of your page while it loads.",
             },
             {
               q: "Can I connect WhatsApp?",
-              a: "Yes. On paid plans you can connect your WhatsApp Business number and manage all WhatsApp and Live Chat conversations from the same inbox.",
+              a: "Yes. Connect your WhatsApp Business number and manage all WhatsApp and Live Chat conversations from the same inbox.",
             },
             {
               q: "Can multiple agents reply to chats?",
-              a: "Yes. Starter and Growth plans support multiple agent seats. You can assign chats, leave internal notes, and collaborate as a team.",
+              a: "Yes. Add your team as agents, assign chats, leave internal notes, and collaborate as a team.",
             },
             {
               q: "Is the setup difficult?",
-              a: "Not at all. Paste one script tag before {'</body>'} on your website and the widget appears immediately. Most customers are live in under 5 minutes.",
+              a: "Not at all. Paste one script tag before {'</body>'} on your website and the widget appears on your site.",
             },
             {
               q: "Can I customize the widget?",
-              a: "Yes. Change the widget color, greeting message, team name, avatar, availability hours, and position. Paid plans also remove SMSLocal branding.",
+              a: "Yes. Change the widget color, greeting message, team name, avatar, availability hours, and position.",
             },
           ]}
         />
@@ -615,7 +517,7 @@ export default function LiveChatPage() {
         {/* ── Final CTA ── */}
         <ProductFinalCta
           title="Start Chatting With Customers Today"
-          subtitle="Install SMSLocal Live Chat in minutes and turn more visitors into customers. Free forever. No credit card required."
+          subtitle="Add SMSLocal Live Chat to your website and turn more visitors into customers."
           primaryCta={{ label: "Start your trial", href: "/signup/" }}
           secondaryCta={{ label: "Book a Demo", href: "/company/contact/" }}
         />

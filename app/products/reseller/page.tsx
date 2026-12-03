@@ -5,7 +5,6 @@ import {
   BarChart3,
   Building2,
   Code2,
-  CreditCard,
   Globe2,
   LayoutDashboard,
   Palette,
@@ -25,7 +24,6 @@ import {
   CompareTable,
   HowItWorks,
   UseCaseGrid,
-  StatsBand,
   Faq,
   ProductFinalCta,
   Section,
@@ -58,7 +56,7 @@ function ResellerVisual() {
           {[
             { label: "Clients", value: "47" },
             { label: "Sent today", value: "1.2M" },
-            { label: "Margin", value: "₹38K" },
+            { label: "Sender IDs", value: "63" },
           ].map((s) => (
             <div key={s.label} className="rounded-xl bg-white/5 p-2.5 text-center">
               <div className="text-base font-bold text-white">{s.value}</div>
@@ -70,7 +68,7 @@ function ResellerVisual() {
         {/* Sub-account list */}
         <div className="space-y-2">
           {[
-            { name: "Reliance Retail", sent: "340K", status: "green" },
+            { name: "Sharma Electronics", sent: "340K", status: "green" },
             { name: "QuickMart India", sent: "128K", status: "green" },
             { name: "FintechPay", sent: "89K", status: "yellow" },
           ].map((c) => (
@@ -85,7 +83,7 @@ function ResellerVisual() {
 
       {/* Floating badge */}
       <div className="absolute -top-3 -right-3 rounded-xl bg-primary px-3 py-1.5 shadow-lg">
-        <span className="text-[11px] font-semibold text-primary-foreground">Your brand. Your margins.</span>
+        <span className="text-[11px] font-semibold text-primary-foreground">Your brand. Your clients.</span>
       </div>
     </div>
   )
@@ -96,7 +94,7 @@ export default function ResellerPage() {
     <div className="flex min-h-screen flex-col bg-background">
       <ProductServiceJsonLd
         name="White-Label SMS & WhatsApp Platform"
-        description="Launch your own branded SMS and WhatsApp messaging platform with SMSLocal white-label — custom domain, your logo, sub-accounts, margin control, and full API access."
+        description="Launch your own branded SMS and WhatsApp messaging platform with SMSLocal white-label — custom domain, your logo, client sub-accounts, and full API access."
         path="/products/reseller"
         category="SMS reseller and white-label platform"
       />
@@ -113,14 +111,14 @@ export default function ResellerPage() {
         <ProductHero
           compact
           eyebrow="White-Label & Reseller"
-          title="Launch your own SMS platform. Your brand. Your margins."
-          description="White-label the full SMSLocal stack — bulk SMS, WhatsApp Business API, OTP, and RCS — under your own domain and logo. Onboard clients, set your own pricing, and keep the margin. No platform build required."
+          title="Launch your own SMS platform. Your brand. Your clients."
+          description="White-label the full SMSLocal stack — bulk SMS, WhatsApp Business API, OTP, and RCS — under your own domain and logo. Onboard clients and manage them all from one master dashboard. No platform build required."
           primaryCta={{ label: "Become a reseller", href: "/signup/" }}
-          secondaryCta={{ label: "Talk to our team", href: "/company/contact/" }}
+          secondaryCta={{ label: "Book a demo", href: "/company/contact/" }}
           trustItems={[
             "Custom domain & logo",
             "Full sub-account management",
-            "You set the pricing",
+            "DLT compliance built in",
             "API access included",
           ]}
           visual={<ResellerVisual />}
@@ -131,13 +129,13 @@ export default function ResellerPage() {
           <SectionHeader
             eyebrow="Why white-label SMSLocal"
             title="Everything your clients need. All under your brand."
-            description="Building a messaging platform from scratch takes years and millions in infra. White-labelling SMSLocal gives you a production-grade platform — DLT-compliant, carrier-connected, and battle-tested — in days."
+            description="Building a messaging platform from scratch is slow and costly. White-labelling SMSLocal gives you a DLT-compliant, carrier-connected platform without building it yourself."
           />
           <FeatureGrid
             items={[
               { icon: <Palette className="h-5 w-5" />, title: "Full white-label branding", description: "Your logo, your domain, your colour scheme. Clients see your brand throughout — login page, dashboard, reports, and email notifications." },
               { icon: <Users className="h-5 w-5" />, title: "Sub-account management", description: "Create and manage unlimited client sub-accounts from your master dashboard. Set credit limits, permissions, and channel access per client." },
-              { icon: <CreditCard className="h-5 w-5" />, title: "You control the margin", description: "Buy SMS and WhatsApp credits at wholesale rates and sell at your own price. Margin stays entirely with you — we never touch your client relationships." },
+              { icon: <BarChart3 className="h-5 w-5" />, title: "Reports for every client", description: "See delivery reports for all your clients in one place, while each client sees only their own reports in your branded portal." },
               { icon: <Globe2 className="h-5 w-5" />, title: "Custom domain", description: "Deploy the platform on your own subdomain (e.g. sms.yourbrand.com) with a valid SSL certificate. Your clients never see SMSLocal." },
               { icon: <Code2 className="h-5 w-5" />, title: "Full API access", description: "Every feature available in the dashboard is also available via API. Your clients can integrate directly into their own systems under your API credentials." },
               { icon: <ShieldCheck className="h-5 w-5" />, title: "DLT compliance included", description: "Full TRAI DLT framework — entity registration, sender ID management, template approval — built in. No extra setup for your clients." },
@@ -148,14 +146,14 @@ export default function ResellerPage() {
         <Section tone="muted">
           <SectionHeader
             eyebrow="How it works"
-            title="From signup to first client in 48 hours."
+            title="From signup to your first client."
           />
           <HowItWorks
             steps={[
-              { icon: <BadgeCheck className="h-5 w-5" />, title: "Apply as a reseller", description: "Fill in a short form. Our partnerships team reviews and activates your master account — typically within one business day." },
+              { icon: <BadgeCheck className="h-5 w-5" />, title: "Apply as a reseller", description: "Fill in a short form. Our partnerships team reviews it and activates your master account." },
               { icon: <Palette className="h-5 w-5" />, title: "Set up your brand", description: "Upload your logo, set your domain, and configure your colour theme. We handle the SSL and DNS setup." },
-              { icon: <Users className="h-5 w-5" />, title: "Onboard your clients", description: "Create sub-accounts, assign credit limits, and set per-client pricing. Clients log in to your branded portal." },
-              { icon: <BarChart3 className="h-5 w-5" />, title: "Earn margin, scale up", description: "Monitor all client activity from your master dashboard. Top up wholesale credits and reinvest margin as your client base grows." },
+              { icon: <Users className="h-5 w-5" />, title: "Onboard your clients", description: "Create sub-accounts, assign credit limits, and choose channels for each client. Clients log in to your branded portal." },
+              { icon: <BarChart3 className="h-5 w-5" />, title: "Grow your client base", description: "Monitor all client activity from your master dashboard and add new clients as you grow." },
             ]}
           />
         </Section>
@@ -168,11 +166,11 @@ export default function ResellerPage() {
           <FeatureGrid
             items={[
               { icon: <Zap className="h-5 w-5" />, title: "Bulk SMS", description: "DLT-compliant bulk SMS with smart route failover, delivery receipts, and Unicode/regional language support for your clients' campaigns." },
-              { icon: <ShieldCheck className="h-5 w-5" />, title: "OTP & Transactional SMS", description: "Priority OTP routes with sub-second typical delivery. Your clients' login and checkout flows get the same priority infrastructure as enterprise deployments." },
+              { icon: <ShieldCheck className="h-5 w-5" />, title: "OTP & Transactional SMS", description: "Priority OTP routes, so your clients' login and checkout flows use the same priority infrastructure as enterprise deployments." },
               { icon: <Globe2 className="h-5 w-5" />, title: "WhatsApp Business API", description: "Meta-approved WhatsApp BSP access for your clients — template messaging, chatbots, two-way conversations, and campaign broadcasts." },
               { icon: <LayoutDashboard className="h-5 w-5" />, title: "Client dashboards", description: "Each sub-account gets a full-featured dashboard — campaign builder, contact lists, delivery reports, wallet, and API docs — all branded as yours." },
-              { icon: <Sliders className="h-5 w-5" />, title: "Pricing controls", description: "Set per-client pricing per channel per route. Promotional SMS, transactional SMS, OTP, and WhatsApp can all carry different margins." },
-              { icon: <Building2 className="h-5 w-5" />, title: "Dedicated support tier", description: "Reseller accounts get a dedicated account manager and priority support SLA — so you can confidently promise your clients fast issue resolution." },
+              { icon: <Sliders className="h-5 w-5" />, title: "Channel controls", description: "Choose which channels each client can use: promotional SMS, transactional SMS, OTP, and WhatsApp." },
+              { icon: <Building2 className="h-5 w-5" />, title: "Help from our team", description: "Our team helps you set up your branded platform and get your first clients onboarded." },
             ]}
           />
         </Section>
@@ -185,13 +183,11 @@ export default function ResellerPage() {
           <CompareTable
             columns={["SMSLocal White-label", "Build your own platform", "Other reseller programs"]}
             rows={[
-              { label: "Time to first client", values: ["48 hours", "12–24 months", "2–8 weeks"] },
               { label: "DLT compliance built in", values: ["Yes — full stack", "Build yourself", "Partial"] },
               { label: "WhatsApp BSP access", values: ["Included", "Separate Meta approval", "Varies"] },
               { label: "Custom domain & branding", values: ["Full white-label", "Yes, but you build it", "Logo only (usually)"] },
-              { label: "Margin control", values: ["100% yours to set", "100% yours", "Capped by platform"] },
               { label: "API for your clients", values: ["Full API included", "You build it", "Limited"] },
-              { label: "Infrastructure & uptime", values: ["99.99% — our problem", "Your problem", "Shared, varies"] },
+              { label: "Infrastructure", values: ["Run by SMSLocal", "You run it", "Varies"] },
             ]}
           />
         </Section>
@@ -214,50 +210,42 @@ export default function ResellerPage() {
               <BulletList
                 title="Branding"
                 items={[
-                  "Custom domain with free SSL.",
+                  "Custom domain with SSL.",
                   "Your logo in the header, login page, and email notifications.",
                   "Colour theme and favicon configuration.",
                 ]}
               />
               <BulletList
-                title="Billing & margin"
+                title="Client management"
                 items={[
-                  "Wholesale credit pricing for resellers.",
-                  "Per-client per-channel markup controls.",
-                  "Consolidated invoicing with GST for your master account.",
+                  "A sub-account for every client.",
+                  "Credit limits and channel access per client.",
+                  "Delivery reports per client and across all clients.",
                 ]}
               />
               <BulletList
-                title="Support & SLA"
+                title="Support"
                 items={[
-                  "Dedicated account manager for your reseller account.",
-                  "Priority support SLA to keep your clients happy.",
-                  "Onboarding assistance for your first five clients.",
+                  "Help setting up your branded platform.",
+                  "Onboarding help for your first clients.",
+                  "DLT registration help for your clients.",
                 ]}
               />
             </div>
           </div>
         </Section>
 
-        <StatsBand
-          items={[
-            { value: "48 hrs", label: "typical time from signup to first live client" },
-            { value: "99.99%", label: "platform uptime — your clients rely on our infra" },
-            { value: "100%", label: "margin control — you set pricing, you keep the difference" },
-            { value: "5+", label: "channels available: SMS, WhatsApp, OTP, RCS, Voice" },
-          ]}
-        />
-
         <Section tone="muted">
           <SectionHeader eyebrow="FAQs" title="Reseller & white-label, answered." />
           <Faq
+            schemaPath="/products/reseller"
             items={[
               { q: "Do my clients see SMSLocal branding anywhere?", a: "No. With full white-label setup, every client-facing surface — login page, dashboard, email notifications, and API docs — shows your brand. SMSLocal is invisible to your clients." },
-              { q: "How does pricing and margin work?", a: "You buy credits from SMSLocal at wholesale reseller rates and sell to your clients at whatever price you choose. The difference is your margin. We invoice your master account only — you handle your client billing directly." },
+              { q: "Can I see my clients' activity?", a: "Yes. Your master dashboard shows every client's campaigns, delivery reports and credit use." },
               { q: "Can I give clients API access under my brand?", a: "Yes. Clients can use the full API with credentials that are scoped to their sub-account. API documentation is served from your domain with your branding." },
               { q: "Is DLT registration included for my clients?", a: "Yes. The DLT entity registration, sender ID management, and template approval workflow is built into the platform. Your clients go through the same DLT onboarding flow inside your branded dashboard." },
-              { q: "What channels can I resell?", a: "Bulk SMS, OTP & transactional SMS, WhatsApp Business API, RCS Business Messaging, and Voice — all available on the reseller plan. You choose which channels to offer each client." },
-              { q: "Is there a minimum commitment to become a reseller?", a: "No long-term commitment is required to start. Talk to our partnerships team and we will outline the wholesale credit tiers and what minimum volume unlocks each pricing level." },
+              { q: "What channels can I resell?", a: "Bulk SMS, OTP & transactional SMS, WhatsApp Business API, RCS Business Messaging, and Voice — all available to resell. You choose which channels to offer each client." },
+              { q: "How do I become a reseller?", a: "Apply with the short form or talk to our partnerships team. We review your application and activate your master account." },
             ]}
           />
         </Section>
@@ -267,9 +255,9 @@ export default function ResellerPage() {
         <Section>
           <ProductFinalCta
             title="Start reselling SMS and WhatsApp under your own brand."
-            description="Apply for a reseller account today — our team will have your branded platform live within 48 hours."
+            description="Apply for a reseller account and our team will help you set up your branded platform."
             primaryCta={{ label: "Become a reseller", href: "/signup/" }}
-            secondaryCta={{ label: "Talk to our team", href: "/company/contact/" }}
+            secondaryCta={{ label: "Book a demo", href: "/company/contact/" }}
           />
         </Section>
       </main>
