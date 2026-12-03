@@ -356,9 +356,9 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/products/quick-sms": {
-    title: "Quick SMS — No-Code Bulk SMS Panel for India",
+    title: "Quick SMS: Send Bulk SMS Online, No Code Needed",
     description:
-      "Quick SMS lets you send DLT-compliant campaigns from your browser in minutes — upload a list, pick a template, preview and send. No code,",
+      "Send DLT-compliant bulk SMS from your browser: upload a contact list, pick an approved template, preview and send. No code or developer needed.",
     focusKeyword: "bulk SMS panel India",
     keywords: [
       "Quick SMS",
@@ -873,9 +873,9 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/compare/smslocal-vs-msg91": {
-    title: "MSG91 Alternative — Simpler Pay-As-You-Go Pricing",
+    title: "MSG91 Alternative for India: SMSLocal vs MSG91",
     description:
-      "SMSLocal vs MSG91 — an honest 2026 breakdown of features and INR pricing, where each platform genuinely wins, and who should pick which one for India.",
+      "SMSLocal vs MSG91: an honest comparison of SMS, OTP and WhatsApp features, DLT support and developer tools, and who should pick which.",
     focusKeyword: "SMSLocal vs MSG91",
     keywords: [
       "SMSLocal vs MSG91",
