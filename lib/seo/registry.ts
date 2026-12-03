@@ -1188,15 +1188,17 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/resources/tools/free-sms-without-registration": {
-    title: "Free SMS Without Registration in India: The Facts",
+    title: "Free SMS Without Registration: Send SMS Online in India",
     description:
-      "This page does not send SMS. Learn why we offer no open no-registration sender in India, how to send a personal text, and what business SMS needs.",
+      "Free ways to send SMS from your computer using your own phone, how businesses send from a sender ID instead of a number, and what to know about free SMS sites.",
     focusKeyword: "free SMS without registration",
     keywords: [
       "free SMS without registration",
-      "send free SMS online",
+      "send SMS online",
+      "send SMS without number",
+      "send SMS from computer",
       "free SMS India",
-      "send SMS without sign up",
+      "sender ID SMS India",
       "DLT registration SMS",
     ],
   },

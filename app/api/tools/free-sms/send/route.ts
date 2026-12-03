@@ -9,10 +9,10 @@ import { htmlTable, sendMail, textBlock } from "@/lib/email/mailer"
 
 /**
  * POST /api/tools/free-sms/send
- *   body: { phone: "9876543210", consent: true, captchaToken, captchaAnswer }
+ *   body: { name, useCase, phone: "9876543210", consent: true, captchaToken, captchaAnswer }
  *
  * This route does NOT send an SMS. It is a contact request: after the checks
- * below, the visitor's number is emailed to the team. The response says whether
+ * below, the visitor's name, number and use case are emailed to the team. The response says whether
  * that email went out (`notified`), so the page never claims more than happened.
  *
  * Checks, in order:
@@ -25,7 +25,17 @@ import { htmlTable, sendMail, textBlock } from "@/lib/email/mailer"
 
 const E164_IN = /^[6-9]\d{9}$/
 
+/** Keep in sync with FREE_SMS_USE_CASES in components/forms/sms-local-form.tsx. */
+const USE_CASES = [
+  "OTP or verification codes",
+  "Order, booking or account updates",
+  "Offers and promotions",
+  "Not sure yet",
+]
+
 type SendBody = {
+  name?: string
+  useCase?: string
   phone?: string
   consent?: boolean
   captchaToken?: string
@@ -130,7 +140,23 @@ export async function POST(req: Request) {
     )
   }
 
-  // 3) Consent: without it the number is not passed on.
+  // 2b) Name and use case
+  const name = String(body.name ?? "").replace(/[\u0000-\u001f<>]/g, "").trim().slice(0, 80)
+  if (name.length < 2) {
+    return NextResponse.json(
+      { error: "invalid_name", message: "Enter your name." },
+      { status: 400 },
+    )
+  }
+  const useCase = USE_CASES.includes(String(body.useCase)) ? String(body.useCase) : ""
+  if (!useCase) {
+    return NextResponse.json(
+      { error: "invalid_use_case", message: "Choose what you want to send." },
+      { status: 400 },
+    )
+  }
+
+  // 3) Consent: without it the details are not passed on.
   if (body.consent !== true) {
     return NextResponse.json(
       {
@@ -167,12 +193,14 @@ export async function POST(req: Request) {
   let notified = false
   if (process.env.FREE_SMS_NOTIFY !== "false") {
     const rows: [string, string | undefined][] = [
+      ["Name", name],
       ["Phone", `+91${phone}`],
+      ["Wants to send", useCase],
       ["Consent", "Visitor agreed to be contacted. No SMS was sent."],
       ["Source", "smslocal.in — /resources/tools/free-sms-without-registration/"],
     ]
     const mail = await sendMail({
-      subject: `Free SMS page: contact request from +91${phone}`,
+      subject: `Free SMS page: enquiry from ${name} (+91${phone})`,
       text: textBlock(rows),
       html: htmlTable(rows),
     })

@@ -5,8 +5,9 @@
  * /resources/tools/free-sms-without-registration.
  *
  * It does NOT send an SMS, and must never say or suggest that it does. The
- * visitor enters their own mobile number and, only after ticking the consent
- * box, the number is emailed to the team (see /api/tools/free-sms/send).
+ * visitor enters their name, their own mobile number and what they want to
+ * send; only after ticking the consent box are these emailed to the team
+ * (see /api/tools/free-sms/send).
  * The number is never put in a page address.
  */
 
@@ -23,6 +24,14 @@ import {
 } from "lucide-react"
 
 const E164_IN = /^[6-9]\d{9}$/
+
+/** Keep in sync with USE_CASES in app/api/tools/free-sms/send/route.ts. */
+export const FREE_SMS_USE_CASES = [
+  "OTP or verification codes",
+  "Order, booking or account updates",
+  "Offers and promotions",
+  "Not sure yet",
+] as const
 
 type SendResponse = {
   ok?: boolean
@@ -44,9 +53,13 @@ type CaptchaState = {
 }
 
 export function SmsLocalForm() {
+  const nameId = useId()
   const phoneId = useId()
+  const useCaseId = useId()
   const captchaId = useId()
 
+  const [name, setName] = useState("")
+  const [useCase, setUseCase] = useState("")
   const [phone, setPhone] = useState("")
   const [captcha, setCaptcha] = useState<CaptchaState>({
     question: "",
@@ -69,13 +82,14 @@ export function SmsLocalForm() {
 
   const phoneClean = phone.replace(/\D/g, "").slice(-10)
   const phoneValid = E164_IN.test(phoneClean)
+  const nameValid = name.trim().length >= 2
 
   /** Refresh captcha from server. Memoised via state setter. */
   async function loadCaptcha() {
     setCaptcha((c) => ({ ...c, loading: true, error: null }))
     setCaptchaAnswer("")
     try {
-      const res = await fetch("/api/tools/free-sms/captcha", { cache: "no-store" })
+      const res = await fetch("/api/tools/free-sms/captcha/", { cache: "no-store" })
       const data = (await res.json()) as {
         question?: string
         token?: string
@@ -107,6 +121,8 @@ export function SmsLocalForm() {
   }, [])
 
   const canSubmit =
+    nameValid &&
+    useCase.length > 0 &&
     phoneValid &&
     agree &&
     captchaAnswer.trim().length > 0 &&
@@ -118,8 +134,16 @@ export function SmsLocalForm() {
     e.preventDefault()
     setError(null)
 
+    if (!nameValid) {
+      setError("Enter your name.")
+      return
+    }
     if (!phoneValid) {
       setError("Enter a valid 10-digit Indian mobile number.")
+      return
+    }
+    if (!useCase) {
+      setError("Choose what you want to send.")
       return
     }
     if (!agree) {
@@ -133,10 +157,12 @@ export function SmsLocalForm() {
 
     setStage("submitting")
     try {
-      const res = await fetch("/api/tools/free-sms/send", {
+      const res = await fetch("/api/tools/free-sms/send/", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
+          name: name.trim(),
+          useCase,
           phone: phoneClean,
           consent: agree,
           captchaToken: captcha.token,
@@ -167,7 +193,6 @@ export function SmsLocalForm() {
       setNotified(data.notified === true)
       setStage("sent")
     } catch (err) {
-      console.log("[v0] free-sms submit failed", err)
       setError("Network error — please try again in a moment.")
       setStage("form")
     }
@@ -189,7 +214,7 @@ export function SmsLocalForm() {
             <h3 className="text-[16px] font-semibold tracking-tight text-foreground">
               {blockInfo.source === "ip"
                 ? "This network has reached the form limit"
-                : "This number was already submitted"}
+                : "This number was already sent to us"}
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
               {blockInfo.message}
@@ -238,13 +263,13 @@ export function SmsLocalForm() {
           <div className="min-w-0">
             <h3 className="text-[16px] font-semibold tracking-tight text-foreground">
               {notified
-                ? "Our team has your number."
-                : "We could not pass your number to our team."}
+                ? "Thanks, our team has your details."
+                : "We could not pass your details to our team."}
             </h3>
             <p className="mt-2 text-[13px] leading-relaxed text-muted-foreground">
               No SMS has been sent.{" "}
               {notified
-                ? "To send messages you need an SMSLocal account."
+                ? "They will contact you about sending SMS for your business."
                 : "Please use the contact page, or create an account."}
             </p>
             <div className="mt-4 flex flex-wrap gap-2">
@@ -287,10 +312,10 @@ export function SmsLocalForm() {
         </div>
         <div>
           <p className="text-[14px] font-semibold leading-tight tracking-tight">
-            Ask about sending SMS
+            Send SMS for your business
           </p>
           <p className="mt-1 text-[11.5px] text-muted-foreground">
-            Leave your number and our team can contact you
+            Tell us what you need and our team will contact you
           </p>
         </div>
       </header>
@@ -298,10 +323,27 @@ export function SmsLocalForm() {
       <p className="mt-4 flex items-start gap-2 rounded-lg border border-amber-500/25 bg-amber-500/10 p-3 text-[12.5px] leading-relaxed text-foreground/85">
         <Info className="mt-0.5 h-4 w-4 flex-none text-amber-700" aria-hidden />
         <span>
-          <strong>This form does not send an SMS.</strong> It only passes your
-          number to the SMSLocal team.
+          <strong>This form does not send an SMS.</strong> It sends your
+          details to the SMSLocal team.
         </span>
       </p>
+
+      {/* Name */}
+      <div className="mt-4 space-y-1.5">
+        <label htmlFor={nameId} className="block text-[12px] font-medium text-foreground/85">
+          Your name
+        </label>
+        <input
+          id={nameId}
+          type="text"
+          autoComplete="name"
+          maxLength={80}
+          value={name}
+          onChange={(e) => setName(e.target.value)}
+          placeholder="Full name"
+          className="w-full rounded-lg border border-foreground/15 bg-background px-3 py-2.5 text-[14px] outline-none placeholder:text-muted-foreground/60 focus:border-primary/60 focus:ring-2 focus:ring-primary/15"
+        />
+      </div>
 
       {/* Phone */}
       <div className="mt-4 space-y-1.5">
@@ -334,6 +376,28 @@ export function SmsLocalForm() {
             Use a 10-digit Indian mobile starting with 6, 7, 8 or 9.
           </p>
         ) : null}
+      </div>
+
+      {/* What they want to send */}
+      <div className="mt-4 space-y-1.5">
+        <label htmlFor={useCaseId} className="block text-[12px] font-medium text-foreground/85">
+          What do you want to send?
+        </label>
+        <select
+          id={useCaseId}
+          value={useCase}
+          onChange={(e) => setUseCase(e.target.value)}
+          className="w-full rounded-lg border border-foreground/15 bg-background px-3 py-2.5 text-[14px] outline-none focus:border-primary/60 focus:ring-2 focus:ring-primary/15"
+        >
+          <option value="" disabled>
+            Choose one
+          </option>
+          {FREE_SMS_USE_CASES.map((u) => (
+            <option key={u} value={u}>
+              {u}
+            </option>
+          ))}
+        </select>
       </div>
 
       {/* Captcha + submit */}
@@ -396,7 +460,7 @@ export function SmsLocalForm() {
             </>
           ) : (
             <>
-              Send my number
+              Send my details
               <ArrowRight className="h-3.5 w-3.5" />
             </>
           )}
