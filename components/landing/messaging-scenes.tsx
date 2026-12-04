@@ -6,7 +6,7 @@
  * ever cropped by the card edge and no face is cut off.
  *
  * Photo credits (Unsplash licence — free for commercial use):
- *   /home/merchant.webp  moonboyz
+ *   /home/pay-qr-b.webp  iMin Technology (Pexels licence, free for commercial use)
  *   /home/promo.webp     pcashwath
  *   /home/rcs.webp       indupandey
  *   /home/p-tshirt.webp  avtar9w
@@ -246,7 +246,7 @@ export function PaymentScene() {
       preserveAspectRatio="xMidYMid slice"
       className="h-full w-full"
       role="img"
-      aria-label="A smiling shop owner at her counter, with a WhatsApp checkout sheet listing WhatsApp, Google Pay, PhonePe and Paytm and a payment received notice"
+      aria-label="A customer scanning a shop counter QR code with a phone, with a WhatsApp checkout sheet listing WhatsApp, Google Pay, PhonePe and Paytm and a payment received notice"
     >
       <SharedDefs />
       <defs>
@@ -260,7 +260,7 @@ export function PaymentScene() {
         </linearGradient>
       </defs>
 
-      <image href="/home/merchant.webp" x="-176" y="-24" width="610" height="428" preserveAspectRatio="xMidYMid slice" />
+      <image href="/home/pay-qr-b.webp" x="0" y="0" width="400" height="380" preserveAspectRatio="xMinYMid slice" />
       <rect width="400" height="380" fill="url(#pay-scrim)" />
 
       {/* checkout sheet */}
