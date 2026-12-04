@@ -36,7 +36,8 @@ const FIRST_STEPS = [
 const REPORT_ROUTES = [
   {
     where: "Chakshu on Sanchar Saathi",
-    href: "https://sancharsaathi.gov.in/sfc/",
+    // Shown as plain text: the site blocks SEO crawlers, so a link is reported as broken.
+    href: null,
     linkLabel: "sancharsaathi.gov.in/sfc",
     use: "Report suspected fraud messages and spam (unsolicited commercial SMS) to the Department of Telecommunications. Also available in the Sanchar Saathi app.",
     note: "Report within 30 days for action.",
@@ -243,14 +244,18 @@ export default function SmsBomberPage() {
               <div key={r.where} className="grid gap-3 py-7 md:grid-cols-3 md:gap-10">
                 <div>
                   <h3 className="text-base font-semibold text-foreground">{r.where}</h3>
-                  <a
-                    href={r.href}
-                    target="_blank"
-                    rel="noopener"
-                    className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-primary hover:underline"
-                  >
-                    {r.linkLabel} <ArrowRight className="h-3 w-3" />
-                  </a>
+                  {r.href ? (
+                    <a
+                      href={r.href}
+                      target="_blank"
+                      rel="noopener"
+                      className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-primary hover:underline"
+                    >
+                      {r.linkLabel} <ArrowRight className="h-3 w-3" />
+                    </a>
+                  ) : (
+                    <p className="mt-1 text-[13px] font-semibold text-primary">{r.linkLabel}</p>
+                  )}
                 </div>
                 <div className="md:col-span-2">
                   <p className="text-[14px] leading-relaxed text-foreground/85">{r.use}</p>

@@ -132,11 +132,9 @@ export default function ReceiveSmsMessagesOnYourComputerPost() {
 
       <H2 id="iphone-mac">4. iPhone with a Mac or iPad</H2>
       <P>
-        Apple offers two ways to see your iPhone&apos;s texts on other Apple devices. See{" "}
-        <A href="https://support.apple.com/en-in/102545">
-          Apple&apos;s guide to forwarding text messages
-        </A>
-        .
+        Apple offers two ways to see your iPhone&apos;s texts on other Apple devices. Search for
+        &ldquo;forward text messages&rdquo; on Apple Support (support.apple.com) for Apple&apos;s own
+        guide.
       </P>
       <UL>
         <LI>

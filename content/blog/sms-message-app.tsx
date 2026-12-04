@@ -178,11 +178,8 @@ export default function SmsMessageAppPost() {
         public computer. Pairing screens can differ, so follow what Google shows you.
       </P>
       <P>
-        <Strong>Mac:</Strong> use{" "}
-        <A href="https://support.apple.com/en-in/102545">
-          Messages in iCloud or Text Message Forwarding
-        </A>{" "}
-        to see your iPhone&apos;s texts. Our{" "}
+        <Strong>Mac:</Strong> use Messages in iCloud or Text Message Forwarding (see Apple Support,
+        support.apple.com) to see your iPhone&apos;s texts. Our{" "}
         <A href="/blog/receive-sms-messages-on-your-computer/">
           guide to receiving SMS on a computer
         </A>{" "}
