@@ -226,12 +226,12 @@ export default function OtpSmsPage() {
 
         <ProductEditorialBand
           layout="split"
-          src="/products/otp-sms-delivery-performance-dashboard.png"
-          imageWidth={1400}
-          imageHeight={541}
-          alt="SMSLocal OTP SMS delivery performance dashboard showing 2.3-second delivery speed, a 99.6% success rate and per-channel performance across WhatsApp, SMS, voice and email, with smart routing, auto-retries and WhatsApp fallback."
-          eyebrow="The critical 30 seconds"
-          headline="Every OTP is a trust decision. Make it instant, make it arrive."
+          src="/products/otp-sms-shield.png"
+          imageWidth={905}
+          imageHeight={415}
+          alt="Illustration of a glowing shield showing a six-digit one-time password with a check mark."
+          eyebrow="Why delivery matters"
+          headline="Every OTP is a trust decision. Make sure it arrives."
           caption="Fastest-route selection, automatic retries, and WhatsApp fallback on enterprise plans, so the code arrives while your user is still waiting."
         />
 

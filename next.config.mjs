@@ -371,6 +371,12 @@ const nextConfig = {
         destination: "/resources/tools/free-sms-without-registration/",
         permanent: true,
       },
+      // Old PHP site address of the same tool (was returning 403).
+      {
+        source: "/resources/tools/free-sms-without-registration.php",
+        destination: "/resources/tools/free-sms-without-registration/",
+        permanent: true,
+      },
       // Legacy blog post /blog/send-free-sms-online/ was merged into
       // /blog/send-sms-online/. Both slash forms so the indexed trailing-slash
       // URL redirects in a single hop.
