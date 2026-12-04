@@ -339,7 +339,7 @@ export default function ResourcesIndexPage() {
         </section>
 
         {/* ── Comparisons ─────────────────────────────────────────────────── */}
-        <section className="border-t border-border">
+        <section id="compare" className="border-t border-border">
           <div className="mx-auto grid w-full max-w-6xl gap-8 px-6 py-16 sm:px-8 sm:py-20 lg:grid-cols-3">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-muted-foreground">Compare</p>

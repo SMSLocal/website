@@ -1150,10 +1150,10 @@ export default function StatusPage() {
                   Get status updates.
                 </h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-white/62">
-                  Subscribe for incident alerts, maintenance windows, and resolution updates delivered to your inbox.
+                  Leave your email to hear from our team about planned maintenance and major incidents.
                 </p>
                 <ChangelogSubscribe />
-                <p className="mt-4 text-[12px] text-white/35">No spam. Unsubscribe anytime.</p>
+                <p className="mt-4 text-[12px] text-white/35">No spam. To stop updates, email info@smslocal.in.</p>
               </div>
             </div>
           </div>

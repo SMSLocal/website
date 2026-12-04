@@ -101,6 +101,14 @@ export const LIMITER_DEFINITIONS: readonly LimiterDef[] = [
     prefix: "rl:track",
   },
   {
+    name: "subscribe",
+    description:
+      "Updates sign-up form on /resources/changelog and /resources/status. Each request emails the team, so keep it tight.",
+    limit: 3,
+    window: "1 h",
+    prefix: "rl:subscribe",
+  },
+  {
     name: "free_sms_ip",
     description:
       "Free-SMS public tool (/resources/tools/free-sms-without-registration) — per-IP cap. After 5 sends in any 7-day window, the IP is blocked from the tool until the window rolls.",

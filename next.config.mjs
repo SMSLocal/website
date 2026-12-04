@@ -371,6 +371,47 @@ const nextConfig = {
         destination: "/resources/tools/free-sms-without-registration/",
         permanent: true,
       },
+      // Removed pages that still get Google visits (tracker #28): send them to the closest live page.
+      {
+        source: "/blog/best-online-sms-services",
+        destination: "/blog/best-free-sms/",
+        permanent: true,
+      },
+      {
+        source: "/blog/best-online-sms-services/",
+        destination: "/blog/best-free-sms/",
+        permanent: true,
+      },
+      {
+        source: "/why-smslocal",
+        destination: "/platform/",
+        permanent: true,
+      },
+      {
+        source: "/why-smslocal/",
+        destination: "/platform/",
+        permanent: true,
+      },
+      {
+        source: "/promotional-sms",
+        destination: "/products/bulk-sms/",
+        permanent: true,
+      },
+      {
+        source: "/promotional-sms/",
+        destination: "/products/bulk-sms/",
+        permanent: true,
+      },
+      {
+        source: "/compare",
+        destination: "/resources/#compare",
+        permanent: true,
+      },
+      {
+        source: "/compare/",
+        destination: "/resources/#compare",
+        permanent: true,
+      },
       // Old PHP site address of the same tool (was returning 403).
       {
         source: "/resources/tools/free-sms-without-registration.php",

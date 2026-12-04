@@ -203,10 +203,10 @@ export default function ChangelogPage() {
               <div className="relative mx-auto max-w-xl">
                 <h2 className="text-pretty text-3xl font-semibold tracking-tight sm:text-4xl">Never miss an update.</h2>
                 <p className="mt-4 text-[15px] leading-relaxed text-white/70">
-                  Get release notes and product announcements delivered every two weeks.
+                  Leave your email and we&apos;ll send you release notes and product announcements.
                 </p>
                 <ChangelogSubscribe />
-                <p className="mt-4 text-[12px] text-white/50">No spam. Unsubscribe anytime.</p>
+                <p className="mt-4 text-[12px] text-white/50">No spam. To stop updates, email info@smslocal.in.</p>
               </div>
             </div>
           </div>
