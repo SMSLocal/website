@@ -222,7 +222,7 @@ export default function SmsActivationPost() {
         </BlogFaqItem>
         <BlogFaqItem q={"I switched from iPhone to Android and SMS stopped working."}>
           Your number may still be registered with iMessage.{" "}
-          <A href="https://support.apple.com/en-us/102455">Apple explains how to deregister it</A>,
+          Apple explains how to deregister it (search &ldquo;deregister iMessage&rdquo; on support.apple.com),
           on the iPhone or online. Apple says you should be able to receive texts right away,
           though some Apple devices can take a few hours to notice the change.
         </BlogFaqItem>
