@@ -1248,7 +1248,7 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
   "/company/about": {
     title: "About SMSLocal — Messaging Platform for India",
     description:
-      "About SMSLocal — India's complete SMS, WhatsApp, and AI messaging platform, built for Indian businesses since 2019. DLT-compliant, scalable, developer-ready.",
+      "About SMSLocal: an SMS, WhatsApp and AI messaging platform built in Mumbai for Indian businesses, with DLT support, Indian-language messaging and developer tools.",
     focusKeyword: "about SMSLocal",
     keywords: [
       "about SMSLocal",

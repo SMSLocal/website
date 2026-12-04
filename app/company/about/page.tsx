@@ -4,7 +4,6 @@ import {
   ArrowRight,
   Award,
   Bot,
-  Gauge,
   Languages,
   MessageCircle,
   MessageSquare,
@@ -23,12 +22,13 @@ import { getPageMetadata } from "@/lib/seo"
 // ─── SEO — edit lib/seo/registry.ts or open /dev/seo to preview ──────────────
 export const metadata: Metadata = getPageMetadata("/company/about")
 
-const STATS = [
-  { value: "7", label: "Years building for Indian business", icon: Gauge },
-  { value: "10+", label: "Indian language scripts supported on SMS", icon: Languages },
-  { value: "8", label: "Languages our AI WhatsApp agent speaks", icon: Bot },
-  { value: "99.99%", label: "Platform uptime, measured monthly", icon: ShieldCheck },
-  { value: "Sub-1s", label: "Typical SMS delivery on Indian operators", icon: Zap },
+// Only facts the product pages already support. No uptime, speed or age claims
+// unless there is proof to show.
+const BUILT_FOR_INDIA = [
+  { title: "DLT in the dashboard", body: "Entity, sender ID and template registration tracked in one place, across Jio, Airtel, Vi and BSNL.", icon: ShieldCheck },
+  { title: "10+ Indian scripts on SMS", body: "Hindi, Tamil, Telugu, Bengali, Marathi and more, with Unicode character counts done for you.", icon: Languages },
+  { title: "AI agents in 8 Indian languages", body: "The WhatsApp AI agent replies in whichever of eight Indian languages the customer writes in.", icon: Bot },
+  { title: "A team in Mumbai", body: "Our office is in Borivali West, Mumbai, and our team helps you through DLT onboarding.", icon: MessageSquare },
 ]
 
 const WHAT_WE_DO = [
@@ -94,7 +94,7 @@ export default function AboutPage() {
 
             <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-1 text-[11px] font-medium uppercase tracking-widest text-white/70">
               <Sparkles className="h-3 w-3 text-primary" />
-              Serving India since 2019
+              Built in Mumbai, for India
             </div>
 
             <h1 className="mt-6 text-balance text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl">
@@ -156,30 +156,24 @@ export default function AboutPage() {
           </div>
         </Section>
 
-        {/* By the numbers */}
+        {/* Built for India */}
         <Section className="border-b border-foreground/5">
-          <SectionHeader
-            eyebrow="By the numbers"
-            title="SMSLocal in numbers"
-            center
-          />
-          <div className="mx-auto mt-12 flex max-w-6xl flex-wrap justify-center gap-4">
-            {STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="relative flex w-full flex-col gap-3 rounded-2xl border border-foreground/10 bg-background p-6 shadow-sm sm:w-[calc(50%-0.5rem)] md:w-[calc(33.333%-0.7rem)]"
-              >
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-primary/10 text-primary">
-                  <stat.icon className="h-4 w-4" />
-                </div>
-                <div>
-                  <div className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight text-foreground">
-                    {stat.value}
-                  </div>
-                  <p className="mt-1 text-sm leading-snug text-muted-foreground">{stat.label}</p>
-                </div>
-              </div>
-            ))}
+          <div className="mx-auto grid max-w-6xl gap-10 lg:grid-cols-3">
+            <div>
+              <h2 className="text-balance text-2xl font-semibold tracking-tight sm:text-3xl">Built for how India sends messages</h2>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
+                What we focus on, so Indian businesses can send without fighting the rules or the scripts.
+              </p>
+            </div>
+            <ul className="grid gap-x-10 gap-y-8 sm:grid-cols-2 lg:col-span-2">
+              {BUILT_FOR_INDIA.map((item) => (
+                <li key={item.title} className="border-l-2 border-primary/40 pl-5">
+                  <item.icon className="h-5 w-5 text-primary" />
+                  <h3 className="mt-3 text-base font-semibold">{item.title}</h3>
+                  <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{item.body}</p>
+                </li>
+              ))}
+            </ul>
           </div>
         </Section>
 
@@ -220,9 +214,9 @@ export default function AboutPage() {
 
         <ProductFinalCta
           title="See why Indian businesses pick SMSLocal."
-          subtitle="No credit card. Full DLT onboarding support from our team."
+          subtitle="Full DLT onboarding support from our team."
           primaryCta={{ label: "Start your trial", href: "/signup/" }}
-          secondaryCta={{ label: "Talk to sales", href: "/company/contact/" }}
+          secondaryCta={{ label: "Book a demo", href: "/company/contact/" }}
         />
       </main>
 
