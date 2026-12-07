@@ -1,6 +1,5 @@
 import {
   A,
-  Blockquote,
   BlogFigure,
   Callout,
   FigureTable,
@@ -23,10 +22,18 @@ export default function AwsSmsPost() {
       <Lead>
         AWS sends SMS two ways: <Strong>Amazon SNS</Strong> for simple, one-line transactional
         texts, and <Strong>AWS End User Messaging</Strong> (the service formerly called Amazon
-        Pinpoint SMS) for two-way messaging, campaigns, and dedicated sender IDs. Both are powerful
-        and pay-as-you-go — but sending to Indian numbers adds DLT registration, a sender-ID
-        approval step, and a sandbox you must escape first. This guide covers every part.
+        Pinpoint SMS) for two-way messaging and dedicated sender IDs. Both are pay-as-you-go — but
+        sending to Indian numbers adds DLT registration, a sender-ID approval step, the right AWS
+        Region, and a sandbox you must leave first. This guide covers every part.
       </Lead>
+
+      <Callout variant="warning" title="Amazon Pinpoint support ended on 30 October 2026">
+        AWS ended support for Amazon Pinpoint&apos;s engagement features (endpoints, segments,
+        campaigns, journeys and analytics) on 30 October 2026. SMS and voice sending did not end:
+        it continues under AWS End User Messaging, which AWS says new SMS and voice projects should
+        use. If an older guide tells you to build an SMS campaign in Pinpoint, that path is gone.
+        Source: AWS&apos;s Amazon Pinpoint migration guide (docs.aws.amazon.com).
+      </Callout>
 
       <Callout variant="info" title="Who this guide is for">
         Developers and teams already on AWS who want to send OTPs, alerts, or campaigns to Indian
@@ -40,16 +47,16 @@ export default function AwsSmsPost() {
         and picking the right one matters:
       </P>
       <FigureTable
-        columns={["", "Amazon SNS", "AWS End User Messaging (Pinpoint SMS)"]}
+        columns={["", "Amazon SNS", "AWS End User Messaging"]}
         rows={[
-          ["Best for", "Transactional OTPs & alerts", "Campaigns, two-way, marketing"],
+          ["Best for", "Transactional OTPs & alerts", "Two-way, marketing, managed sender IDs"],
           ["Send model", "Publish to a number or topic", "Send + receive, with events"],
           ["Two-way / replies", "No", "Yes"],
           ["Dedicated sender ID / number", "Basic", "Full (sender IDs, long/short codes)"],
           ["Opt-out management", "Manual", "Built-in keyword handling"],
-          ["Setup effort", "Minutes", "More — pools, config sets, phone numbers"],
+          ["Setup effort", "Low", "Higher — pools, config sets, phone numbers"],
         ]}
-        caption="Rule of thumb: SNS for a quick one-way OTP; End User Messaging when you need replies, campaigns, or a managed sender ID."
+        caption="Rule of thumb: SNS for a quick one-way OTP; End User Messaging when you need replies or a managed sender ID."
       />
 
       <H2 id="amazon-sns">Amazon SNS — the fastest path to a text</H2>
@@ -83,7 +90,8 @@ export default function AwsSmsPost() {
       <H2 id="end-user-messaging">AWS End User Messaging — for campaigns and two-way</H2>
       <P>
         AWS renamed the SMS and voice side of Amazon Pinpoint to <Strong>AWS End User
-        Messaging</Strong> in 2024. This is the richer service: you provision origination
+        Messaging</Strong> in 2024, and it is the part that carried on after Pinpoint&apos;s
+        engagement features ended in October 2026. This is the richer service: you provision origination
         identities (sender IDs, long codes, short codes), group them into <Strong>phone
         pools</Strong>, attach <Strong>configuration sets</Strong> for event logging, and handle
         inbound replies and opt-out keywords automatically.
@@ -91,7 +99,7 @@ export default function AwsSmsPost() {
       <UL>
         <LI><Strong>Two-way SMS.</Strong> Receive replies and route them to an SNS topic or Amazon Connect.</LI>
         <LI><Strong>Opt-out lists.</Strong> STOP/UNSUBSCRIBE handling is managed for you.</LI>
-        <LI><Strong>Event stream.</Strong> Per-message delivery, bounce, and complaint events to Kinesis/CloudWatch.</LI>
+        <LI><Strong>Event stream.</Strong> Per-message events such as delivered, blocked, carrier blocked, spam and TTL expired, sent through configuration sets to destinations like CloudWatch or Kinesis. There are no &ldquo;bounce&rdquo; or &ldquo;complaint&rdquo; events for SMS.</LI>
         <LI><Strong>Sender IDs.</Strong> Register a branded alphabetic sender ID where the country supports it — including India.</LI>
       </UL>
 
@@ -103,22 +111,36 @@ export default function AwsSmsPost() {
 
       <H2 id="india-dlt">Sending SMS on AWS in India: the DLT catch</H2>
       <P>
-        This is where teams get stuck. India&apos;s TRAI regulations require every business sender
-        to be registered on a telecom-operator <Strong>DLT</Strong> platform, and AWS enforces it.
-        To deliver to Indian numbers you must supply, per message, your DLT{" "}
-        <Strong>Entity ID</Strong> and <Strong>Template ID</Strong>, and send from a registered{" "}
-        <Strong>Sender ID</Strong> (Header) that matches an approved template.
+        This is where teams get stuck. AWS can reach Indian numbers in two ways, and only one of
+        them shows your brand:
+      </P>
+      <UL>
+        <LI>
+          <Strong>Local India routes.</Strong> Messages go out under your DLT-registered{" "}
+          <Strong>Sender ID</Strong> (Header). AWS supports these only from the{" "}
+          <Strong>Mumbai (ap-south-1)</Strong> and <Strong>Hyderabad (ap-south-2)</Strong> Regions.
+        </LI>
+        <LI>
+          <Strong>International routes.</Strong> Used when you have no local registration, or
+          register in any other Region. The message arrives from a generic numeric sender, not
+          your sender ID.
+        </LI>
+      </UL>
+      <P>
+        To use local routes, India&apos;s TRAI rules require you to be registered on a
+        telecom-operator <Strong>DLT</Strong> platform first. Then:
       </P>
       <OL>
         <LI>Complete <A href="/blog/dlt-registration-guide/">DLT registration</A> — Principal Entity, Header (sender ID), and content templates — on a DLT portal (Jio, Airtel, Vodafone Idea, or BSNL).</LI>
-        <LI>Register your Sender ID and templates inside AWS End User Messaging, mapping them to the DLT Entity ID and Template ID.</LI>
-        <LI>Pass the Entity ID and Template ID as message attributes on every send, or the operator rejects the message.</LI>
+        <LI>On your DLT portal, approve the telemarketer chain that AWS asks for. AWS&apos;s India registration form asks for your Principal Entity ID and the chain IDs of its delivery partners.</LI>
+        <LI>Register the sender ID in AWS, in ap-south-1 or ap-south-2. <Strong>Transactional</Strong> sender IDs are registered in the AWS console (Registrations). <Strong>Promotional</Strong> sender IDs are registered through an AWS Support case.</LI>
+        <LI>Pass the DLT Entity ID and Template ID on every send. With End User Messaging&apos;s <InlineCode>SendTextMessage</InlineCode> API these are the <InlineCode>EntityId</InlineCode> and <InlineCode>TemplateId</InlineCode> parameters; with SNS they are set as SMS message attributes.</LI>
       </OL>
       <Callout variant="warning" title="A mismatch means silent failure">
-        If the template you send doesn&apos;t byte-match an approved DLT template — even an extra
-        space or a variable in the wrong place — the operator drops the SMS. AWS returns
-        &ldquo;sent,&rdquo; but it never arrives. Template hygiene is the single biggest cause of
-        Indian delivery failures on AWS.
+        If the text you send doesn&apos;t match the approved DLT template behind your Template
+        ID — even an extra space or a variable in the wrong place — the operator drops the SMS.
+        The send call itself still succeeds, so you only see the failure in delivery events.
+        AWS&apos;s own India guide says the Template ID must match your message template exactly.
       </Callout>
 
       <BlogInlineCta
@@ -138,9 +160,9 @@ export default function AwsSmsPost() {
           production before you can text real customers.
         </LI>
         <LI>
-          <Strong>Monthly spend quota.</Strong> AWS sets a low default SMS spending limit
-          (historically about $1/month). Until you request an increase, sends stop the moment you
-          hit it — a classic &ldquo;why did my OTPs stop&rdquo; surprise in production.
+          <Strong>Monthly spend quota.</Strong> Accounts in the sandbox get a very small
+          monthly SMS spending quota. Until you request an increase, sends stop the moment you hit
+          it — a classic &ldquo;why did my OTPs stop&rdquo; surprise.
         </LI>
       </UL>
 
@@ -169,7 +191,7 @@ export default function AwsSmsPost() {
         <LI>Create an IAM role scoped to only the SNS / End User Messaging actions you need.</LI>
         <LI>Choose the service: SNS for one-way OTPs, End User Messaging for two-way or campaigns.</LI>
         <LI>Request production access (leave the SMS sandbox) and raise your monthly spend limit.</LI>
-        <LI>For India: finish DLT registration, then register the sender ID and templates in AWS.</LI>
+        <LI>For India: finish DLT registration and approve the AWS telemarketer chain, then register the sender ID in ap-south-1 or ap-south-2.</LI>
         <LI>Set up a configuration set / delivery-status logging so you can actually see failures.</LI>
         <LI>Send a test to a verified number, confirm the delivery event, then go live.</LI>
       </OL>
@@ -184,19 +206,18 @@ export default function AwsSmsPost() {
       <P>
         But if you&apos;re India-first, want DLT and sender-ID onboarding handled for you, need
         someone to call when the operator route misbehaves, or just don&apos;t want to run the
-        template-mapping gauntlet, a dedicated Indian provider gets you to first-message faster —
-        often the same day — with delivery support built in.
+        template-mapping work, a dedicated Indian provider can take that setup off your hands,
+        with delivery support built in.
       </P>
       <FigureTable
         columns={["If you need…", "AWS SMS", "Dedicated India provider"]}
         rows={[
           ["Everything inside your AWS bill", "Yes", "Separate"],
           ["DLT & sender ID handled for you", "You do it", "Done for you"],
-          ["Time to first live SMS in India", "Days–weeks", "Often same day"],
           ["Hands-on delivery support", "Support plan", "Included"],
           ["Deep AWS-native automation", "Best", "Via API/webhooks"],
         ]}
-        caption="AWS wins on AWS-native depth; a dedicated provider wins on India onboarding speed and delivery support."
+        caption="AWS wins on AWS-native depth; a dedicated provider wins on India onboarding help and delivery support."
       />
 
       <H2 id="faq">Frequently asked questions</H2>
@@ -204,19 +225,21 @@ export default function AwsSmsPost() {
         <BlogFaqItem q={"What is the difference between Amazon SNS and AWS End User Messaging?"}>
           Amazon SNS sends simple one-way SMS with a single Publish call — ideal for OTPs and
           alerts. AWS End User Messaging (formerly Amazon Pinpoint SMS) adds two-way messaging,
-          dedicated sender IDs and numbers, opt-out handling, and per-message events — for campaigns
-          and conversational use. Use SNS for transactional; End User Messaging for everything richer.
+          dedicated sender IDs and numbers, opt-out handling, and per-message events. Amazon
+          Pinpoint&apos;s campaign and journey features ended on 30 October 2026; SMS sending
+          continues in End User Messaging. Use SNS for transactional; End User Messaging for everything richer.
         </BlogFaqItem>
         <BlogFaqItem q={"Can I send SMS to Indian numbers with AWS?"}>
-          Yes, but you must be DLT-registered. You supply your DLT Entity ID and Template ID on
-          every message and send from a sender ID that maps to an approved template. Without a
-          byte-exact template match, the operator drops the message even though AWS reports it as
-          sent.
+          Yes. To show your own sender ID you must be DLT-registered, register the sender ID in
+          the Mumbai or Hyderabad Region, and supply your DLT Entity ID and Template ID on every
+          message. Without that, AWS sends over international routes from a generic numeric
+          sender. If the text does not match the approved template, the operator drops it.
         </BlogFaqItem>
         <BlogFaqItem q={"Why are my AWS SMS not being delivered?"}>
-          The three usual causes: your account is still in the SMS sandbox (only verified numbers
-          receive), you hit the default monthly spend limit, or — in India — the message doesn&apos;t
-          match an approved DLT template. Check the delivery-status logs / configuration-set events
+          The usual causes: your account is still in the SMS sandbox (only verified numbers
+          receive), you hit the monthly spend limit, or — in India — the message doesn&apos;t
+          match an approved DLT template or the sender ID was registered outside ap-south-1 or
+          ap-south-2. Check the delivery-status logs / configuration-set events
           to see which.
         </BlogFaqItem>
         <BlogFaqItem q={"How much does AWS SMS cost?"}>
@@ -237,15 +260,10 @@ export default function AwsSmsPost() {
         </BlogFaqItem>
       </BlogFaq>
 
-      <Blockquote cite="An engineer who migrated an OTP flow off AWS SNS in India">
-        AWS itself was never the problem — DLT template mismatches were. We spent more time on
-        sender-ID and template paperwork than on the actual integration.
-      </Blockquote>
-
       <Callout variant="tip" title="Sending to India? Skip the paperwork">
         SMSLocal handles DLT registration, sender-ID approval, and template mapping, then gives you
-        an API and a dashboard for DLT-compliant OTPs and campaigns. <A href="/signup/">Start with
-        Start your trial</A> — no credit card — or read the{" "}
+        an API and a dashboard for DLT-compliant OTPs and campaigns. <A href="/signup/">Start your
+        trial</A> — no credit card — or read the{" "}
         <A href="/blog/dlt-registration-guide/">full DLT registration guide</A> first.
       </Callout>
     </>

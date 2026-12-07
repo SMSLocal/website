@@ -237,11 +237,12 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
   "aws-sms": {
     meta: {
       slug: "aws-sms",
-      title: "AWS SMS: Send With Amazon SNS & Pinpoint 2026",
+      title: "AWS SMS: Send With Amazon SNS & End User Messaging",
       h1: "Sending SMS on AWS with SNS and End User Messaging",
       description:
-        "How to send SMS on AWS with Amazon SNS and End User Messaging — the two compared, India DLT setup, the sandbox, and when a dedicated provider is faster.",
+        "How to send SMS on AWS with Amazon SNS and End User Messaging after Pinpoint's end of support — the two compared, India DLT setup, the sandbox, and when a dedicated provider fits better.",
       date: "2026-07-17",
+      updatedDate: "2026-12-04",
       readingTime: "10 min read",
       category: "Getting started",
       author: TEAM,
