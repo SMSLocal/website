@@ -1,6 +1,7 @@
 "use client"
 
 import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { useState } from "react"
 import { BrandLogo } from "@/components/brand/brand-logo"
 import {
@@ -276,6 +277,8 @@ function PillarMegaItem({ item }: { item: Extract<NavItem, { pillars: Pillar[] }
 export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false)
   const [openMobileIndex, setOpenMobileIndex] = useState<number | null>(null)
+  // On the sign-up page itself, a link to /signup/ would do nothing, so go straight to the app.
+  const onSignupPage = usePathname()?.startsWith("/signup")
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/85 backdrop-blur-xl">
@@ -379,7 +382,7 @@ export function SiteHeader() {
             Sign in
           </Link>
           <Link
-            href="/signup/"
+            href={onSignupPage ? "https://app.smslocal.in/signup" : "/signup/"}
             className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-md bg-primary px-3.5 py-2 text-[13px] font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:brightness-110"
           >
             <span className="relative z-10">Start your trial</span>
