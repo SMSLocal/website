@@ -38,7 +38,7 @@ const ROWS: CompareRow[] = [
     feature: "Pay-as-you-go SMS pricing",
     us: "yes",
     them: "partial",
-    note: "MSG91's SMS is prepaid. Its Hello inbox has Free, Basic (₹1,500/month) and Premium (₹3,000/month) plans, plus 18% GST (checked 28 October 2026).",
+    note: "MSG91's SMS is prepaid. Its Hello inbox has its own free and paid plans.",
   },
   {
     feature: "Pay-as-you-go WhatsApp Business API",
@@ -207,7 +207,7 @@ const THEM_PICKS: PersonaCard[] = [
 const FAQS = [
   {
     q: "Is SMSLocal cheaper than MSG91?",
-    a: "It depends on volume and features. SMSLocal is pay-as-you-go with no monthly platform fee. MSG91's Hello inbox, which includes its AI chat bot, has a free plan for up to 50 tickets and paid plans at ₹1,500/month (Basic) and ₹3,000/month (Premium) plus GST, checked 28 October 2026. If you only need SMS, WhatsApp, OTP, and an AI agent without the email/CDP suite, SMSLocal can be the lower-cost path.",
+    a: "It depends on volume and features. SMSLocal is pay-as-you-go with no monthly platform fee. MSG91's Hello inbox, which includes its AI chat bot, has a free plan and paid monthly plans. If you only need SMS, WhatsApp, OTP, and an AI agent without the email/CDP suite, SMSLocal can be the lower-cost path.",
   },
   {
     q: "What are the best MSG91 alternatives in India?",
