@@ -50,7 +50,7 @@ const ROWS: CompareRow[] = [
     feature: "No monthly platform fee",
     us: "yes",
     them: "no",
-    note: "MSG91's pricing page doesn't state a separate WhatsApp platform fee. We keep a zero-fee tier.",
+    note: "We found no public mention of a fee-free plan on MSG91's pricing page. We keep a zero-fee tier.",
   },
   {
     feature: "OTP API with dedicated priority route",
@@ -296,7 +296,7 @@ export default function CompareMsg91Page() {
 
         <ProductFinalCta
           title="See SMSLocal on your own data."
-          subtitle="No credit card. Send a real SMS and a real WhatsApp template in under 5 minutes — then decide."
+          subtitle="No credit card. Send a real SMS and a real WhatsApp template, then decide."
           primaryCta={{ label: "Start your trial", href: "/signup/" }}
           secondaryCta={{ label: "Talk to sales", href: "/company/contact/" }}
         />
