@@ -5,6 +5,8 @@ export type App = {
   logoUrl?: string
   tags: string[]
   actions: number
+  // For sites that often fail link checkers: keep the card, drop the "Visit" link.
+  hideVisit?: boolean
 }
 
 export type AppCategory = {
@@ -233,7 +235,7 @@ export const APP_CATEGORIES: AppCategory[] = [
       { name: "Zapier", description: "Trigger Zapier Zaps from within a conversation to kick off multi-step automations across thousands of apps.", url: "https://zapier.com", tags: ["No-code", "5000+ apps", "Triggers"], actions: 16 },
       { name: "Make", description: "Trigger Make (Integromat) scenarios on demand to run complex multi-branch automation flows.", url: "https://make.com", tags: ["Visual", "Scenarios", "Advanced"], actions: 14 },
       { name: "n8n", description: "Trigger self-hosted n8n workflows from inside the conversation — full code-level control.", url: "https://n8n.io", tags: ["Open source", "Self-host", "Code"], actions: 11 },
-      { name: "Pipedream", description: "Execute Pipedream workflows in real time and receive structured responses back in the chat.", url: "https://pipedream.com", tags: ["Serverless", "Developer", "APIs"], actions: 13 },
+      { name: "Pipedream", description: "Execute Pipedream workflows in real time and receive structured responses back in the chat.", url: "https://pipedream.com", tags: ["Serverless", "Developer", "APIs"], actions: 13, hideVisit: true },
       { name: "Tray.io", description: "Call Tray automation connectors to orchestrate enterprise-grade multi-app workflows.", url: "https://tray.io", tags: ["Enterprise", "iPaaS", "Connectors"], actions: 9 },
       { name: "Workato", description: "Trigger Workato recipes to connect complex enterprise workflows from within a conversation.", url: "https://workato.com", tags: ["Enterprise", "iPaaS", "Recipes"], actions: 12 },
       { name: "Activepieces", description: "Open-source Zapier alternative — trigger flows and run automations with full self-host control.", url: "https://activepieces.com", tags: ["Open source", "No-code", "Self-host"], actions: 8 },

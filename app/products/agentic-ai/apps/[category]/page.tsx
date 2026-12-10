@@ -140,14 +140,16 @@ export default async function AppCategoryPage({ params }: { params: Promise<{ ca
                         </span>
                       ))}
                     </div>
-                    <a
-                      href={app.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="ml-3 inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-primary opacity-0 transition group-hover:opacity-100"
-                    >
-                      Visit <ExternalLink className="h-3 w-3" />
-                    </a>
+                    {!app.hideVisit && (
+                      <a
+                        href={app.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="ml-3 inline-flex shrink-0 items-center gap-1 text-[12px] font-semibold text-primary opacity-0 transition group-hover:opacity-100"
+                      >
+                        Visit <ExternalLink className="h-3 w-3" />
+                      </a>
+                    )}
                   </div>
                 </div>
               ))}
