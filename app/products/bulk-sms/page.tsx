@@ -28,6 +28,8 @@ import {
   ProductEditorialBand,
   ProductFinalCta,
   ProductHero,
+  Section,
+  SectionHeader,
   TechnicalBlock,
   UseCasesGrid,
 } from "@/components/product/product-page"
@@ -36,6 +38,14 @@ import { BreadcrumbJsonLd, ProductServiceJsonLd } from "@/components/seo/json-ld
 
 // ─── SEO — edit lib/seo/registry.ts or open /dev/seo to preview ──────────────
 export const metadata: Metadata = getPageMetadata("/products/bulk-sms")
+
+const CHOOSING = [
+  { ask: "Will they help with DLT registration?", answer: "You cannot send business SMS in India without it. Our team helps you register your business, sender ID and templates on the operator portals." },
+  { ask: "Can you see what was delivered?", answer: "Ask for a report on every message, not only a total. Yours update live while a campaign sends, with a breakdown by operator." },
+  { ask: "What happens to messages that fail?", answer: "Messages that fail on the main route are retried on a backup route. Wrong numbers are flagged before you send." },
+  { ask: "Can you write in your customers’ language?", answer: "Send in Hindi, Tamil, Telugu, Bengali, Marathi and other Indian languages. Regional-language templates use the same DLT approval." },
+  { ask: "Can your software send SMS too?", answer: "Upload a contact list in the dashboard, or connect your own app through the API." },
+] as const
 
 export default function BulkSmsPage() {
   return (
@@ -57,8 +67,8 @@ export default function BulkSmsPage() {
         <ProductHero
           compact
           eyebrow="Bulk SMS"
-          title={<>Bulk SMS that actually gets delivered</>}
-          subtitle="Launch DLT-compliant bulk SMS campaigns with smart route failover, real-time delivery reports, and smart routing across Jio, Airtel, Vi and BSNL."
+          title={<>Bulk SMS service in India, with DLT registration help</>}
+          subtitle="Send promotional, transactional and service SMS to customers on Jio, Airtel, Vi and BSNL. We help with DLT registration, and you see a delivery report for every campaign."
           primaryCta={{ label: "Start your trial", href: "/signup/" }}
           secondaryCta={{ label: "Book a demo", href: "/company/contact/" }}
           trustBar={[
@@ -176,6 +186,24 @@ export default function BulkSmsPage() {
             { industry: "Real Estate", use: "Listing alerts, open-house invites", icon: Home, href: "/solutions/real-estate/" },
           ]}
         />
+
+        <Section>
+          <div className="grid gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
+            <SectionHeader
+              eyebrow="Before you choose"
+              title="How to choose a bulk SMS service provider in India"
+              subtitle="Five things to ask any provider, and how SMSLocal handles each one."
+            />
+            <dl className="divide-y divide-border border-y border-border">
+              {CHOOSING.map((c) => (
+                <div key={c.ask} className="space-y-1.5 py-5">
+                  <dt className="text-[15px] font-semibold text-foreground">{c.ask}</dt>
+                  <dd className="text-[14.5px] leading-relaxed text-muted-foreground">{c.answer}</dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        </Section>
 
         <TechnicalBlock
           eyebrow="For developers"

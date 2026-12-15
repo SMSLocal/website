@@ -293,7 +293,7 @@ export default function SmsBomberPage() {
             <p className="text-[12.5px] leading-relaxed text-muted-foreground">
               Sources:{" "}
               <a
-                href="https://www.indiacode.nic.in/bitstream/123456789/13116/1/it_act_2000_updated.pdf"
+                href="https://indiacode.gov.in/act/d41fe391-b9c0-40b1-afdc-ad034c7ac62f/sections"
                 target="_blank"
                 rel="noopener"
                 className="font-semibold text-primary hover:underline"

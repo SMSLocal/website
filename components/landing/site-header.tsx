@@ -295,9 +295,9 @@ export function SiteHeader() {
             Talk to sales
           </Link>
           <span className="h-3 w-px bg-border" />
-          <Link href="/signin/" className="hover:text-foreground">
+          <a href="/signin/" className="hover:text-foreground">
             Sign in
-          </Link>
+          </a>
           <span className="h-3 w-px bg-border" />
           <span>India · ₹ INR</span>
         </div>
@@ -375,12 +375,12 @@ export function SiteHeader() {
 
         {/* CTA cluster */}
         <div className="flex items-center gap-2">
-          <Link
+          <a
             href="/signin/"
             className="hidden rounded-md px-3 py-1.5 text-[13.5px] font-medium text-foreground/80 hover:text-foreground md:inline-flex"
           >
             Sign in
-          </Link>
+          </a>
           <Link
             href={onSignupPage ? "https://app.smslocal.in/signup" : "/signup/"}
             className="group relative inline-flex items-center gap-1.5 overflow-hidden rounded-md bg-primary px-3.5 py-2 text-[13px] font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:brightness-110"
@@ -483,13 +483,13 @@ export function SiteHeader() {
               )
             })}
             <div className="mt-5 grid grid-cols-2 gap-3">
-              <Link
+              <a
                 href="/signin/"
                 onClick={() => setMobileOpen(false)}
                 className="inline-flex items-center justify-center rounded-full border border-border bg-card py-3 text-[14.5px] font-semibold text-foreground"
               >
                 Sign in
-              </Link>
+              </a>
               <Link
                 href="/company/contact/"
                 onClick={() => setMobileOpen(false)}

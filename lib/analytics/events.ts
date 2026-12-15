@@ -12,8 +12,8 @@
  * number or any form content in here.
  */
 
-import posthog from "posthog-js"
 import { conversion, track } from "@/lib/analytics/client"
+import { getPostHog } from "@/lib/analytics/posthog-client"
 
 type Props = Record<string, string | number | boolean | null>
 
@@ -82,7 +82,8 @@ export function captureEvent(
   else track(name, payload)
 
   try {
-    if (posthog.__loaded && !posthog.has_opted_out_capturing()) {
+    const posthog = getPostHog()
+    if (posthog?.__loaded && !posthog.has_opted_out_capturing()) {
       // sendBeacon so the event survives the page unloading on outbound clicks.
       posthog.capture(name, payload, { transport: "sendBeacon" })
     }

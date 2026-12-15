@@ -112,7 +112,8 @@ export default function WhatsAppChannelPage() {
                 WhatsApp Business messaging <span className="text-primary">powered by agentic AI.</span>
               </h1>
               <p className="mt-5 max-w-lg text-pretty text-[17px] leading-relaxed text-muted-foreground">
-                Two-way conversations and campaigns on the official WhatsApp Business API, answered automatically by agentic AI.
+                Two-way conversations and campaigns on the official{" "}
+                <Link href="/products/whatsapp-business-api/" className="font-medium text-primary underline-offset-4 hover:underline">WhatsApp Business API</Link>, answered automatically by agentic AI.
               </p>
               <div className="mt-9 flex flex-wrap items-center gap-3">
                 <Link href="/company/contact/" className={BTN}>Get a Demo <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" /></Link>

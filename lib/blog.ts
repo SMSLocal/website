@@ -116,11 +116,12 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
   "dnd-means": {
     meta: {
       slug: "dnd-means",
-      title: "DND Meaning: What It Is and How to Activate It",
-      h1: "What Do Not Disturb Actually Blocks on Your Number",
+      title: "DND Full Form and Meaning: How to Activate It",
+      h1: "DND Full Form and Meaning: What Do Not Disturb Blocks",
       description:
-        "India's Do Not Disturb guide — how to activate DND on Jio, Airtel, Vi and BSNL, what it blocks, and what to do when promotional SMS still slip through.",
+        "DND full form is Do Not Disturb. See what it blocks, how to activate it on Jio, Airtel, Vi and BSNL, and what to do if promotional SMS still reach you.",
       date: "2026-03-28",
+      updatedDate: "2026-12-15",
       readingTime: "9 min read",
       category: "Consumer",
       author: TEAM,
@@ -237,7 +238,7 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
   "aws-sms": {
     meta: {
       slug: "aws-sms",
-      title: "AWS SMS: Send With Amazon SNS & End User Messaging",
+      title: "AWS SMS: Amazon SNS & End User Messaging",
       h1: "Sending SMS on AWS with SNS and End User Messaging",
       description:
         "Send SMS on AWS with Amazon SNS and End User Messaging after Pinpoint's end of support: the two compared, India DLT setup, the sandbox and limits.",
@@ -297,12 +298,12 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
   "gmail-password-recovery-via-sms": {
     meta: {
       slug: "gmail-password-recovery-via-sms",
-      title: "Gmail Password Recovery via SMS: Security Tips",
-      h1: "Recovering Gmail When SMS Is Your Only Key",
+      title: "Gmail Password Recovery via SMS: Step by Step",
+      h1: "Gmail Password Recovery via SMS, Step by Step",
       description:
         "Step-by-step guide to Gmail's SMS recovery — setup, why the SMS won't arrive, the account recovery form, and how to protect your phone from SIM-swap attacks.",
       date: "2026-02-08",
-      updatedDate: "2026-11-30",
+      updatedDate: "2026-12-15",
       readingTime: "4 min read",
       category: "Security",
       author: TEAM,

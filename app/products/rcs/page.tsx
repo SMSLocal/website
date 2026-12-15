@@ -62,7 +62,7 @@ const FAQ = [
 
 const RELATED = [
   { href: "/channels/rcs-broadcasting/", label: "RCS broadcasting", hint: "Rich campaigns with SMS fallback" },
-  { href: "/channels/whatsapp/", label: "WhatsApp Business API", hint: "Official API, templates and AI replies" },
+  { href: "/products/whatsapp-business-api/", label: "WhatsApp Business API", hint: "Official API, templates and AI replies" },
   { href: "/products/analytics/", label: "Agentic AI analytics", hint: "CSAT, sentiment and campaign results" },
   { href: "/products/integrations/", label: "Integrations and API", hint: "Shopify, HubSpot, REST API and more" },
 ]

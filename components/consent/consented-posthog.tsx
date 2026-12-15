@@ -10,13 +10,17 @@
  * pageview capture is off and the effect below sends a $pageview on every
  * pathname/query change instead.
  *
+ * Loading: posthog-js is downloaded only after consent, once the browser is
+ * idle, so it neither weighs on visitors who decline nor slows down the tap on
+ * "Accept all".
+ *
  * Note: the CSP in next.config.mjs must allow the PostHog hosts below in
  * script-src and connect-src or the SDK is blocked.
  */
 
-import posthog from "posthog-js"
 import { usePathname, useSearchParams } from "next/navigation"
-import { useEffect, useRef } from "react"
+import { useEffect, useState } from "react"
+import { getPostHog, loadPostHog } from "@/lib/analytics/posthog-client"
 import { useHasConsent } from "./cookie-consent"
 
 /** PostHog project token for smslocal.in. Write-only and public by design. */
@@ -27,32 +31,56 @@ export function ConsentedPostHog() {
   const granted = useHasConsent("analytics")
   const pathname = usePathname()
   const searchParams = useSearchParams()
-  const initialised = useRef(false)
+  const [ready, setReady] = useState(false)
 
+  // First grant: fetch and start PostHog when the browser has nothing urgent.
   useEffect(() => {
-    if (granted && !initialised.current) {
-      posthog.init(POSTHOG_KEY, {
-        api_host: POSTHOG_HOST,
-        ui_host: "https://us.posthog.com",
-        defaults: "2025-05-24",
-        capture_pageview: false,
-        person_profiles: "identified_only",
-      })
-      initialised.current = true
-    } else if (granted && initialised.current) {
-      posthog.opt_in_capturing()
-    } else if (!granted && initialised.current) {
-      posthog.opt_out_capturing()
+    if (!granted || ready) return
+    let cancelled = false
+    const start = () => {
+      loadPostHog()
+        .then((posthog) => {
+          if (cancelled) return
+          posthog.init(POSTHOG_KEY, {
+            api_host: POSTHOG_HOST,
+            ui_host: "https://us.posthog.com",
+            defaults: "2025-05-24",
+            capture_pageview: false,
+            person_profiles: "identified_only",
+          })
+          setReady(true)
+        })
+        .catch(() => {
+          /* analytics must never break the page */
+        })
     }
-  }, [granted])
+    // Safari has no requestIdleCallback.
+    const idle = typeof window.requestIdleCallback === "function"
+    const handle = idle
+      ? window.requestIdleCallback(start, { timeout: 1500 })
+      : window.setTimeout(start, 300)
+    return () => {
+      cancelled = true
+      if (idle) window.cancelIdleCallback(handle)
+      else window.clearTimeout(handle)
+    }
+  }, [granted, ready])
+
+  // Consent changed after PostHog was started.
+  useEffect(() => {
+    const posthog = getPostHog()
+    if (!ready || !posthog) return
+    if (!granted) posthog.opt_out_capturing()
+    else if (posthog.has_opted_out_capturing()) posthog.opt_in_capturing()
+  }, [granted, ready])
 
   useEffect(() => {
-    if (!granted || !initialised.current) return
+    if (!granted || !ready) return
     const qs = searchParams?.toString()
-    posthog.capture("$pageview", {
+    getPostHog()?.capture("$pageview", {
       $current_url: window.location.origin + pathname + (qs ? `?${qs}` : ""),
     })
-  }, [granted, pathname, searchParams])
+  }, [granted, ready, pathname, searchParams])
 
   return null
 }

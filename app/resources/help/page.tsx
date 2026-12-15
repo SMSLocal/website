@@ -190,13 +190,13 @@ export default function HelpCentrePage() {
                     Contact support
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
                   </Link>
-                  <Link
+                  <a
                     href="/signin/"
                     className="inline-flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white"
                   >
                     <Send className="h-4 w-4" />
                     Sign in to open chat
-                  </Link>
+                  </a>
                 </div>
               </div>
             </div>

@@ -127,7 +127,7 @@ export default function VoicePage() {
                 <Sparkles className="h-3.5 w-3.5 text-accent" />SMSLocal Voice
               </p>
               <h1 className="mt-6 text-balance text-[30px] font-semibold leading-[1.1] tracking-[-0.035em] sm:text-[42px]">
-                Voice support inside your inbox, <span className="text-primary">with the whole customer in view.</span>
+                Cloud phone system for support teams, <span className="text-primary">inside your inbox.</span>
               </h1>
               <p className="mt-5 max-w-lg text-pretty text-[17px] leading-relaxed text-muted-foreground">
                 Take and place customer calls without switching tools. Every call is recorded, transcribed and added to the same timeline as WhatsApp, SMS and chat.

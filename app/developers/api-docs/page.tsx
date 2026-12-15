@@ -385,9 +385,9 @@ export default function ApiDocsPage() {
             <p className="mt-4 max-w-3xl text-[15.5px] leading-relaxed text-muted-foreground">
               Every request must include your API key as the <code className="font-mono text-foreground">key</code>{" "}
               query parameter. Get your key from{" "}
-              <Link href="/signin/" className="text-primary hover:underline">
+              <a href="/signin/" className="text-primary hover:underline">
                 Settings → API &amp; Webhooks
-              </Link>{" "}
+              </a>{" "}
               after you sign up. Keys are 32-character hex strings.
             </p>
 

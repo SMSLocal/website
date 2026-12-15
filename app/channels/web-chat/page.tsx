@@ -100,7 +100,7 @@ const FAQ = [
 ]
 
 const RELATED = [
-  { href: "/channels/whatsapp/", label: "WhatsApp Business API", hint: "Official API, templates and AI replies" },
+  { href: "/products/whatsapp-business-api/", label: "WhatsApp Business API", hint: "Official API, templates and AI replies" },
   { href: "/channels/messenger/", label: "Facebook Messenger", hint: "Automated and AI-handled conversations" },
   { href: "/channels/social/", label: "Social media inbox", hint: "Instagram and Messenger in one place" },
   { href: "/products/analytics/", label: "Agentic AI analytics", hint: "CSAT, sentiment and campaign results" },

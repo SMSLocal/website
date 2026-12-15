@@ -19,9 +19,9 @@ export default function DndMeansPost() {
   return (
     <>
       <Lead>
-        DND — Do Not Disturb — is the one setting every Indian mobile user should know about. It
-        tells your operator to block promotional calls and SMS from reaching you, and TRAI&apos;s
-        rules back it. This guide explains what DND does, how to set it up, and what to do when
+        The full form of DND is Do Not Disturb. On an Indian mobile number, it tells your operator
+        to block promotional calls and SMS from reaching you, and TRAI&apos;s rules back it.
+        OTPs, bank alerts and delivery updates still arrive. This guide explains what DND does, how to set it up, and what to do when
         messages still slip through.
       </Lead>
 
@@ -317,6 +317,11 @@ export default function DndMeansPost() {
 
       <H2 id="faq">Frequently asked questions</H2>
       <BlogFaq>
+        <BlogFaqItem q={"What is the full form of DND?"}>
+          DND stands for Do Not Disturb. On Indian mobile numbers, it is the preference you
+          register with your operator to block promotional calls and SMS.
+        </BlogFaqItem>
+
         <BlogFaqItem q={"Does DND block WhatsApp?"}>
           No. WhatsApp runs over the internet, not the telecom SMS/voice layer, so TRAI&apos;s DND
           rules don&apos;t apply. WhatsApp has its own report &amp; block mechanism — use the
@@ -354,7 +359,8 @@ export default function DndMeansPost() {
         DND isn&apos;t a blocker — it&apos;s a filter. Transactional and service SMS (OTPs,
         receipts, alerts) still reach every number, DND or not. Read our{" "}
         <A href="/blog/dnd-services/">DND services for senders</A> guide for the business side,
-        or see how <A href="/products/otp-sms/">SMSLocal OTP SMS</A> sends codes on
+        see our <A href="/products/bulk-sms/">bulk SMS service for India</A> for campaigns, or see
+        how <A href="/products/otp-sms/">SMSLocal OTP SMS</A> sends codes on
         transactional-priority routes.
       </Callout>
     </>

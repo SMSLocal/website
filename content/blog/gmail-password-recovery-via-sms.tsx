@@ -19,9 +19,10 @@ export default function GmailPasswordRecoveryPost() {
   return (
     <>
       <Lead>
-        Google can send a code by SMS to help you get back into Gmail. This guide shows how to set
-        up a recovery phone, what to do when the code does not arrive, and what to try if SMS is
-        not an option.
+        To recover a Gmail password by SMS, enter your email on the sign-in screen, choose
+        &quot;Forgot password?&quot;, then &quot;Try another way&quot; until Google offers a text
+        to your recovery phone. Enter the code and set a new password. Below: each step, what to do
+        when the code does not arrive, and what to try if SMS is not an option.
       </Lead>
 
       <Callout variant="warning" title="If you are locked out right now">

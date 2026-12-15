@@ -1,18 +1,13 @@
 import type { Metadata } from "next"
 import Link from "next/link"
+import { getPageMetadata } from "@/lib/seo"
 import { ArrowRight, CheckCircle2 } from "lucide-react"
 import { AnnouncementStrip } from "@/components/landing/announcement-strip"
 import { SiteHeader } from "@/components/landing/site-header"
 import { SiteFooter } from "@/components/landing/site-footer"
 import { BrandLogo } from "@/components/brand/brand-logo"
 
-export const metadata: Metadata = {
-  title: "Create your free SMSLocal account",
-  description:
-    "Sign up for SMSLocal and start sending DLT-compliant SMS, WhatsApp, and OTP messages in minutes. No credit card required, and you pay only for what you send.",
-  alternates: { canonical: "/signup/" },
-  robots: { index: true, follow: true },
-}
+export const metadata: Metadata = getPageMetadata("/signup")
 
 const BENEFITS = [
   "No credit card needed",

@@ -75,7 +75,7 @@ const FAQ = [
 ]
 
 const RELATED = [
-  { href: "/channels/whatsapp/", label: "WhatsApp Business API", hint: "Official API, templates and AI replies" },
+  { href: "/products/whatsapp-business-api/", label: "WhatsApp Business API", hint: "Official API, templates and AI replies" },
   { href: "/channels/web-chat/", label: "Website live chat widget", hint: "AI chat for every visitor" },
   { href: "/products/voice/", label: "Business voice calling", hint: "Calls inside your support inbox" },
   { href: "/products/rcs/", label: "RCS business messaging", hint: "Verified, branded rich cards" },

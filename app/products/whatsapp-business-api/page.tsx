@@ -56,8 +56,8 @@ export default function WhatsAppPage() {
         <ProductHero
           compact
           eyebrow="WhatsApp Business API"
-          title={<>WhatsApp Business API with AI agents in 8 Indian languages</>}
-          subtitle="Run broadcasts, build visual chatbot flows, and let AI agents handle routine customer queries across eight Indian languages. All from one shared inbox."
+          title={<>WhatsApp Business API for Indian businesses, with AI agents in 8 languages</>}
+          subtitle="We help you verify with Meta, get templates approved and send your first broadcast. Then run chatbots, AI agents and your whole team from one shared inbox."
           primaryCta={{ label: "Start your trial", href: "/signup/" }}
           secondaryCta={{ label: "Book a demo", href: "/company/contact/" }}
           trustBar={[

@@ -182,7 +182,9 @@ export default function BestFreeSmsPost() {
         <LI>what the trial includes and what you pay afterwards.</LI>
       </UL>
       <P>
-        You can <A href="/company/contact/">contact the SMSLocal team</A>.
+        See the <A href="/products/bulk-sms/">bulk SMS service</A> for campaigns and alerts, the{" "}
+        <A href="/products/otp-sms/">OTP SMS API</A> for login codes, or{" "}
+        <A href="/company/contact/">contact the SMSLocal team</A>.
       </P>
 
       <H2 id="comparison">Comparison table</H2>

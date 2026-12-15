@@ -101,8 +101,8 @@ export default function OtpSmsPage() {
         <ProductHero
           compact
           eyebrow="OTP SMS API"
-          title="OTP delivery that your users actually receive — on the first try."
-          description="Priority routes to Indian operators, DLT-compliant templates, automatic fallbacks, and a simple REST API. Built for login, signup, payment, and high-value transaction flows."
+          title="OTP SMS API for India, with retry and delivery tracking"
+          description="Send one-time passwords for login, signup and payments over priority routes to Indian operators, using your DLT-approved templates. Failed sends are retried automatically."
           primaryCta={{ label: "Get OTP API keys", href: "/signup/" }}
           secondaryCta={{ label: "Read the docs", href: "/developers/api-docs/" }}
           trustItems={[

@@ -137,9 +137,9 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
   },
 
   "/products/live-chat": {
-    title: "Live Chat for Websites with WhatsApp and AI Replies",
+    title: "Live Chat for Websites with WhatsApp and AI",
     description:
-      "Add live chat to your website and talk to visitors in real time. Capture leads, reply with AI suggestions and manage every chat, WhatsApp included, in one inbox.",
+      "Add live chat to your website and talk to visitors in real time. Capture leads, reply with AI suggestions and run every chat, WhatsApp included, in one inbox.",
     focusKeyword: "live chat software",
     keywords: [
       "live chat",
@@ -152,11 +152,12 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
   },
 
   "/products/bulk-sms": {
-    title: "Bulk SMS Service India: DLT-Compliant Campaigns",
+    title: "Bulk SMS Service Provider in India with DLT Help",
     description:
-      "Send DLT-compliant bulk SMS in India with delivery reports, wrong-number detection and failed-campaign resend. DLT registration help included.",
-    focusKeyword: "bulk SMS",
+      "Bulk SMS service for Indian businesses: promotional, transactional and service SMS, DLT registration help, 10+ Indian languages and live delivery reports.",
+    focusKeyword: "bulk SMS service provider in India",
     keywords: [
+      "bulk SMS service provider in India",
       "bulk SMS",
       "bulk SMS service India",
       "send bulk SMS",
@@ -271,11 +272,13 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/products/voice": {
-    title: "Voice Support in Your Inbox — Inbound & Outbound",
+    title: "Cloud Phone System India: Calls in Your Inbox",
     description:
-      "SMSLocal Voice puts customer calls directly inside your support inbox, with inbound and outbound calls, click-to-call, and full customer conversation context.",
-    focusKeyword: "voice support inbox",
+      "Cloud phone system for support teams in India: make and take calls in your inbox, with click-to-call, call recording, transcripts and business numbers.",
+    focusKeyword: "cloud phone system India",
     keywords: [
+      "cloud phone system India",
+      "business calling software",
       "voice support inbox",
       "phone support software",
       "click to call from CRM",
@@ -339,11 +342,13 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/products/otp-sms": {
-    title: "OTP SMS API India: Priority Routes & Webhooks",
+    title: "OTP SMS Service Provider in India with OTP API",
     description:
-      "OTP SMS service for India with a simple API, priority routing, DLT-compliant templates and signed delivery webhooks for login and payment OTPs.",
-    focusKeyword: "OTP SMS API India",
+      "Send login, signup and payment OTPs by SMS in India. OTP SMS API with DLT-approved templates, priority routes, automatic retry and delivery status.",
+    focusKeyword: "OTP SMS service provider in India",
     keywords: [
+      "OTP SMS service provider in India",
+      "OTP SMS API India",
       "OTP SMS",
       "OTP API India",
       "SMS OTP service",
@@ -371,7 +376,7 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/products/rcs": {
-    title: "RCS Business Messaging India: Rich Cards & RCS API",
+    title: "RCS Business Messaging India: Rich Cards & API",
     description:
       "RCS business messaging in India: verified sender, rich cards, carousels and an RCS API with SMS fallback. See limits, use cases and how to get started.",
     focusKeyword: "RCS business messaging",
@@ -391,9 +396,9 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/products/whatsapp-business-api": {
-    title: "WhatsApp Business API India: Broadcasts & AI",
+    title: "WhatsApp Business API India: Setup, Chatbot & AI",
     description:
-      "WhatsApp Business API for India: broadcasts, a chatbot builder, a shared team inbox and AI agents that reply in 8 Indian languages.",
+      "Get the WhatsApp Business API for your business in India: Meta verification help, template approval, broadcasts, a chatbot builder and a shared team inbox.",
     focusKeyword: "WhatsApp Business API",
     keywords: [
       "WhatsApp Business API",
@@ -589,19 +594,18 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/channels/whatsapp": {
-    titleAbsolute: "WhatsApp Business API Messaging with Agentic AI | SMSLocal",
+    titleAbsolute: "WhatsApp Customer Support with AI Replies | SMSLocal",
     description:
       "Run two-way WhatsApp conversations and campaigns on the official Business API, with templates, media, and agentic AI answering incoming messages automatically.",
-    focusKeyword: "WhatsApp Business API",
+    focusKeyword: "WhatsApp customer support",
     keywords: [
-      "WhatsApp Business API",
+      "WhatsApp customer support",
       "WhatsApp business messaging",
       "WhatsApp AI chatbot",
       "official WhatsApp API provider",
       "WhatsApp two-way messaging",
       "WhatsApp agentic AI",
-      "WhatsApp BSP",
-      "WhatsApp customer support",
+      "WhatsApp shared inbox",
     ],
   },
   "/channels/whatsapp-broadcasting": {
@@ -1188,7 +1192,7 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
     ],
   },
   "/resources/tools/free-sms-without-registration": {
-    title: "Free SMS Without Registration: Send SMS Online in India",
+    title: "Free SMS Without Registration: Send SMS Online",
     description:
       "Free ways to send SMS from your computer using your own phone, how businesses send from a sender ID instead of a number, and what to know about free SMS sites.",
     focusKeyword: "free SMS without registration",
@@ -1248,7 +1252,7 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
   "/company/about": {
     title: "About SMSLocal — Messaging Platform for India",
     description:
-      "About SMSLocal: an SMS, WhatsApp and AI messaging platform built in Mumbai for Indian businesses, with DLT support, Indian-language messaging and developer tools.",
+      "About SMSLocal: an SMS, WhatsApp and AI messaging platform built in Mumbai for Indian businesses, with DLT support, Indian languages and developer tools.",
     focusKeyword: "about SMSLocal",
     keywords: [
       "about SMSLocal",
@@ -1297,10 +1301,18 @@ export const SEO_REGISTRY: Record<string, SeoEntry> = {
   // ─── Company positioning, partnerships & services ─────────────────────────
 
   // ─── Auth & utility ───────────────────────────────────────────────────────
-  // Note: /signin, /signup, and /forgot-password are 307 redirects to the
-  // external AWS product app (see app/signin/page.tsx, app/signup/page.tsx,
-  // app/forgot-password/page.tsx). They emit `noindex` via their own page
-  // metadata, so they don't belong in this registry.
+  // /signup is a real, indexable page that hands off to the external app.
+  "/signup": {
+    title: "Create your free SMSLocal account",
+    description:
+      "Sign up for SMSLocal and start sending DLT-compliant SMS, WhatsApp, and OTP messages in minutes. No credit card required, and you pay only for what you send.",
+    focusKeyword: "SMSLocal sign up",
+    keywords: ["SMSLocal sign up", "SMSLocal account", "create SMSLocal account"],
+  },
+  // Note: /signin and /forgot-password are 307 redirects to the external AWS
+  // product app (see app/signin/page.tsx and app/forgot-password/page.tsx).
+  // They emit `noindex` via their own page metadata, so they don't belong in
+  // this registry.
   "/404": {
     title: "Page not found — SMSLocal Messaging Platform",
     description:

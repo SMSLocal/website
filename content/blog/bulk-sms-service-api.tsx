@@ -103,7 +103,9 @@ export default function BulkSmsServiceApiPost() {
       <P>
         The word &ldquo;bulk&rdquo; just means the same endpoint accepts one recipient or
         thousands in a single call — the API doesn&apos;t change, only the size of the recipient
-        array.
+        array. If you would rather upload a list than write code, see our{" "}
+        <A href="/products/bulk-sms/">bulk SMS service</A>; for login codes, see the{" "}
+        <A href="/products/otp-sms/">OTP SMS API</A>.
       </P>
 
       <BlogFigure

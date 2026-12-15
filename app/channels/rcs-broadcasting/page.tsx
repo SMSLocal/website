@@ -76,7 +76,7 @@ const FAQ = [
 const EXPLORE = [
   { href: "/products/rcs/", label: "RCS business messaging", hint: "Verified, branded rich cards" },
   { href: "/channels/whatsapp-broadcasting/", label: "WhatsApp broadcasting", hint: "Campaigns and conversations" },
-  { href: "/channels/sms-broadcasting/", label: "SMS broadcasting", hint: "Reliable fallback at scale" },
+  { href: "/products/bulk-sms/", label: "Bulk SMS service", hint: "Reliable fallback at scale" },
   { href: "/products/integrations/", label: "Integrations and API", hint: "Send from your CRM or store" },
 ]
 

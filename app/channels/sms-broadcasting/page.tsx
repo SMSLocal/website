@@ -279,7 +279,9 @@ export default function SmsBroadcastingPage() {
           <p className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-8 gap-y-2 px-4 text-[14px] sm:px-6">
             <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted-foreground">Explore more</span>
             {[
-              { href: "/products/bulk-sms/", label: "Bulk SMS" },
+              { href: "/products/bulk-sms/", label: "Bulk SMS service" },
+              { href: "/products/otp-sms/", label: "OTP SMS API" },
+              { href: "/products/whatsapp-business-api/", label: "WhatsApp Business API" },
               { href: "/platform/", label: "Platform overview" },
               { href: "/products/ai-agents/", label: "AI agents for WhatsApp" },
             ].map((l) => (
