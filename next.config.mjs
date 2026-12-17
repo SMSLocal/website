@@ -378,6 +378,17 @@ const nextConfig = {
         destination: "/blog/whatsapp-business-api/",
         permanent: true,
       },
+      // Old /partnerships address: the Reseller page is the closest match.
+      {
+        source: "/partnerships",
+        destination: "/products/reseller/",
+        permanent: true,
+      },
+      {
+        source: "/partnerships/",
+        destination: "/products/reseller/",
+        permanent: true,
+      },
       // The DLT guide content lives under the blog; keep the older resource
       // slug working so existing links and any indexed URLs still land.
       {
