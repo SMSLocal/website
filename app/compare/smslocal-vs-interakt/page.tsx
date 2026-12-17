@@ -38,7 +38,7 @@ const ROWS: CompareRow[] = [
     feature: "Pay-as-you-go with no monthly platform fee",
     us: "yes",
     them: "no",
-    note: "Interakt's WhatsApp plans are Growth at ₹2,799/month and Advanced at ₹3,799/month plus taxes; a ₹999/month Starter covers Instagram only, checked 28 October 2026.",
+    note: "Interakt sells WhatsApp on monthly platform plans; check their pricing page for current details.",
   },
   {
     feature: "Shopify native integration with abandoned-cart flows",
@@ -94,7 +94,7 @@ const ROWS: CompareRow[] = [
     feature: "Per-agent seat pricing",
     us: "no",
     them: "no",
-    note: "Interakt's plans list unlimited agents. Only its separate Sales CRM add-on charges for agents beyond the five included (₹499 per extra agent per month).",
+    note: "Interakt's plans list unlimited agents. Only its separate Sales CRM add-on charges for agents beyond the five included.",
   },
   {
     feature: "REST API with six official SDKs",
@@ -209,7 +209,7 @@ const THEM_PICKS: PersonaCard[] = [
 const FAQS = [
   {
     q: "Is SMSLocal cheaper than Interakt?",
-    a: "Interakt's WhatsApp plans are ₹2,799/month (Growth) and ₹3,799/month (Advanced) plus taxes, with unlimited agents, checked 28 October 2026. SMSLocal has no plan floor and prices per message only, so your cost follows your sending volume.",
+    a: "Interakt sells WhatsApp on monthly plans, so check their pricing page for the current plan details. SMSLocal has no plan floor and prices per message only, so your cost follows your sending volume.",
   },
   {
     q: "Does Interakt support SMS?",
@@ -277,6 +277,11 @@ export default function CompareInteraktPage() {
           <div className="mt-12">
             <PersonaSplit competitor="Interakt" usPicks={US_PICKS} themPicks={THEM_PICKS} />
           </div>
+        </Section>
+
+        <Section tone="muted" className="border-b border-foreground/5">
+          <SectionHeader eyebrow="FAQ" title="SMSLocal vs Interakt — common questions." center />
+          <Faq items={FAQS} />
         </Section>
 
         <section className="bg-muted/30 border-b border-foreground/5 py-16 sm:py-20">
