@@ -297,6 +297,87 @@ const nextConfig = {
         destination: "/company/contact/",
         permanent: true,
       },
+      // Old addresses that returned Page not found (tracker item 41) now go to the closest live page.
+      {
+        source: "/contact",
+        destination: "/company/contact/",
+        permanent: true,
+      },
+      {
+        source: "/contact/",
+        destination: "/company/contact/",
+        permanent: true,
+      },
+      {
+        source: "/privacy",
+        destination: "/legal/privacy/",
+        permanent: true,
+      },
+      {
+        source: "/privacy/",
+        destination: "/legal/privacy/",
+        permanent: true,
+      },
+      {
+        source: "/our-privacy-policy",
+        destination: "/legal/privacy/",
+        permanent: true,
+      },
+      {
+        source: "/our-privacy-policy/",
+        destination: "/legal/privacy/",
+        permanent: true,
+      },
+      {
+        source: "/blog/sms-verification",
+        destination: "/blog/otp-sms-service/",
+        permanent: true,
+      },
+      {
+        source: "/blog/sms-verification/",
+        destination: "/blog/otp-sms-service/",
+        permanent: true,
+      },
+      {
+        source: "/blog/twilio-sms",
+        destination: "/blog/bulk-sms-service-api/",
+        permanent: true,
+      },
+      {
+        source: "/blog/twilio-sms/",
+        destination: "/blog/bulk-sms-service-api/",
+        permanent: true,
+      },
+      {
+        source: "/sms-marketing",
+        destination: "/channels/sms-broadcasting/",
+        permanent: true,
+      },
+      {
+        source: "/sms-marketing/",
+        destination: "/channels/sms-broadcasting/",
+        permanent: true,
+      },
+      {
+        source: "/blog/google-sms-messages",
+        destination: "/blog/sms-message-app/",
+        permanent: true,
+      },
+      {
+        source: "/blog/google-sms-messages/",
+        destination: "/blog/sms-message-app/",
+        permanent: true,
+      },
+      {
+        source: "/blog/whatsapp-business-web-desktop-app-the-complete-guide",
+        destination: "/blog/whatsapp-business-api/",
+        permanent: true,
+      },
+      {
+        source: "/blog/whatsapp-business-web-desktop-app-the-complete-guide/",
+        destination: "/blog/whatsapp-business-api/",
+        permanent: true,
+      },
       // The DLT guide content lives under the blog; keep the older resource
       // slug working so existing links and any indexed URLs still land.
       {
