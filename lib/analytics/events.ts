@@ -1,11 +1,12 @@
 "use client"
 
 /**
- * Conversion and CTA events, sent to both analytics backends:
+ * Conversion and CTA events, sent to every analytics backend:
  *
  *   - the first-party tracker (`window.slAnalytics`), which is installed only
  *     after the visitor accepts analytics cookies, and
  *   - PostHog, which is initialised only after the same consent.
+ *   - Google Analytics 4, loaded only after the same consent.
  *
  * Before consent neither exists, so nothing is sent. Properties are limited to
  * page paths, link targets and CTA labels. Never pass a name, email, phone
@@ -80,6 +81,14 @@ export function captureEvent(
 
   if (options.asConversion) conversion(name, payload)
   else track(name, payload)
+
+  try {
+    // GA4: gtag exists only after analytics consent.
+    const w = window as Window & { gtag?: (...args: unknown[]) => void }
+    w.gtag?.("event", name, payload)
+  } catch {
+    /* analytics must never break the page */
+  }
 
   try {
     const posthog = getPostHog()

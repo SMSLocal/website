@@ -46,6 +46,9 @@ export function ConsentedPostHog() {
             ui_host: "https://us.posthog.com",
             defaults: "2025-05-24",
             capture_pageview: false,
+            // Without this, turning off automatic pageviews also turns off
+            // $pageleave, and bounce rate and time on page go wrong.
+            capture_pageleave: true,
             person_profiles: "identified_only",
           })
           setReady(true)
