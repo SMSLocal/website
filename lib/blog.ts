@@ -86,7 +86,7 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       description:
         "Every step, every document, every rejection reason — from Principal Entity signup to first SMS. Based on 7 years onboarding Indian businesses onto DLT.",
       date: "2026-04-15",
-      updatedDate: "2026-04-22",
+      updatedDate: "2026-12-18",
       readingTime: "14 min read",
       category: "Compliance",
       author: TEAM,

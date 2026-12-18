@@ -107,7 +107,7 @@ export default function DltRegistrationGuide() {
             <Strong key="header">Header (Sender ID)</Strong>,
             "The 6-character name recipients see",
             "Operator",
-            "Near-instant after PE is approved",
+            "Usually within a day of PE approval",
           ],
           [
             <Strong key="template">Content Template</Strong>,
@@ -172,7 +172,7 @@ export default function DltRegistrationGuide() {
       <H2 id="template">Step 3: Register your Content Template</H2>
       <P>
         This is where most rejections happen. A Content Template is the exact body of an <A href="/blog/what-is-sms/">SMS</A> you
-        plan to send, with variable slots marked as <InlineCode>{"{#var#}"}</InlineCode>. The
+        plan to send, with a tagged placeholder wherever the text changes. The
         operator approves the template once; after that, every send that references the Template
         ID must match the template body <Strong>character-for-character</Strong>, with only the
         variable slots filled in.
@@ -183,6 +183,38 @@ export default function DltRegistrationGuide() {
         for password reset — so when you need to change copy you can do it per-flow.
       </Callout>
 
+      <H3>Tag every variable (TRAI Direction, November 2025)</H3>
+      <P>
+        TRAI&apos;s{" "}
+        <A href="https://trai.gov.in/sites/default/files/2025-11/Directions_18112025_0.PDF">
+          Direction of 18 November 2025
+        </A>{" "}
+        requires every variable in an SMS template to be pre-tagged with its type. A plain{" "}
+        <InlineCode>{"{#var#}"}</InlineCode> no longer says enough.
+      </P>
+      <FigureTable
+        columns={["Tag", "Use it for", "What is checked"]}
+        rows={[
+          [<InlineCode key="n">#number#</InlineCode>, "Numbers, such as an OTP or amount (#numeric# also listed)", "Digits only"],
+          [<InlineCode key="u">#url#</InlineCode>, "A web link", "Must match a registered link"],
+          [<InlineCode key="o">#urlott#</InlineCode>, "An app download or OTT link", "Must match a registered link"],
+          [<InlineCode key="c">#cbn#</InlineCode>, "A callback number", "Must match a registered number"],
+          [<InlineCode key="e">#email#</InlineCode>, "An email address", "Valid email format"],
+          [<InlineCode key="a">#alphanumeric#</InlineCode>, "Mixed values, such as a booking ID", "Up to 40 characters"],
+        ]}
+        caption="From Annexure I of the TRAI Direction. Check how your DLT portal asks you to enter each tag."
+      />
+      <P>
+        The Direction gave a 60-day logging period from the start of tag checking. After it, a
+        message that fails the check is rejected and not delivered. Review your older templates
+        too.
+      </P>
+      <P>
+        Keep the number of variables small. Earlier TRAI directions set two variables as the
+        limit, with a third where needed, and allow more than three only in special cases with a
+        written justification from the sender.
+      </P>
+
       <H3>What makes templates reject</H3>
       <UL>
         <LI>
@@ -191,7 +223,7 @@ export default function DltRegistrationGuide() {
         </LI>
         <LI>
           <Strong>Variable slots used for copy.</Strong>{" "}
-          <InlineCode>{"{#var#}"}</InlineCode> is for dynamic values (OTP codes, order IDs, names).
+          Variables are for dynamic values (OTP codes, order IDs, names).
           You can&apos;t put sentences in variables.
         </LI>
         <LI>
@@ -208,13 +240,23 @@ export default function DltRegistrationGuide() {
       <P>
         You don&apos;t register consent on the DLT portal — you own it. But if a recipient
         complains, the operator will ask you to produce the exact opt-in record for that number.
-        &quot;The user checked a box in our app&quot; is not enough. You need the timestamp, the
-        channel, the exact text they consented to, and the IP address.
+        &quot;The user checked a box in our app&quot; may not be enough: TRAI&apos;s rules rely on
+        registered digital consent, so ask your DLT operator how yours must be recorded. Keep the
+        timestamp, the channel and the exact text each person agreed to.
       </P>
       <P>
         Store consent events in their own table in your database, retain them for at least 2
         years, and back them up. If you can&apos;t produce the log, the complaint stands and the
         operator can freeze your Header.
+      </P>
+
+      <P>
+        Under the{" "}
+        <A href="https://trai.gov.in/sites/default/files/2025-02/Regulation_12022025.pdf">
+          2025 amendment to TRAI&apos;s rules
+        </A>
+        , once a person withdraws consent or opts out, you must wait 90 days before asking them
+        for consent again. Promotional messages also need a way to opt out.
       </P>
 
       <BlogInlineCta
@@ -284,8 +326,8 @@ export default function DltRegistrationGuide() {
           before submitting templates that contain it.
         </LI>
         <LI>
-          <Strong>Too many variables.</Strong> Templates with more than 4–5 variable slots look
-          like form letters and get flagged.
+          <Strong>Untagged or too many variables.</Strong> Tag each variable with its type, and
+          be ready to justify more than three.
         </LI>
         <LI>
           <Strong>Missing unsubscribe instruction</Strong> on promotional templates. Add &quot;To
@@ -359,23 +401,13 @@ export default function DltRegistrationGuide() {
 
       <H2 id="dlt-cost">DLT registration cost in India</H2>
       <P>
-        DLT registration is not free. You pay once per operator at the Principal Entity level, and
-        once per content template in some categories. Here is what to budget in 2026:
+        DLT registration is not free. The main cost is the Principal Entity fee, commonly quoted
+        at about ₹5,000 plus applicable tax. Operators differ on tax and renewal terms.
       </P>
-      <FigureTable
-        columns={["Item", "Jio", "Airtel", "Vi", "BSNL"]}
-        rows={[
-          ["PE registration", "₹5,900 + GST", "₹5,900 + GST", "₹5,900 + GST", "₹4,000 + GST"],
-          ["Header registration", "Free (after PE)", "Free", "Free", "Free"],
-          ["Template registration", "Free (most categories)", "Free", "Free", "Free"],
-          ["Annual renewal (PE)", "₹5,900 + GST", "₹5,900 + GST", "₹5,900 + GST", "₹4,000 + GST"],
-        ]}
-        caption="Fees are per operator. You only need to register with one operator — your PE, headers, and templates sync to all other operators automatically."
-      />
       <P>
-        Most businesses register with a single operator (typically Jio or Vi for UI quality) and
-        pay once. The annual renewal applies on the anniversary date. Templates are free regardless
-        of how many you register — so register generously.
+        Check the amount, tax and renewal terms on your operator&apos;s DLT portal before you pay.
+        You register with one operator, and headers and templates are generally free once your
+        Principal Entity is approved.
       </P>
       <Callout variant="info" title="SMSLocal handles DLT for you">
         SMSLocal customers complete DLT registration inside the platform during onboarding.
@@ -396,8 +428,8 @@ export default function DltRegistrationGuide() {
           <Strong>Consent audit trail.</Strong> Retain opt-in records for at least 2 years.
         </LI>
         <LI>
-          <Strong>Complaint response.</Strong> Operators forward every complaint; respond within
-          48 hours or risk Header suspension.
+          <Strong>Complaint response.</Strong> Operators forward complaints; reply by the deadline
+          in the notice or risk Header suspension.
         </LI>
         <LI>
           <Strong>Annual AR re-authorisation</Strong> on some operators (Airtel, notably). Keep a
