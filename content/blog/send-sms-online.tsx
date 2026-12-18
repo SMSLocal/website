@@ -161,10 +161,11 @@ export default function SendSmsOnlinePost() {
       </P>
       <Callout variant="info" title="Minimal HTTP request">
         <P>
-          <InlineCode>POST https://api.smslocal.in/sms/send</InlineCode>
-          {" — "}with JSON body{" "}
-          <InlineCode>{"{\"to\": \"+91XXXXXXXXXX\", \"template_id\": \"...\", \"vars\": {...}}"}</InlineCode>
-          {" — "}and an API-key header. You get back a delivery ID and a status URL you can poll.
+          <InlineCode>GET https://app.smslocal.in/api/smsapi</InlineCode>
+          {" — "}with your{" "}
+          <InlineCode>key</InlineCode>, <InlineCode>route</InlineCode>, <InlineCode>sender</InlineCode>,{" "}
+          <InlineCode>number</InlineCode>, <InlineCode>sms</InlineCode> and{" "}
+          <InlineCode>templateid</InlineCode>. You get back a message ID for checking delivery.
         </P>
       </Callout>
       <P>

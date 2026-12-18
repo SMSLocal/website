@@ -4,14 +4,13 @@ import { useEffect, useState } from "react"
 import { CheckCircle2, Clock4, Zap } from "lucide-react"
 
 const REQUEST_LINES = [
-  { t: "$ ", c: "curl -X POST https://api.smslocal.in/v1/otp/send \\", cls: "text-white/85" },
-  { t: "  ", c: "-H 'Authorization: Bearer sk_live_xxx' \\", cls: "text-white/60" },
-  { t: "  ", c: "-H 'Content-Type: application/json' \\", cls: "text-white/60" },
-  { t: "  ", c: "-d '{", cls: "text-white/60" },
-  { t: "    ", c: '"template_id": "DLT_TEMPLATE_ID",', cls: "text-emerald-300" },
-  { t: "    ", c: '"to": "+919876543210",', cls: "text-emerald-300" },
-  { t: "    ", c: '"variables": { "otp": "482913" }', cls: "text-emerald-300" },
-  { t: "  ", c: "}'", cls: "text-white/60" },
+  { t: "$ ", c: 'curl --get "https://app.smslocal.in/api/smsapi" \\', cls: "text-white/85" },
+  { t: "  ", c: '--data-urlencode "key=$SMSLOCAL_KEY" \\', cls: "text-white/60" },
+  { t: "  ", c: '--data-urlencode "route=1" \\', cls: "text-white/60" },
+  { t: "  ", c: '--data-urlencode "sender=ALERTS" \\', cls: "text-white/60" },
+  { t: "  ", c: '--data-urlencode "number=9876543210" \\', cls: "text-emerald-300" },
+  { t: "  ", c: '--data-urlencode "sms=Your OTP text" \\', cls: "text-emerald-300" },
+  { t: "  ", c: '--data-urlencode "templateid=DLT_TEMPLATE_ID"', cls: "text-emerald-300" },
 ]
 
 export function OtpVisual() {
@@ -79,13 +78,13 @@ export function OtpVisual() {
 
         <div className="border-t border-white/10 bg-black/30 px-5 py-3">
           <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-white/45">
-            Response · POST /v1/otp/send
+            Example response · GET /api/smsapi
           </p>
           <div className="mt-2 font-mono text-[12px] text-white/75">
             <span className="text-emerald-400">200 OK</span>{" "}
             <span className="text-white/40">·</span>{" "}
             <span className="text-white/70">
-              {'{ "request_id": "req_7KQ9", "status": "queued" }'}
+              message ID
             </span>
           </div>
         </div>

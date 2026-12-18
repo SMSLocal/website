@@ -25,61 +25,43 @@ import { BreadcrumbJsonLd, ProductServiceJsonLd } from "@/components/seo/json-ld
 // ─── SEO — edit lib/seo/registry.ts or open /dev/seo to preview ──────────────
 export const metadata: Metadata = getPageMetadata("/products/otp-sms")
 
-const NODE_CODE = `import fetch from "node-fetch"
-
-const res = await fetch("https://api.smslocal.in/v1/otp/send", {
-  method: "POST",
-  headers: {
-    "Authorization": "Bearer " + process.env.SMSLOCAL_API_KEY,
-    "Content-Type": "application/json",
-  },
-  body: JSON.stringify({
-    to: "+919876543210",
-    template_id: "OTP_LOGIN_V1",
-    sender_id: "SMSLCL",
-    variables: { otp: "482915", minutes: 10 },
-  }),
+const NODE_CODE = `const params = new URLSearchParams({
+  key: process.env.SMSLOCAL_KEY,
+  route: "1",
+  sender: "ALERTS",
+  number: "9876543210",
+  sms: "Your approved OTP template text",
+  templateid: "1207161234567890123",
 })
 
-const data = await res.json()
-console.log(data.message_id, data.status)`
+const res = await fetch(\`https://app.smslocal.in/api/smsapi?\${params}\`)
+console.log("Message ID:", await res.text())`
 
 const PYTHON_CODE = `import os, requests
 
-res = requests.post(
-    "https://api.smslocal.in/v1/otp/send",
-    headers={
-        "Authorization": f"Bearer {os.environ['SMSLOCAL_API_KEY']}",
-        "Content-Type": "application/json",
-    },
-    json={
-        "to": "+919876543210",
-        "template_id": "OTP_LOGIN_V1",
-        "sender_id": "SMSLCL",
-        "variables": {"otp": "482915", "minutes": 10},
-    },
-)
+params = {
+    "key": os.environ["SMSLOCAL_KEY"],
+    "route": "1",
+    "sender": "ALERTS",
+    "number": "9876543210",
+    "sms": "Your approved OTP template text",
+    "templateid": "1207161234567890123",
+}
 
-print(res.json())`
+res = requests.get("https://app.smslocal.in/api/smsapi", params=params)
+print("Message ID:", res.text)`
 
 const PHP_CODE = `<?php
-$ch = curl_init("https://api.smslocal.in/v1/otp/send");
-curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_POST, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, [
-    "Authorization: Bearer " . getenv("SMSLOCAL_API_KEY"),
-    "Content-Type: application/json",
+$params = http_build_query([
+    "key" => getenv("SMSLOCAL_KEY"),
+    "route" => "1",
+    "sender" => "ALERTS",
+    "number" => "9876543210",
+    "sms" => "Your approved OTP template text",
+    "templateid" => "1207161234567890123",
 ]);
-curl_setopt($ch, CURLOPT_POSTFIELDS, json_encode([
-    "to" => "+919876543210",
-    "template_id" => "OTP_LOGIN_V1",
-    "sender_id" => "SMSLCL",
-    "variables" => ["otp" => "482915", "minutes" => 10],
-]));
 
-$response = curl_exec($ch);
-curl_close($ch);
-echo $response;`
+echo "Message ID: " . file_get_contents("https://app.smslocal.in/api/smsapi?" . $params);`
 
 export default function OtpSmsPage() {
   return (
@@ -140,7 +122,7 @@ export default function OtpSmsPage() {
           />
           <HowItWorks
             steps={[
-              { icon: <Code2 className="h-5 w-5" />, title: "Call the OTP API", description: "POST to /v1/otp/send with a phone number, DLT template ID, and variables. Returns a message ID you can use for tracking." },
+              { icon: <Code2 className="h-5 w-5" />, title: "Call the OTP API", description: "Send a request to /api/smsapi with the phone number, your DLT template ID and the message text. It returns a message ID you can use for tracking." },
               { icon: <Route className="h-5 w-5" />, title: "Route scoring picks a path", description: "Our router picks the best priority operator route for that number range based on live success and latency data." },
               { icon: <Smartphone className="h-5 w-5" />, title: "Delivery to the handset", description: "The SMS is delivered directly to the user's device over a transactional-priority path that never competes with promotional traffic for operator bandwidth." },
               { icon: <CheckCircle2 className="h-5 w-5" />, title: "Webhook confirms delivery", description: "A signed delivery webhook hits your endpoint with the final status — delivered, failed, or expired." },

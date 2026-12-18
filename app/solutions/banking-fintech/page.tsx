@@ -67,7 +67,6 @@ const CLAUSES = [
 const FAQS = [
   { q: "Do you sign Data Processing Addendums with regulated customers?", a: "Yes. Our standard DPA is available at /legal/dpa, and our team can also review your counter-signed version for enterprise agreements." },
   { q: "Are your OTP routes dedicated?", a: "Yes. OTP traffic runs on a separate priority route, isolated from bulk promotional traffic, with automatic retry on failure." },
-  { q: "Can I enforce idempotency on OTP API calls?", a: "Yes. Every /v1/otp/send request accepts an idempotency_key header, so retried requests never trigger duplicate OTP sends or extra charges." },
   { q: "What audit trail do I get for regulators?", a: "Every message is logged with timestamp, sender, recipient, template ID, carrier, delivery status and cost. The full log is exportable per account and per sub-account." },
   { q: "Can customers complete KYC on WhatsApp?", a: "Yes. Customers can submit documents and a selfie and answer follow-up questions over WhatsApp, in their own language, with encryption in transit. Your data stays in India." },
   { q: "How do we integrate the fintech SMS API into our stack?", a: "A single API call per message, with idempotency keys, delivery-status webhooks and pre-approved DLT templates for OTP and transaction-alert flows. Most banking and fintech teams complete integration and DLT onboarding in under a week." },
@@ -283,18 +282,13 @@ export default function BankingFintechSolutionPage() {
                 <i className="h-2.5 w-2.5 rounded-full bg-[#ff6b6b]" /><i className="h-2.5 w-2.5 rounded-full bg-[#ffc24b]" /><i className="h-2.5 w-2.5 rounded-full bg-[#31c48d]" />
                 <span className="ml-3 text-[11px] text-white/50">Example request (illustrative)</span>
               </div>
-              <pre className="overflow-x-auto px-5 py-4"><code>{`POST /v1/otp/send
-idempotency_key: 7f3a9c2e
-
-{
-  "to": "+91XXXXXXXXXX",
-  "template_id": "LOGIN_OTP"
-}
-
-// delivery-status webhook
-{
-  "status": "delivered"
-}`}</code></pre>
+              <pre className="overflow-x-auto px-5 py-4"><code>{`GET https://app.smslocal.in/api/smsapi
+  ?key=YOUR_API_KEY
+  &route=1
+  &sender=YOUR_HEADER
+  &number=XXXXXXXXXX
+  &sms=Your approved OTP template text
+  &templateid=DLT_TEMPLATE_ID`}</code></pre>
             </div>
           </div>
         </section>
