@@ -5,6 +5,7 @@ import {
   FigureTable,
   H2,
   H3,
+  InlineCode,
   LI,
   Lead,
   P,
@@ -13,6 +14,7 @@ import {
 } from "@/components/blog/blog-prose"
 import { BlogFaq } from "@/components/blog/blog-faq"
 import { BlogInlineCta } from "@/components/blog/blog-cta"
+import { CodeTabs } from "@/components/product/code-tabs"
 
 const FAQ_ITEMS = [
   {
@@ -160,22 +162,78 @@ export default function BulkSmsServiceApiPost() {
 
       <H2 id="code-example">A working request example</H2>
       <P>
-        Every modern bulk SMS API follows roughly the same shape — a POST request with your
-        sender ID, approved template ID, recipient, and template variables:
+        Every bulk SMS API follows roughly the same shape: one HTTP request with your key, your
+        approved sender ID, your approved template ID, the recipient, and the message text. With
+        SMSLocal it is a single GET request to <InlineCode>/api/smsapi</InlineCode>:
       </P>
       <FigureTable
-        columns={["Field", "Example value", "Notes"]}
+        columns={["Parameter", "Example value", "Notes"]}
         rows={[
-          ["sender_id", "SMSLCL", "Your approved DLT Header"],
-          ["template_id", "1707xxxxxxxxxxxxxxxx", "Must match an approved DLT template"],
-          ["to", "+919876543210", "Single number or an array for bulk sends"],
-          ["variables", "{ otp: \"482913\" }", "Substituted into the approved template's variable slots"],
+          ["key", "YOUR_API_KEY", "Your account API key. Keep it in an environment variable, never in code you share"],
+          ["route", "1", "Same value as in the API quickstart"],
+          ["sender", "ALERTS", "Your approved 6-character DLT sender ID (header)"],
+          ["number", "9876543210", "The recipient's mobile number"],
+          ["sms", "Your approved template text", "Must match the approved DLT template, with the variables filled in"],
+          ["templateid", "1207161234567890123", "The 19-digit ID of the approved DLT template"],
         ]}
       />
       <P>
-        See the <A href="/developers/quickstart/">API quickstart</A> for a full working cURL,
-        Node.js, and Python example you can paste in directly, and the{" "}
-        <A href="/developers/sms-api/">SMS API reference</A> for every endpoint.
+        Here is the same request in cURL, Node.js, and Python. Replace the key, sender ID, and
+        template ID with your own approved values:
+      </P>
+      <CodeTabs
+        samples={[
+          {
+            label: "cURL",
+            lang: "bash",
+            code: `curl "https://app.smslocal.in/api/smsapi" \\
+  --get \\
+  --data-urlencode "key=$SMSLOCAL_KEY" \\
+  --data-urlencode "route=1" \\
+  --data-urlencode "sender=ALERTS" \\
+  --data-urlencode "number=9876543210" \\
+  --data-urlencode "sms=Your approved template text" \\
+  --data-urlencode "templateid=1207161234567890123"`,
+          },
+          {
+            label: "Node.js",
+            lang: "js",
+            code: `const params = new URLSearchParams({
+  key: process.env.SMSLOCAL_KEY,
+  route: "1",
+  sender: "ALERTS",
+  number: "9876543210",
+  sms: "Your approved template text",
+  templateid: "1207161234567890123",
+})
+
+const res = await fetch(\`https://app.smslocal.in/api/smsapi?\${params}\`)
+console.log("Message ID:", await res.text())`,
+          },
+          {
+            label: "Python",
+            lang: "python",
+            code: `import os, requests
+
+params = {
+    "key": os.environ["SMSLOCAL_KEY"],
+    "route": "1",
+    "sender": "ALERTS",
+    "number": "9876543210",
+    "sms": "Your approved template text",
+    "templateid": "1207161234567890123",
+}
+
+res = requests.get("https://app.smslocal.in/api/smsapi", params=params, timeout=10)
+print("Message ID:", res.text.strip())`,
+          },
+        ]}
+      />
+      <P>
+        The call returns a message ID. Pass it to <InlineCode>/api/dlrapi</InlineCode> to check
+        delivery status. See the <A href="/developers/quickstart/">API quickstart</A> for the full
+        step-by-step setup and the <A href="/developers/sms-api/">SMS API reference</A> for every
+        endpoint.
       </P>
 
       <BlogFigure
