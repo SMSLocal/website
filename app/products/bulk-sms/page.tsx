@@ -210,8 +210,8 @@ export default function BulkSmsPage() {
           title="Drop-in REST API, six SDKs, webhook DLRs"
           subtitle="Sandbox mode for free testing. Full delivery receipts for every message."
           items={[
-            { label: "Endpoint", value: "POST /v1/sms/send" },
-            { label: "Authentication", value: "Bearer token" },
+            { label: "Endpoint", value: "GET /api/smsapi" },
+            { label: "Authentication", value: "API key" },
             { label: "SDKs", value: "PHP · Java · Python · Node.js · C# · JavaScript" },
             { label: "Webhooks", value: "Delivery receipts in real time" },
             { label: "Sandbox", value: "Free mock route for integration testing" },
