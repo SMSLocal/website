@@ -182,7 +182,7 @@ const TRUST_ITEMS: { icon: typeof Award; title: string; description: string }[] 
 const FAQS = [
   {
     q: "How do I integrate the SMS API?",
-    a: "Sign up, generate an API key, register a DLT sender ID and template, and make a single POST request to /v1/messages. Most teams send their first test SMS within 15 minutes. Full documentation, code examples, and SDKs are available in the API reference.",
+    a: "Sign up, generate an API key, register a DLT sender ID and template, and make a single request to /api/smsapi. Full documentation and code examples are available in the API reference.",
   },
   {
     q: "Can I schedule messages in advance?",

@@ -31,7 +31,7 @@ export const metadata: Metadata = getPageMetadata("/developers")
 const QUICKSTART_TILES = [
   {
     title: "Quickstart",
-    description: "From zero to first SMS in 5 minutes. cURL, API key, and a single POST.",
+    description: "From zero to first SMS in 5 minutes. cURL, API key, and a single request.",
     href: "/developers/quickstart/",
     icon: Zap,
     accent: "from-primary/20 to-primary/0",
@@ -54,65 +54,51 @@ const QUICKSTART_TILES = [
 
 const ENDPOINTS = [
   {
-    method: "POST",
-    path: "/v1/sms/send",
-    description: "Send a single DLT-compliant SMS to one recipient.",
+    method: "GET",
+    path: "/api/smsapi",
+    description: "Send a DLT-compliant SMS using your approved sender ID and template.",
     icon: MessageSquare,
-    code: `curl -X POST https://api.smslocal.in/v1/sms/send \\
-  -H "Authorization: Bearer $API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "to": "+919876543210",
-    "sender_id": "SMSLOC",
-    "template_id": "1307161234567890123",
-    "body": "Your order #4821 is confirmed. Tracking in our app."
-  }'`,
+    code: `curl "https://app.smslocal.in/api/smsapi" \\
+  --get \\
+  --data-urlencode "key=$SMSLOCAL_KEY" \\
+  --data-urlencode "route=1" \\
+  --data-urlencode "sender=ALERTS" \\
+  --data-urlencode "number=9876543210" \\
+  --data-urlencode "sms=Your approved template text" \\
+  --data-urlencode "templateid=1207161234567890123"`,
   },
   {
-    method: "POST",
-    path: "/v1/otp/send",
-    description: "Dispatch an OTP on a dedicated priority route with retry logic.",
+    method: "GET",
+    path: "/api/smsapi",
+    description: "Send an OTP with the same endpoint on route 1, using your approved OTP template.",
     icon: KeyRound,
-    code: `curl -X POST https://api.smslocal.in/v1/otp/send \\
-  -H "Authorization: Bearer $API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -H "Idempotency-Key: 2f9b6c1e-…" \\
-  -d '{
-    "to": "+919876543210",
-    "code_length": 6,
-    "expires_in": 300,
-    "channel": "sms"
-  }'`,
+    code: `curl "https://app.smslocal.in/api/smsapi" \\
+  --get \\
+  --data-urlencode "key=$SMSLOCAL_KEY" \\
+  --data-urlencode "route=1" \\
+  --data-urlencode "sender=ALERTS" \\
+  --data-urlencode "number=9876543210" \\
+  --data-urlencode "sms=Your OTP is 482913. Valid for 10 minutes." \\
+  --data-urlencode "templateid=1207161234567890123"`,
   },
   {
-    method: "POST",
-    path: "/v1/whatsapp/send",
-    description: "Send a WhatsApp Business template message with variables and buttons.",
-    icon: MessageCircle,
-    code: `curl -X POST https://api.smslocal.in/v1/whatsapp/send \\
-  -H "Authorization: Bearer $API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "to": "+919876543210",
-    "template_name": "order_shipped_en",
-    "language": "en",
-    "variables": ["4821", "25 Apr", "https://smsl.in/t/4821"]
-  }'`,
-  },
-  {
-    method: "POST",
-    path: "/v1/campaigns/bulk",
-    description: "Launch a bulk SMS campaign across a large recipient list with throttling.",
+    method: "GET",
+    path: "/api/dlrapi",
+    description: "Check the delivery status of a message with its message ID.",
     icon: Send,
-    code: `curl -X POST https://api.smslocal.in/v1/campaigns/bulk \\
-  -H "Authorization: Bearer $API_KEY" \\
-  -H "Content-Type: application/json" \\
-  -d '{
-    "name": "Diwali Sale — Delhi NCR",
-    "template_id": "1307161234567890124",
-    "recipients_list_id": "lst_8d2a41",
-    "schedule_at": "2026-10-28T19:00:00+05:30"
-  }'`,
+    code: `curl "https://app.smslocal.in/api/dlrapi" \\
+  --get \\
+  --data-urlencode "key=$SMSLOCAL_KEY" \\
+  --data-urlencode "messageid=1987654321"`,
+  },
+  {
+    method: "GET",
+    path: "/api/creditapi",
+    description: "Check the SMS credits left on your account.",
+    icon: MessageCircle,
+    code: `curl "https://app.smslocal.in/api/creditapi" \\
+  --get \\
+  --data-urlencode "key=$SMSLOCAL_KEY"`,
   },
 ]
 
@@ -204,25 +190,20 @@ export default function DevelopersPage() {
                     <TerminalSquare className="h-3.5 w-3.5" />
                     zsh — smslocal
                   </span>
-                  <span className="ml-auto text-[10px] font-medium uppercase tracking-wider text-white/40">sandbox</span>
+                  <span className="ml-auto text-[10px] font-medium uppercase tracking-wider text-white/40">example</span>
                 </div>
                 <pre className="overflow-x-auto px-5 py-5 text-[12.5px] leading-relaxed text-white/85 font-[family-name:var(--font-mono)]">
-{`$ curl -X POST https://api.smslocal.in/v1/sms/send \\
-  -H "Authorization: Bearer sk_test_•••••••••" \\
-  -d '{"to":"+919876543210","body":"Hello India"}'
+{`$ curl "https://app.smslocal.in/api/smsapi" \\
+  --get \\
+  --data-urlencode "key=$SMSLOCAL_KEY" \\
+  --data-urlencode "route=1" \\
+  --data-urlencode "sender=ALERTS" \\
+  --data-urlencode "number=9876543210" \\
+  --data-urlencode "sms=Your approved template text" \\
+  --data-urlencode "templateid=1207161234567890123"
 
-{
-  "id": "msg_4f6c72",
-  "status": "queued",
-  "to": "+919876543210",
-  "operator": "JIO",
-  "template_id": "1307161234567890123",
-  "route": "transactional-priority",
-  "segments": 1,
-  "price": { "amount": 0.21, "currency": "INR" }
-}
-
-# delivery webhook fires in ~0.6s`}
+# the response is the message ID
+# check it with /api/dlrapi`}
                 </pre>
               </div>
             </div>

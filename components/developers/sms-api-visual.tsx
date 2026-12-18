@@ -1,15 +1,13 @@
 import { ArrowRight, CheckCircle2, Code2, FileCode2, Terminal } from "lucide-react"
 
 const LINES = [
-  { n: 1, t: "$ ", c: "curl -X POST https://api.smslocal.in/v1/messages \\", cls: "text-white/85" },
-  { n: 2, t: "  ", c: "-H 'Authorization: Bearer sk_live_xxx' \\", cls: "text-white/60" },
-  { n: 3, t: "  ", c: "-H 'Content-Type: application/json' \\", cls: "text-white/60" },
-  { n: 4, t: "  ", c: "-d '{", cls: "text-white/60" },
-  { n: 5, t: "    ", c: '"sender": "SMSLCL",', cls: "text-emerald-300" },
-  { n: 6, t: "    ", c: '"to": ["+919876543210"],', cls: "text-emerald-300" },
-  { n: 7, t: "    ", c: '"template_id": "1407123456...",', cls: "text-emerald-300" },
-  { n: 8, t: "    ", c: '"variables": { "order_id": "A7K9" }', cls: "text-emerald-300" },
-  { n: 9, t: "  ", c: "}'", cls: "text-white/60" },
+  { n: 1, t: "$ ", c: 'curl "https://app.smslocal.in/api/smsapi" --get \\', cls: "text-white/85" },
+  { n: 2, t: "  ", c: '--data-urlencode "key=$SMSLOCAL_KEY" \\', cls: "text-emerald-300" },
+  { n: 3, t: "  ", c: '--data-urlencode "route=1" \\', cls: "text-emerald-300" },
+  { n: 4, t: "  ", c: '--data-urlencode "sender=ALERTS" \\', cls: "text-emerald-300" },
+  { n: 5, t: "  ", c: '--data-urlencode "number=9876543210" \\', cls: "text-emerald-300" },
+  { n: 6, t: "  ", c: '--data-urlencode "sms=Your approved template text" \\', cls: "text-emerald-300" },
+  { n: 7, t: "  ", c: '--data-urlencode "templateid=1207161234567890123"', cls: "text-emerald-300" },
 ]
 
 const TAB_PILLS = [
@@ -49,7 +47,7 @@ export function SmsApiVisual() {
               )
             })}
           </div>
-          <span className="font-mono text-[10.5px] text-white/40">POST /v1/messages</span>
+          <span className="font-mono text-[10.5px] text-white/40">GET /api/smsapi</span>
         </div>
 
         {/* Request body */}
@@ -71,13 +69,9 @@ export function SmsApiVisual() {
             Response
           </p>
           <div className="mt-2 font-mono text-[12px] text-white/75">
-            <span className="text-emerald-400">202 Accepted</span>{" "}
+            <span className="text-emerald-400">200 OK</span>{" "}
             <span className="text-white/40">·</span>{" "}
-            <span className="text-white/70">
-              {
-                '{ "message_id": "msg_01HK9YX", "status": "queued", "estimated_delivery": "2.1s" }'
-              }
-            </span>
+            <span className="text-white/70">message ID</span>
           </div>
         </div>
 
@@ -88,9 +82,9 @@ export function SmsApiVisual() {
               <CheckCircle2 className="h-3.5 w-3.5" />
             </span>
             <div className="flex-1">
-              <p className="font-mono text-[11.5px] text-white/55">webhook · /delivery</p>
+              <p className="font-mono text-[11.5px] text-white/55">delivery report · /api/dlrapi</p>
               <p className="text-[13px] font-semibold text-white">
-                Delivered · Jio primary route · 1.8s
+                Check status with the message ID
               </p>
             </div>
             <span className="inline-flex items-center gap-1 rounded-full border border-white/10 bg-white/5 px-2 py-1 text-[10.5px] font-semibold text-white/70">

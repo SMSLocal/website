@@ -120,7 +120,7 @@ export default function BulkSmsServiceApiPost() {
       <UL>
         <LI>
           <Strong>1. Authenticate.</Strong> Every request carries an API key tied to your account,
-          usually as a header (<code>Authorization: Bearer YOUR_API_KEY</code>).
+          sent either as a header or as a request parameter; SMSLocal takes it as the <code>key</code> parameter.
         </LI>
         <LI>
           <Strong>2. Match a DLT template.</Strong> Your message text must match a pre-approved
