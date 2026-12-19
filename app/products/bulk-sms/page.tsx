@@ -47,6 +47,21 @@ const CHOOSING = [
   { ask: "Can your software send SMS too?", answer: "Upload a contact list in the dashboard, or connect your own app through the API." },
 ] as const
 
+const MESSAGE_TYPES = [
+  { name: "Promotional SMS", sample: "Diwali sale is live. Get 20% off this week at our Pune store.", rule: "For offers and ads. It does not reach people who have blocked promotions, unless they gave you consent.", indent: "" },
+  { name: "Service SMS", sample: "Your order has been shipped and should reach you on Friday.", rule: "For updates a customer expects, such as orders, deliveries and bookings.", indent: "lg:pl-24" },
+  { name: "Transactional SMS", sample: "482913 is your OTP to approve this payment. Do not share it.", rule: "For OTPs and alerts such as bank transaction messages.", indent: "lg:pl-48" },
+] as const
+
+const DLT_READY = [
+  "Your business registration proof, such as a Certificate of Incorporation or Partnership Deed",
+  "Your GSTIN certificate",
+  "The business PAN card",
+  "A letter naming your authorised representative, with that person’s ID",
+  "A six-letter sender ID that matches your brand",
+  "The wording of each message you plan to send",
+] as const
+
 export default function BulkSmsPage() {
   return (
     <>
@@ -131,6 +146,45 @@ export default function BulkSmsPage() {
             },
           ]}
         />
+
+        <Section>
+          <SectionHeader
+            eyebrow="Message types"
+            title="Promotional, service or transactional SMS: which are you sending?"
+            subtitle="The type decides who can receive the message and which DLT template it needs. The messages below are examples."
+          />
+          <ul className="mt-10 space-y-10">
+            {MESSAGE_TYPES.map((m) => (
+              <li key={m.name} className={m.indent}>
+                <h3 className="text-sm font-semibold text-primary">{m.name}</h3>
+                <p className="mt-2 max-w-2xl text-balance text-xl font-medium leading-snug text-foreground sm:text-2xl">
+                  &ldquo;{m.sample}&rdquo;
+                </p>
+                <p className="mt-2 max-w-xl text-[14.5px] leading-relaxed text-muted-foreground">{m.rule}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+
+        <Section tone="muted">
+          <SectionHeader
+            eyebrow="DLT checklist"
+            title="What to keep ready for DLT registration"
+            subtitle="Gathering these first saves rejected applications. Operators can ask for more."
+          />
+          <ol className="mt-8 list-decimal gap-x-16 pl-5 text-[15px] leading-relaxed text-foreground marker:font-semibold marker:text-primary sm:columns-2">
+            {DLT_READY.map((item) => (
+              <li key={item} className="mb-4 break-inside-avoid pl-2">{item}</li>
+            ))}
+          </ol>
+          <p className="mt-4 text-[14.5px] text-muted-foreground">
+            The full steps are in our{" "}
+            <a href="/blog/dlt-registration-guide/" className="font-medium text-primary underline underline-offset-4">
+              DLT registration guide
+            </a>
+            .
+          </p>
+        </Section>
 
         <DeepDiveFeatures
           eyebrow="Under the hood"
