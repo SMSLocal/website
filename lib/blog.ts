@@ -148,8 +148,9 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       title: "DND Services for SMS Senders: Compliance Guide",
       h1: "What DND Compliance Requires of Every SMS Sender",
       description:
-        "A practical guide to DND for SMS senders in India — NCPR scrubbing, send windows, consent rules, and the violations that get your sender ID suspended.",
+        "A practical guide to DND for SMS senders in India — DND checks, send windows, consent rules, and the violations that get your sender ID suspended.",
       date: "2026-03-30",
+      updatedDate: "2026-12-18",
       readingTime: "11 min read",
       category: "Compliance",
       author: TEAM,

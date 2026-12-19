@@ -1,7 +1,5 @@
 import {
   A,
-  Blockquote,
-  BlogFigure,
   Callout,
   FigureTable,
   H2,
@@ -21,9 +19,9 @@ export default function DndServicesPost() {
   return (
     <>
       <Lead>
-        If you&apos;re a business sending SMS in India, DND is the single setting that decides
-        whether your campaigns are legal. This guide explains what DND means for senders, how
-        scrubbing actually works, and the practical rules that keep your sender ID unsuspended.
+        If your business sends SMS in India, a customer&apos;s DND choice, their consent and your DLT
+        registration decide which messages can reach them. This guide explains what DND means for
+        senders, how the checks work, and how to stay within the rules.
       </Lead>
 
       <Callout variant="info" title="Written for senders, not consumers">
@@ -37,10 +35,10 @@ export default function DndServicesPost() {
 
       <H2 id="what-it-means-for-senders">What DND means for you as a sender</H2>
       <P>
-        The <Strong>National Customer Preference Register (NCPR)</Strong> is the master list of
-        every Indian mobile number that has opted out of promotional SMS. Before you send a
-        promotional message, you — or more accurately, your SMS provider — is legally required to
-        scrub your recipient list against the NCPR and remove every number on it.
+        The <Strong>National Customer Preference Register (NCPR)</Strong> records which mobile
+        users have blocked promotional messages. As a sender you do not download it or filter your
+        list against it yourself. Your telecom access provider checks each commercial message
+        against the recipient&apos;s preference and consent when you send it.
       </P>
       <P>
         If you send anyway, the message is not delivered. If an investigation finds you were
@@ -50,39 +48,25 @@ export default function DndServicesPost() {
         it can receive your promotions even while DND is on.
       </P>
 
-      <BlogFigure
-        src="/blog/what-dnd-means-for-senders.webp"
-        alt="Illustration explaining what India's DND (Do Not Disturb) regulation means for SMS senders — the legal obligation to scrub recipient lists against the NCPR before every promotional send."
-        caption="DND isn't optional for senders. Every promotional SMS must be scrubbed against the National Customer Preference Register before it leaves your platform."
-      />
-
       <H2 id="how-scrubbing-works">How scrubbing actually works</H2>
       <P>
-        Scrubbing happens in two places:
+        Checking a message against preferences is called scrubbing. It runs on the operators&apos;
+        DLT (distributed ledger) system, after you submit a message:
       </P>
       <OL>
         <LI>
-          <Strong>Sender-side scrub</Strong> (before submission). A compliant SMS platform keeps
-          its copy of the register up to date and filters your list before it leaves the
-          platform. This is what SMSLocal does automatically.
+          <Strong>Registration check.</Strong> Your business, sender ID and message template must
+          be registered. A message that does not match an approved template does not go through.
         </LI>
         <LI>
-          <Strong>Operator-side scrub</Strong> (at the gateway). Each operator also scrubs every
-          submitted message against its copy of NCPR. If your sender-side scrub missed a number,
-          the operator does not deliver the message.
+          <Strong>Preference and consent check.</Strong> A promotional message to a number that has
+          blocked it is not delivered, unless that customer has given you recorded consent.
         </LI>
       </OL>
-      <Callout variant="warning" title="Two scrubs don&apos;t make it safer">
-        You might think operator-side scrub is a safety net — it isn&apos;t. Repeated
-        violations bring TRAI&apos;s penalties down on <Strong>you</Strong>, not on the operator.
-        The goal is to never rely on the operator catching you.
+      <Callout variant="warning" title="The check is not a safety net">
+        Blocking at the operator does not excuse sending messages people did not ask for. If
+        recipients complain, the penalties fall on <Strong>you</Strong> as the sender.
       </Callout>
-
-      <BlogFigure
-        src="/blog/how-scrubbing-works.webp"
-        alt="Diagram showing how DND scrubbing works in India — sender-side NCPR scrub before submission and operator-side scrub at the gateway, with violations logged against the sender's header."
-        caption="Scrubbing happens twice: once on your platform before submission, and again at the operator gateway."
-      />
 
       <H2 id="promotional-vs-transactional">Promotional vs. transactional — the DND boundary</H2>
       <P>
@@ -125,36 +109,22 @@ export default function DndServicesPost() {
 
       <H2 id="how-to-check">How to check if a number is on DND</H2>
       <P>
-        You don&apos;t check numbers one at a time — you scrub a list. Three practical options:
+        Senders do not get a copy of the register, so there is no list to check your contacts
+        against before you send. What you can do:
       </P>
-
-      <H3>Option 1: Let your SMS provider handle it (recommended)</H3>
-      <P>
-        Every legitimate Indian SMS provider does NCPR scrub automatically. When you upload a list
-        to SMSLocal, we scrub it against the latest NCPR snapshot before the first message goes
-        out, and we show you exactly how many numbers were filtered.
-      </P>
-
-      <H3>Option 2: TRAI&apos;s NCPR API (for in-house stacks)</H3>
-      <P>
-        TRAI exposes an NCPR lookup API that you can query programmatically. This is only useful
-        if you&apos;re building your own SMS platform — in which case you&apos;ll also need{" "}
-        <A href="/blog/dlt-registration-guide/">DLT registration</A>, operator bindings, and scrub
-        infrastructure. Most teams don&apos;t do this.
-      </P>
-
-      <H3>Option 3: Manual check at trai.gov.in</H3>
-      <P>
-        For individual number lookups (e.g., a customer complaint investigation), you can check a
-        single number at <A href="https://www.trai.gov.in/">trai.gov.in</A>. Not suitable for
-        list-scale work.
-      </P>
-
-      <BlogFigure
-        src="/blog/how-to-check-dnd-status.webp"
-        alt="Step-by-step guide on how to check DND status of a mobile number in India — using an SMS provider dashboard, TRAI's NCPR API, or trai.gov.in for individual lookups."
-        caption="For production sends, let your SMS provider handle NCPR scrub automatically. Manual trai.gov.in checks are only useful for investigating individual complaints."
-      />
+      <UL>
+        <LI>
+          <Strong>Read your delivery reports.</Strong> Send through a DLT-registered provider and
+          look at which messages were not delivered, and why.
+        </LI>
+        <LI>
+          <Strong>Keep your own opt-out list.</Strong> Remove anyone who tells you to stop.
+        </LI>
+        <LI>
+          <Strong>Check your own number.</Strong> Mobile users can view or change their preference
+          through their operator, the TRAI DND app or the 1909 service.
+        </LI>
+      </UL>
 
       <H2 id="send-windows">Send windows: when you can send what</H2>
       <P>
@@ -179,14 +149,13 @@ export default function DndServicesPost() {
         </LI>
       </UL>
       <Callout variant="tip" title="Your queue should know the clock">
-        Don&apos;t fire marketing SMS at 11pm assuming they&apos;ll be delayed to 9am — the
-        operator drops them and counts it as a violation. SMSLocal&apos;s scheduler respects send
-        windows automatically; if you&apos;re building your own stack, enforce it in your queue.
+        Don&apos;t send marketing SMS at 11pm and expect it to be held until morning: the
+        message may not be delivered. Schedule campaigns inside the permitted hours.
       </Callout>
 
       <BlogInlineCta
         title="Send DND-compliant SMS in India"
-        body="SMSLocal scrubs every list against the NCPR, enforces send windows, and matches header categories automatically. Start your trial to test compliant delivery."
+        body="Send through registered sender IDs and approved templates, and review your delivery reports. Start your trial."
         primary={{ label: "Start your trial", href: "/signup/" }}
       />
       <H2 id="consent">Consent: the other half of compliance</H2>
@@ -239,8 +208,8 @@ export default function DndServicesPost() {
       <H2 id="practical-playbook">Practical playbook: staying compliant</H2>
       <OL>
         <LI>
-          <Strong>Use a provider that scrubs NCPR automatically.</Strong> Verify in the dashboard
-          that scrub counts are non-zero on every promotional send.
+          <Strong>Send only through registered sender IDs and templates.</Strong> Use the category
+          that matches what the message actually says.
         </LI>
         <LI>
           <Strong>Register separate headers for transactional and promotional.</Strong> Never
@@ -248,69 +217,41 @@ export default function DndServicesPost() {
         </LI>
         <LI>
           <Strong>Log every consent event</Strong> with timestamp, IP, user-ID, and the exact
-          consent text. Retain for at least 2 years.
+          consent text. Keep the record for as long as you rely on that consent.
         </LI>
         <LI>
-          <Strong>Honour STOP keyword within 24 hours.</Strong> Every promotional template must
-          include an opt-out instruction. When a user replies STOP, remove them everywhere.
+          <Strong>Make opting out easy.</Strong> Tell people how to stop your messages, and act on
+          each request quickly, everywhere you hold that number.
         </LI>
         <LI>
           <Strong>Respond to complaints promptly.</Strong> Operators notify you of complaints
           against your header and investigate them; ignoring them is how penalties start.
         </LI>
         <LI>
-          <Strong>Monitor delivery reports for DND drops.</Strong> Your DLR feed distinguishes
-          &quot;DND filtered&quot; from other failure reasons. A sudden spike in DND drops usually
-          means your list is stale — clean it.
+          <Strong>Watch your delivery reports.</Strong> A sudden rise in undelivered promotional
+          messages is a reason to review your list and your consent records.
         </LI>
       </OL>
 
-      <H2 id="suspended-header-recovery">How to recover a suspended sender ID</H2>
-      <P>
-        A suspended header means your messages stop being delivered — silently, with no error shown
-        to your application. Recovery follows a defined process, but it takes time. Here is what
-        to do the moment you suspect a suspension.
-      </P>
+      <H2 id="suspended-header-recovery">If your sender ID is suspended</H2>
       <OL>
         <LI>
-          <Strong>Confirm the suspension.</Strong> Log in to your operator&apos;s DLT portal and
-          check the Header status. A suspended header shows as &ldquo;Blocked&rdquo; or
-          &ldquo;Suspended&rdquo;. SMSLocal also flags this in your dashboard under Sender IDs.
+          <Strong>Confirm it.</Strong> Check the header&apos;s status on the DLT portal where you
+          registered it, or ask your access provider.
         </LI>
         <LI>
-          <Strong>Identify the violation.</Strong> The DLT portal lists the complaint or
-          violation that triggered the suspension — usually a DND breach, a send-window violation,
-          or template mismatch. Read it carefully before submitting a response.
+          <Strong>Get the reason.</Strong> Ask which complaint, message or template led to the
+          action, and what the provider needs from you.
         </LI>
         <LI>
-          <Strong>File a re-instatement request.</Strong> On the DLT portal (Jio, Airtel, Vi, or
-          BSNL), there is a &ldquo;Raise Dispute&rdquo; or &ldquo;Re-instatement Request&rdquo;
-          option against the suspended header. Attach evidence: your NCPR scrub logs, consent
-          records, and a corrective action plan.
+          <Strong>Send your evidence.</Strong> Gather consent records, the approved template and the
+          delivery log, and reply by the deadline you are given.
         </LI>
         <LI>
-          <Strong>During suspension: register a new header.</Strong> If you need to keep sending
-          while the dispute is resolved, register a second header under your PE and use that for
-          production traffic. Migrating DLT-approved templates to a new header takes 2–4 hours.
-        </LI>
-        <LI>
-          <Strong>Fix the root cause before re-instating.</Strong> Operators reinstate suspended
-          headers but will not tolerate a second violation. If you sent to DND numbers because your
-          list was stale, clean it. If a template was mis-categorised, correct the template
-          category before sending again.
+          <Strong>Fix the cause.</Strong> Correct the list, template or category before sending
+          again. Do not move the same messages to another sender ID to get round a suspension.
         </LI>
       </OL>
-      <Callout variant="warning" title="Suspension timelines">
-        A first-time promotional DND violation typically results in a 7–30 day suspension.
-        Repeat violations can extend to 90 days or result in permanent PE blacklisting. The
-        re-instatement window is usually 15–30 days from the date of suspension notice.
-      </Callout>
-
-      <BlogFigure
-        src="/blog/how-to-recover-a-suspended-sender-id.webp"
-        alt="Step-by-step guide on how to recover a suspended DLT sender ID in India — confirming the suspension, identifying the violation, filing a re-instatement request, and fixing the root cause."
-        caption="Recovery from a suspended header follows a defined process: confirm on the DLT portal, attach scrub logs and consent records, and fix the root cause before re-instating."
-      />
 
       <H2 id="dpdp-consent">Consent in 2026 — DPDP Act adds a new layer</H2>
       <P>
@@ -319,10 +260,11 @@ export default function DndServicesPost() {
         <A href="https://www.trai.gov.in/">TRAI</A>&apos;s
         existing DND rules. The practical
         difference: TRAI governs what you can send and when; DPDP governs how you collected the
-        data and whether the consent is legally valid.
+        data and whether the consent is legally valid. The DPDP Rules were notified in November 2025,
+        and the main consent duties are due to apply from May 2027.
       </P>
       <P>
-        Under DPDP, consent for receiving promotional SMS must be:
+        Where DPDP relies on consent, that consent must be:
       </P>
       <UL>
         <LI><Strong>Free</Strong> — not bundled with other terms or gated on a product purchase</LI>
@@ -332,9 +274,9 @@ export default function DndServicesPost() {
         <LI><Strong>Withdrawable</Strong> — a STOP mechanism must be provided and honoured</LI>
       </UL>
       <P>
-        Enforcement is through the Data Protection Board, which can impose penalties up to ₹250
-        crore per breach for large data principals. Most SMS compliance teams are revisiting their
-        opt-in flows in 2026 to ensure DPDP alignment sits alongside existing TRAI compliance.
+        Enforcement is through the Data Protection Board. The highest penalty, up to ₹250 crore, is
+        for failing to take reasonable security safeguards to prevent a data breach; other breaches
+        have their own limits. Review your opt-in forms now, alongside your TRAI compliance.
       </P>
 
       <H2 id="faq">FAQ</H2>
@@ -344,7 +286,7 @@ export default function DndServicesPost() {
         </BlogFaqItem>
 
         <BlogFaqItem q={"How often should I scrub my list?"}>
-        {"Apply recipients' preferences to every send, not just once, because they can change at any time. Ask your SMS platform how and when it checks them."}
+        {"Preferences are checked when each message is sent, because they can change at any time. Keep your own opt-out list up to date as well."}
         </BlogFaqItem>
 
         <BlogFaqItem q={"Can I use service-implicit category to reach DND numbers with soft marketing?"}>
@@ -364,14 +306,8 @@ export default function DndServicesPost() {
         </BlogFaqItem>
       </BlogFaq>
 
-      <Blockquote cite="Compliance lead, Indian fintech">
-        The companies that never hit a violation are the boring ones. They scrub on every send,
-        log consent obsessively, and treat complaints as a priority. There&apos;s no shortcut.
-      </Blockquote>
-
-      <Callout variant="tip" title="Let us handle the plumbing">
-        SMSLocal does NCPR scrub, send-window enforcement, category matching, and consent logging
-        out of the box. See our <A href="/products/bulk-sms/">Bulk SMS</A> and{" "}
+      <Callout variant="tip" title="Next steps">
+        See our <A href="/products/bulk-sms/">Bulk SMS</A> and{" "}
         <A href="/products/otp-sms/">OTP SMS</A> products, or jump straight into the{" "}
         <A href="/developers/api-docs/">API reference</A>.
       </Callout>
