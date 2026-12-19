@@ -120,7 +120,7 @@ export default function DndMeansPost() {
 
       <BlogInlineCta
         title="Sending SMS to Indian numbers?"
-        body="If you run campaigns, DND compliance is mandatory under TRAI's DLT rules. SMSLocal scrubs against the NCPR registry so your promotional and transactional messages reach the right numbers."
+        body="If you run campaigns, DND compliance is mandatory under TRAI's DLT rules. The operator checks each commercial message against the customer's preference when it is sent."
         primary={{ label: "Start your trial", href: "/signup/" }}
       />
 

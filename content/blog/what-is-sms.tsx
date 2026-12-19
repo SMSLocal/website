@@ -1,6 +1,5 @@
 import {
   A,
-  Blockquote,
   BlogFigure,
   Callout,
   FigureTable,
@@ -154,7 +153,7 @@ export default function WhatIsSmsPost() {
 
       <BlogInlineCta
         title="Sending SMS in India starts with compliance"
-        body="SMSLocal handles DLT registration, DND scrubbing, and TRAI send-window rules, so your transactional and promotional SMS reach every Indian number compliantly."
+        body="Commercial SMS in India needs DLT registration, approved templates and respect for customer preferences. We help you get set up."
         primary={{ label: "Start your trial", href: "/signup/" }}
       />
       <H2 id="sms-in-india">SMS in India: the regulatory context</H2>
@@ -218,7 +217,6 @@ export default function WhatIsSmsPost() {
       <UL>
         <LI>
           <Strong>OTPs and 2FA</Strong> — account login, payment authorisation, form verification.
-          Industry benchmark: 98%+ delivery within 5 seconds.
         </LI>
         <LI>
           <Strong>Order and delivery notifications</Strong> — dispatch alerts, tracking links,
@@ -239,7 +237,7 @@ export default function WhatIsSmsPost() {
       <UL>
         <LI>
           <A href="/products/bulk-sms/"><Strong>Sale and offer announcements</Strong></A> — discount codes, flash sales, seasonal
-          promotions. Average open rate in India: 85–90%, typically within 3 minutes.
+          promotions.
         </LI>
         <LI>
           <Strong>Event invitations</Strong> — webinar registration, store opening, product launch.
@@ -252,18 +250,6 @@ export default function WhatIsSmsPost() {
           reply keyword.
         </LI>
       </UL>
-
-      <BlogFigure
-        src="/blog/sms-for-business.webp"
-        alt="Business professional using SMS for customer communication — OTP delivery, promotional campaigns, and transactional alerts on a mobile device."
-        caption="From OTPs to promotional campaigns — SMS for business spans two very different use cases, each with distinct compliance rules and delivery requirements."
-      />
-
-      <Callout variant="tip" title="Open rates that email can't match">
-        SMS open rates in India consistently reach 85–97%, with most messages read within 3 minutes
-        of delivery. No other channel — email, WhatsApp, or push notification — achieves this
-        combination of reach and immediacy across all device types.
-      </Callout>
 
       <H2 id="sms-character-limits">Character limits and encoding</H2>
       <P>
@@ -312,15 +298,10 @@ export default function WhatIsSmsPost() {
         </BlogFaqItem>
       </BlogFaq>
 
-      <Blockquote cite="TRAI Annual Report 2025">
-        India processes over 1.5 billion commercial SMS messages every day — more than any other
-        country on the planet.
-      </Blockquote>
-
       <Callout variant="tip" title="Ready to send SMS for your business?">
         SMSLocal gives Indian businesses a single platform for OTP, transactional, and promotional
-        SMS — fully DLT-compliant, with direct operator connectivity and real-time delivery reports.{" "}
-        <A href="/signup/">Start your trial</A> — no DLT registration required to test.
+        SMS — with DLT support and delivery reports.{" "}
+        <A href="/signup/">Start your trial</A>.
       </Callout>
     </>
   )

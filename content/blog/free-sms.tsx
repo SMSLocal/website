@@ -1,6 +1,5 @@
 import {
   A,
-  Blockquote,
   BlogFigure,
   Callout,
   FigureTable,
@@ -207,19 +206,19 @@ export default function FreeSmsPost() {
         arrives with your own registered sender ID, not shared branding.
       </P>
       <P>
-        SMSLocal offers a trial with no credit card required — enough to fully test an{" "}
+        You can start a SMSLocal trial to test an{" "}
         <A href="/products/otp-sms/">OTP flow</A>, an order notification system, or a small
-        promotional campaign before committing
-        to a paid top-up.
+        promotional campaign before committing. DLT
+        registration still applies to business messages in India.
       </P>
       <FigureTable
         columns={["Platform type", "Free quota", "Sender branding", "Delivery speed", "Delivery receipts"]}
         rows={[
           ["Bundled operator SMS", "100/day (most plans)", "Your number", "Near-instant", "Read receipt not standard"],
           ["Ad-funded free SMS site", "5–25 SMS/day", "Shared header / generic number", "1–10 minutes", "Usually not available"],
-          ["Platform trial account (e.g. SMSLocal)", "~200–400 SMS", "Your registered sender ID", "Near-instant", "Real-time delivery receipts"],
+          ["Platform trial account (e.g. SMSLocal)", "Limited trial credit", "Your registered sender ID", "Depends on network", "Delivery reports"],
         ]}
-        caption="Trial credits from SMS platforms give you the full production experience with no commitments."
+        caption="Terms differ between providers, so check them before you rely on a free option."
       />
 
       <H2 id="when-free-isnt-enough">When free SMS isn&apos;t the right answer</H2>
@@ -284,16 +283,8 @@ export default function FreeSmsPost() {
         </BlogFaqItem>
       </BlogFaq>
 
-      <Blockquote cite="TRAI Telecom Subscription Data, 2025">
-        India has over 1.1 billion active mobile connections, each with at least some SMS
-        capability. The average Indian mobile user receives or sends 3–5 SMS per day.
-      </Blockquote>
-
-      <Callout variant="tip" title="Try SMSLocal free — no credit card needed">
-        Start your trial when you{" "}
-        <A href="/signup/">create a SMSLocal account</A>. Enough for 200–400 transactional SMS,
-        full delivery receipts, and real operator connectivity — no branded footer, no daily cap,
-        no commitment.
+      <Callout variant="tip" title="Sending SMS for a business?">
+        <A href="/signup/">Create a SMSLocal account</A> to start your trial.
       </Callout>
     </>
   )

@@ -121,7 +121,7 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       description:
         "DND full form is Do Not Disturb. See what it blocks, how to activate it on Jio, Airtel, Vi and BSNL, and what to do if promotional SMS still reach you.",
       date: "2026-03-28",
-      updatedDate: "2026-12-15",
+      updatedDate: "2026-12-19",
       readingTime: "9 min read",
       category: "Consumer",
       author: TEAM,
@@ -336,6 +336,7 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       description:
         "Web-to-SMS dashboard, SMS API, bulk platform, or WhatsApp Business API — a practical comparison of how to send SMS online in India with the legal requirements.",
       date: "2026-01-18",
+      updatedDate: "2026-12-19",
       readingTime: "11 min read",
       category: "Getting started",
       author: TEAM,
@@ -707,6 +708,7 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       description:
         "SMS explained: how it works technically, transactional vs promotional, India's DLT and DND rules, and why SMS still beats newer channels for OTPs and alerts.",
       date: "2026-07-09",
+      updatedDate: "2026-12-19",
       readingTime: "10 min read",
       category: "Getting started",
       author: TEAM,
@@ -736,6 +738,7 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       description:
         "Send free SMS in India in 2026 — bundled operator SMS, free online tools, Way2SMS alternatives and trial credits compared. What is safe, capped and works.",
       date: "2026-07-09",
+      updatedDate: "2026-12-19",
       readingTime: "8 min read",
       category: "Consumer",
       author: TEAM,
@@ -797,6 +800,7 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       description:
         "SMS vs MMS in India — technical differences, why MMS never became a business channel, what WhatsApp and RCS replaced it with, and when to use each in 2026.",
       date: "2026-07-10",
+      updatedDate: "2026-12-19",
       readingTime: "10 min read",
       category: "Getting started",
       author: TEAM,

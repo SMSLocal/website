@@ -1,6 +1,5 @@
 import {
   A,
-  Blockquote,
   BlogFigure,
   Callout,
   FigureTable,
@@ -315,12 +314,6 @@ export default function SendSmsOnlinePost() {
         the portal when submitting.
         </BlogFaqItem>
       </BlogFaq>
-
-      <Blockquote cite="A growth marketer onboarded in 2024">
-        The whole process took three days — two for DLT header approval and one for us to set up
-        the dashboard. After that, every campaign is 10 minutes: pick template, upload list,
-        schedule, done.
-      </Blockquote>
 
       <Callout variant="tip" title="Pick your starting point">
         Not sure which path fits? If you&apos;re non-technical and want to send a few thousand

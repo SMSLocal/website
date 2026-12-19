@@ -151,12 +151,6 @@ export default function SmsVsMmsPost() {
         which is why SMS (which works on every phone) remained the business standard.
       </P>
 
-      <BlogFigure
-        src="/blog/why-mms-never-took-off.webp"
-        alt="Side-by-side view of a feature phone and a smartphone in India, illustrating why MMS never reached mass adoption — feature phones don't support it and WhatsApp arrived before MMS could establish itself."
-        caption="Four factors killed MMS in India: expensive data when it launched, WhatsApp's rise, no TRAI DLT framework, and a large feature phone user base that MMS simply can't reach."
-      />
-
       <Callout variant="info" title="MMS is not zero in India">
         Indian users do send personal MMS occasionally — a photo to a contact who is not on
         WhatsApp, or a group MMS between contacts on a feature phone. It works and is delivered.
@@ -208,17 +202,11 @@ export default function SmsVsMmsPost() {
           users — SMS reaches them all. MMS requires a data connection on both sides.
         </LI>
         <LI>
-          <Strong>SMS delivery is guaranteed and trackable.</Strong> DLT-registered messages on
-          direct operator routes have delivery receipts. MMS delivery tracking is not standardised
+          <Strong>SMS delivery is trackable.</Strong> Delivery receipts show what reached the
+          phone, although no route can guarantee delivery. MMS delivery tracking is not standardised
           in India.
         </LI>
       </UL>
-
-      <BlogFigure
-        src="/blog/sms-vs-mms-business-use.webp"
-        alt="Business dashboard showing SMS campaign delivery stats with DLT-registered sender IDs and high delivery rates across Indian carriers."
-        caption="For Indian businesses, SMS is the only viable choice between the two — it has a complete DLT framework, reaches every phone, and offers trackable delivery receipts."
-      />
 
       <Callout variant="tip" title="Need to send rich media to customers in India?">
         The right channel is <Strong>WhatsApp Business API</Strong> — it supports images, PDFs,
@@ -277,7 +265,7 @@ export default function SmsVsMmsPost() {
         rows={[
           ["OTP / verification code", "SMS", "Universal delivery, fastest route, works offline"],
           ["Bank alert / payment confirmation", "SMS", "Regulatory requirement; not sent via MMS or WhatsApp"],
-          ["Order confirmation / delivery update", "SMS or WhatsApp", "SMS for guaranteed reach; WhatsApp for richer experience"],
+          ["Order confirmation / delivery update", "SMS or WhatsApp", "SMS for wide reach; WhatsApp for a richer experience"],
           ["Promotional campaign to opted-in list", "SMS (DLT-approved) or WhatsApp Business API", "Both require opt-in; WhatsApp allows images/buttons"],
           ["Sending a photo to a friend", "WhatsApp", "Free, full resolution, instant"],
           ["Sending a photo to someone not on WhatsApp", "MMS (personal) or email", "MMS is the fallback for multimedia to non-WhatsApp numbers"],
