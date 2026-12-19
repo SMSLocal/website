@@ -28,13 +28,13 @@ export default function BulkWhatsappMessagingPost() {
       <BlogFigure
         src="/blog/bulk-whatsapp-broadcast-metrics.webp"
         alt="Smartphone screen showing a WhatsApp broadcast campaign dashboard with sent, delivered, and read metrics."
-        caption="A bulk WhatsApp broadcast and its delivery metrics."
+        caption="Example of a broadcast report. The figures are illustrative."
       />
 
       <Callout variant="info" title="Official API only">
         This guide covers the official WhatsApp Business API route. Unofficial tools that automate
-        WhatsApp Web are against Meta&apos;s Terms of Service and will get your number permanently
-        banned. There is no safe shortcut.
+        WhatsApp Web are against Meta&apos;s Terms of Service and can get your number banned. There
+        is no safe shortcut.
       </Callout>
 
       <H2 id="what-bulk-whatsapp-messaging-is">What bulk WhatsApp messaging actually is</H2>
@@ -47,9 +47,8 @@ export default function BulkWhatsappMessagingPost() {
       <P>
         The key word is official. Meta (WhatsApp&apos;s parent company) controls exactly who can
         send bulk messages and on what terms. You access this through a Meta-approved Business
-        Solution Provider (BSP) — a company like SMSLocal that has a direct{" "}
-        <A href="/developers/api-docs/">API connection</A> to
-        WhatsApp&apos;s infrastructure.
+        Solution Provider (BSP) — a company that connects your systems to the WhatsApp
+        Business Platform.
       </P>
 
       <H2 id="api-vs-app-vs-unofficial-tools">API vs. Business App vs. unofficial tools</H2>
@@ -82,7 +81,7 @@ export default function BulkWhatsappMessagingPost() {
             <Strong key="ban-risk">Ban risk</Strong>,
             "Low when compliant",
             "Medium (manual, easy to trip spam)",
-            "Very high — often within minutes",
+            "Very high",
           ],
           [
             <Strong key="compliance">Compliance</Strong>,
@@ -227,27 +226,25 @@ export default function BulkWhatsappMessagingPost() {
 
       <H2 id="the-opt-in-requirement">The opt-in requirement — and why it matters</H2>
       <P>
-        This is the part most guides gloss over. WhatsApp&apos;s policy requires explicit,
-        affirmative consent from every contact before you send a marketing message.
-        &quot;Explicit&quot; means they actively checked a box or submitted a form — not a
-        pre-ticked checkbox buried in your terms. In India, this also sits under the Digital
-        Personal Data Protection (DPDP) Act, which makes clear consent a legal requirement, not
-        just a platform one.
+        This is the part most guides gloss over. WhatsApp&apos;s policy requires that people agree to
+        receive messages from your business before you message them. The request must make clear
+        that they are opting in and must name your business. The agreement can be collected on any
+        channel and need not be specific to WhatsApp, but you must also follow local law. In India
+        that includes the Digital Personal Data Protection (DPDP) Act, which is being phased in.
       </P>
-      <P>Practically, your opt-in must:</P>
+      <P>A good opt-in should:</P>
       <UL>
-        <LI>Clearly name WhatsApp as the channel the customer is opting into</LI>
+        <LI>Mention WhatsApp, so the customer is not surprised</LI>
         <LI>Name your business specifically</LI>
         <LI>Describe the types of messages they&apos;ll receive</LI>
         <LI>
-          Include a way to opt out later (Meta requires you to honour &quot;stop&quot; messages
-          within 24 hours)
+          Explain how to opt out (you must respect every request to stop, on WhatsApp or
+          elsewhere)
         </LI>
       </UL>
       <P>
         Businesses that skip this and buy contact lists hit the same wall every time: high block
-        rates, a falling quality rating, and eventually a number ban that&apos;s nearly impossible
-        to appeal.
+        rates, a falling quality rating, and eventually limits or a ban on the number.
       </P>
 
       <H2 id="what-it-costs">What bulk WhatsApp messaging costs</H2>

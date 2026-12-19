@@ -615,6 +615,7 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       description:
         "How to run WhatsApp marketing in India in 2026 — the official API, opt-ins, templates that convert, costs, and the mistakes that get your number banned.",
       date: "2026-05-12",
+      updatedDate: "2026-12-19",
       readingTime: "12 min read",
       category: "Marketing",
       author: TEAM,
@@ -647,6 +648,7 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       description:
         "Send bulk WhatsApp messages in 2026 the official way — API setup, 2026 message tiers, opt-in rules, costs, and how to scale without getting your number banned.",
       date: "2026-05-20",
+      updatedDate: "2026-12-19",
       readingTime: "12 min read",
       category: "Getting started",
       author: TEAM,
