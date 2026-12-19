@@ -885,8 +885,9 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       title: "Telegram SMS Code Not Arriving? Fix It in 2026",
       h1: "Why Your Telegram Login Code Never Turns Up",
       description:
-        "Why Telegram sends codes by SMS, every reason the code may not arrive on an Indian number — DND, operator blocks, wrong number, iMessage — and the fix.",
+        "Telegram login code not arriving? Where to look first, what to check on your phone, and what to do if you no longer have the number.",
       date: "2026-07-09",
+      updatedDate: "2026-12-19",
       readingTime: "9 min read",
       category: "Troubleshooting",
       author: TEAM,
