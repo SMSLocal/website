@@ -202,6 +202,72 @@ const FAQS = [
   },
 ]
 
+const PARAMS = [
+  ["key", "Your API key. Keep it on your server, never in a web page or mobile app."],
+  ["route", "The route number for your account. The examples use 1."],
+  ["sender", "Your approved six-letter sender ID."],
+  ["number", "The mobile number to send to."],
+  ["sms", "The message text. It must match your approved DLT template."],
+  ["templateid", "The ID of that template on the DLT portal."],
+] as const
+
+const EXAMPLES = [
+  {
+    language: "cURL",
+    code: `curl "https://app.smslocal.in/api/smsapi" --get \\
+  --data-urlencode "key=$SMSLOCAL_KEY" \\
+  --data-urlencode "route=1" \\
+  --data-urlencode "sender=ALERTS" \\
+  --data-urlencode "number=9876543210" \\
+  --data-urlencode "sms=Your order has been shipped." \\
+  --data-urlencode "templateid=1207161234567890123"`,
+  },
+  {
+    language: "PHP",
+    code: `<?php
+$query = http_build_query([
+    "key"        => getenv("SMSLOCAL_KEY"),
+    "route"      => "1",
+    "sender"     => "ALERTS",
+    "number"     => "9876543210",
+    "sms"        => "Your order has been shipped.",
+    "templateid" => "1207161234567890123",
+]);
+
+echo file_get_contents("https://app.smslocal.in/api/smsapi?" . $query);`,
+  },
+  {
+    language: "Python",
+    code: `import os, requests
+
+params = {
+    "key": os.environ["SMSLOCAL_KEY"],
+    "route": "1",
+    "sender": "ALERTS",
+    "number": "9876543210",
+    "sms": "Your order has been shipped.",
+    "templateid": "1207161234567890123",
+}
+
+res = requests.get("https://app.smslocal.in/api/smsapi", params=params, timeout=10)
+print(res.text)`,
+  },
+  {
+    language: "Node.js",
+    code: `const params = new URLSearchParams({
+  key: process.env.SMSLOCAL_KEY,
+  route: "1",
+  sender: "ALERTS",
+  number: "9876543210",
+  sms: "Your order has been shipped.",
+  templateid: "1207161234567890123",
+})
+
+const res = await fetch(\`https://app.smslocal.in/api/smsapi?\${params}\`)
+console.log(await res.text())`,
+  },
+] as const
+
 export default function SmsApiPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -250,6 +316,36 @@ export default function SmsApiPage() {
                 {item}
               </div>
             ))}
+          </div>
+        </Section>
+
+        <Section>
+          <SectionHeader
+            eyebrow="Code examples"
+            title="Send an SMS with one request"
+            subtitle="Pick your language. The sender ID, number and template ID below are samples, so replace them with your own."
+          />
+          <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+            <dl className="space-y-4">
+              {PARAMS.map(([name, meaning]) => (
+                <div key={name} className="grid grid-cols-[6.5rem_1fr] gap-4">
+                  <dt className="font-mono text-[13px] font-semibold text-primary">{name}</dt>
+                  <dd className="text-[14.5px] leading-relaxed text-muted-foreground">{meaning}</dd>
+                </div>
+              ))}
+            </dl>
+            <div className="min-w-0">
+              {EXAMPLES.map((e, i) => (
+                <details key={e.language} name="sms-api-example" open={i === 0} className="group border-b border-border">
+                  <summary className="cursor-pointer py-3 text-[15px] font-semibold text-foreground group-open:text-primary">
+                    {e.language}
+                  </summary>
+                  <pre className="mb-4 overflow-x-auto rounded-lg bg-foreground p-4 text-[12.5px] leading-relaxed text-background">
+                    <code>{e.code}</code>
+                  </pre>
+                </details>
+              ))}
+            </div>
           </div>
         </Section>
 
