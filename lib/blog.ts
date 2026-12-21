@@ -22,6 +22,7 @@ import BulkSmsServiceApiPost from "@/content/blog/bulk-sms-service-api"
 import BulkSmsPost from "@/content/blog/bulk-sms"
 import PromotionalSmsIndiaPost from "@/content/blog/promotional-sms-india"
 import TransactionalSmsIndiaPost from "@/content/blog/transactional-sms-india"
+import DltTemplateRejectedPost from "@/content/blog/dlt-template-rejected"
 import WhatsappChatbotPost from "@/content/blog/whatsapp-chatbot"
 import WhatsappBusinessApiPost from "@/content/blog/whatsapp-business-api"
 import WhatsappMarketingSoftwarePost from "@/content/blog/whatsapp-marketing-software"
@@ -478,6 +479,34 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       keywords: ["transactional sms", "transactional sms india", "transactional sms rules", "transactional sms provider india", "transactional sms api"],
     },
     Component: TransactionalSmsIndiaPost,
+  },
+
+  "dlt-template-rejected": {
+    meta: {
+      slug: "dlt-template-rejected",
+      title: "DLT Template Rejected? Reasons and Fixes in India",
+      h1: "DLT Template Rejected? Why It Happens and How to Fix It",
+      description:
+        "Why a DLT content template is rejected in India, how TRAI's variable tags work, and why an approved template can still fail at sending. With a checklist.",
+      date: "2026-12-21",
+      readingTime: "6 min read",
+      category: "Compliance",
+      author: TEAM,
+      coverAlt:
+        "DLT content template checklist showing variable tags, registered links and the right template type.",
+      toc: [
+        { id: "two-kinds-of-template-failure", label: "Two kinds of failure" },
+        { id: "why-templates-are-rejected", label: "Why templates are rejected" },
+        { id: "how-variable-tags-work", label: "How variable tags work" },
+        { id: "writing-a-template-that-passes", label: "Writing a template that passes" },
+        { id: "when-approved-templates-fail-at-sending", label: "When approved templates fail" },
+        { id: "quick-checklist", label: "Quick checklist" },
+        { id: "faq", label: "FAQ" },
+      ],
+      relatedSlugs: ["dlt-registration-guide", "transactional-sms-india", "promotional-sms-india", "otp-sms-service"],
+      keywords: ["dlt template rejected", "dlt template rejection reasons", "dlt content template", "dlt variable tags", "dlt template format"],
+    },
+    Component: DltTemplateRejectedPost,
   },
 
   "whatsapp-chatbot": {
