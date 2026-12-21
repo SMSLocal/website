@@ -27,6 +27,8 @@ import {
   ProductEditorialBand,
   ProductFinalCta,
   ProductHero,
+  Section,
+  SectionHeader,
   TechnicalBlock,
   UseCasesGrid,
 } from "@/components/product/product-page"
@@ -118,6 +120,42 @@ export default function WhatsAppPage() {
             },
           ]}
         />
+
+        <Section>
+          <SectionHeader
+            eyebrow="Before you start"
+            title="What a business needs to start on the WhatsApp Business API"
+            subtitle="Having these ready makes the Meta steps easier. Meta decides approvals, so we can’t promise how long they take."
+          />
+          <div className="mt-10 grid gap-10 md:grid-cols-2 md:gap-0">
+            <div className="md:pr-12">
+              <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">Have ready</h3>
+              <ul className="mt-4 space-y-4 text-[15px] leading-relaxed text-foreground">
+                <li>A Meta business portfolio, which holds your WhatsApp Business Account</li>
+                <li>Your business details for Meta’s verification step</li>
+                <li>A phone number you control and will keep for the long term</li>
+                <li>Message templates written and ready to submit to Meta</li>
+                <li>Proof that each customer agreed to hear from you on WhatsApp</li>
+                <li>People to answer the replies that customers send back</li>
+              </ul>
+            </div>
+            <div className="md:border-l md:border-border md:pl-12">
+              <h3 className="text-sm font-semibold uppercase tracking-[0.12em] text-primary">Avoid</h3>
+              <ul className="mt-4 space-y-4 text-[15px] leading-relaxed text-foreground">
+                <li>Browser tools that automate WhatsApp Web. Meta does not allow unofficial senders, and your number can be restricted.</li>
+                <li>Messaging people who never asked to hear from you</li>
+                <li>Sending one template to everyone, whether or not it is relevant to them</li>
+              </ul>
+              <p className="mt-6 text-[14.5px] leading-relaxed text-muted-foreground">
+                Customers who block and report your messages can get your number restricted. Our{" "}
+                <a href="/blog/whatsapp-business-api/" className="font-medium text-primary underline underline-offset-4">
+                  WhatsApp Business API guide
+                </a>{" "}
+                explains the rules.
+              </p>
+            </div>
+          </div>
+        </Section>
 
         <DeepDiveFeatures
           eyebrow="Under the hood"
