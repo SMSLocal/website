@@ -21,6 +21,7 @@ import SmsMessageAppPost from "@/content/blog/sms-message-app"
 import BulkSmsServiceApiPost from "@/content/blog/bulk-sms-service-api"
 import BulkSmsPost from "@/content/blog/bulk-sms"
 import PromotionalSmsIndiaPost from "@/content/blog/promotional-sms-india"
+import TransactionalSmsIndiaPost from "@/content/blog/transactional-sms-india"
 import WhatsappChatbotPost from "@/content/blog/whatsapp-chatbot"
 import WhatsappBusinessApiPost from "@/content/blog/whatsapp-business-api"
 import WhatsappMarketingSoftwarePost from "@/content/blog/whatsapp-marketing-software"
@@ -449,6 +450,34 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       keywords: ["promotional sms", "promotional sms india", "promotional sms rules", "promotional sms trai", "promotional sms dnd"],
     },
     Component: PromotionalSmsIndiaPost,
+  },
+
+  "transactional-sms-india": {
+    meta: {
+      slug: "transactional-sms-india",
+      title: "Transactional SMS in India: Rules and How to Send",
+      h1: "Transactional SMS in India: What It Is, the Rules and How to Send It",
+      description:
+        "What counts as a transactional SMS in India, how it differs from service and promotional SMS, TRAI's thirty-minute rule, and how to send OTPs and alerts.",
+      date: "2026-12-21",
+      readingTime: "6 min read",
+      category: "Compliance",
+      author: TEAM,
+      coverAlt:
+        "Transactional SMS in India: OTPs, payment alerts and refund messages sent in response to a customer's action.",
+      toc: [
+        { id: "what-transactional-sms-is", label: "What transactional SMS is" },
+        { id: "transactional-service-and-promotional-sms", label: "Transactional, service and promotional SMS" },
+        { id: "the-thirty-minute-rule", label: "The thirty-minute rule" },
+        { id: "does-dnd-block-transactional-sms", label: "Does DND block it?" },
+        { id: "how-to-send-transactional-sms", label: "How to send transactional SMS" },
+        { id: "common-transactional-sms-mistakes", label: "Common mistakes" },
+        { id: "faq", label: "FAQ" },
+      ],
+      relatedSlugs: ["promotional-sms-india", "dlt-registration-guide", "otp-sms-service", "bulk-sms"],
+      keywords: ["transactional sms", "transactional sms india", "transactional sms rules", "transactional sms provider india", "transactional sms api"],
+    },
+    Component: TransactionalSmsIndiaPost,
   },
 
   "whatsapp-chatbot": {
