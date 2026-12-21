@@ -23,6 +23,7 @@ import BulkSmsPost from "@/content/blog/bulk-sms"
 import PromotionalSmsIndiaPost from "@/content/blog/promotional-sms-india"
 import TransactionalSmsIndiaPost from "@/content/blog/transactional-sms-india"
 import DltTemplateRejectedPost from "@/content/blog/dlt-template-rejected"
+import AddSmsToWebsiteAppPost from "@/content/blog/add-sms-to-website-app"
 import WhatsappChatbotPost from "@/content/blog/whatsapp-chatbot"
 import WhatsappBusinessApiPost from "@/content/blog/whatsapp-business-api"
 import WhatsappMarketingSoftwarePost from "@/content/blog/whatsapp-marketing-software"
@@ -507,6 +508,36 @@ export const POSTS_BY_SLUG: Record<string, BlogPost> = {
       keywords: ["dlt template rejected", "dlt template rejection reasons", "dlt content template", "dlt variable tags", "dlt template format"],
     },
     Component: DltTemplateRejectedPost,
+  },
+
+  "add-sms-to-website-app": {
+    meta: {
+      slug: "add-sms-to-website-app",
+      title: "How to Add SMS to Your Website or App in India",
+      h1: "How to Add SMS to Your Website or App: A Step-by-Step Guide for India",
+      description:
+        "How to add SMS to a website or app in India: send from your server, what to register first, a Node.js example, how to protect the endpoint and check delivery.",
+      date: "2026-12-21",
+      readingTime: "6 min read",
+      category: "Getting started",
+      author: TEAM,
+      coverAlt:
+        "A website or app calling a server endpoint, which sends an SMS through an SMS API to a customer's phone.",
+      toc: [
+        { id: "send-from-your-server", label: "Send from your server" },
+        { id: "what-you-need-first", label: "What you need first" },
+        { id: "the-flow", label: "The flow in five steps" },
+        { id: "server-example", label: "Server example" },
+        { id: "calling-it-from-your-site-or-app", label: "Calling it from your site or app" },
+        { id: "protect-your-endpoint", label: "Protect your endpoint" },
+        { id: "check-delivery", label: "Check delivery" },
+        { id: "test-before-launch", label: "Test before launch" },
+        { id: "faq", label: "FAQ" },
+      ],
+      relatedSlugs: ["bulk-sms-service-api", "otp-sms-service", "transactional-sms-india", "dlt-template-rejected"],
+      keywords: ["add sms to website", "add sms to app", "sms api integration", "send sms from website", "sms api india"],
+    },
+    Component: AddSmsToWebsiteAppPost,
   },
 
   "whatsapp-chatbot": {
