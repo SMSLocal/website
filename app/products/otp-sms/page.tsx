@@ -63,6 +63,51 @@ $params = http_build_query([
 
 echo "Message ID: " . file_get_contents("https://app.smslocal.in/api/smsapi?" . $params);`
 
+const LOGIN_STEPS = [
+  {
+    title: "Create the code on your server",
+    note: "Use a secure random generator, never a simple counter or the time.",
+    code: `import { randomInt, createHmac, timingSafeEqual } from "node:crypto"
+
+const code = String(randomInt(0, 1_000_000)).padStart(6, "0")
+const mac = (c) => createHmac("sha256", process.env.OTP_SECRET).update(c).digest()`,
+  },
+  {
+    title: "Save it with an expiry",
+    note: "Keep a keyed hash, not the code itself. Five minutes is a common limit.",
+    code: `await db.otp.save({
+  phone,
+  hash: mac(code),
+  expiresAt: Date.now() + 5 * 60 * 1000,
+  tries: 0,
+})`,
+  },
+  {
+    title: "Send it with your approved template",
+    note: "The text must match the DLT template word for word, apart from the code.",
+    code: `const params = new URLSearchParams({
+  key: process.env.SMSLOCAL_KEY,
+  route: "1",
+  sender: "ALERTS",
+  number: phone,
+  sms: \`\${code} is your login code. Do not share it.\`,
+  templateid: "1207161234567890123",
+})
+await fetch(\`https://app.smslocal.in/api/smsapi?\${params}\`)`,
+  },
+  {
+    title: "Check what the user types",
+    note: "Limit the attempts, and delete the code once it has been used.",
+    code: `const row = await db.otp.find(phone)
+if (!row || row.tries >= 5 || Date.now() > row.expiresAt) return false
+
+await db.otp.addTry(phone)
+const ok = timingSafeEqual(row.hash, mac(typed))
+if (ok) await db.otp.delete(phone)
+return ok`,
+  },
+] as const
+
 export default function OtpSmsPage() {
   return (
     <div className="flex min-h-screen flex-col bg-background">
@@ -128,6 +173,34 @@ export default function OtpSmsPage() {
               { icon: <CheckCircle2 className="h-5 w-5" />, title: "Webhook confirms delivery", description: "A signed delivery webhook hits your endpoint with the final status — delivered, failed, or expired." },
             ]}
           />
+        </Section>
+
+        <Section>
+          <SectionHeader
+            eyebrow="Login codes"
+            title="How to set up SMS OTP login, step by step"
+            description="A Node.js outline you can adapt. The db.otp calls stand for your own database, and the sender ID and template ID are samples."
+          />
+          <ol className="mt-10">
+            {LOGIN_STEPS.map((step, i) => (
+              <li key={step.title} className="grid gap-4 border-t border-border py-7 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+                <div>
+                  <h3 className="text-lg font-semibold text-foreground">
+                    <span className="mr-3 text-primary">{i + 1}.</span>
+                    {step.title}
+                  </h3>
+                  <p className="mt-2 text-[14.5px] leading-relaxed text-muted-foreground">{step.note}</p>
+                </div>
+                <pre className="min-w-0 overflow-x-auto rounded-lg bg-foreground p-4 text-[12.5px] leading-relaxed text-background">
+                  <code>{step.code}</code>
+                </pre>
+              </li>
+            ))}
+          </ol>
+          <p className="border-t border-border pt-6 text-[14.5px] leading-relaxed text-muted-foreground">
+            Also wait at least 30 seconds before allowing a resend, and cap how many codes one number can request in an
+            hour. This stops people using your form to flood a phone.
+          </p>
         </Section>
 
         <Section>
