@@ -1,11 +1,12 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 import { getPageMetadata } from "@/lib/seo"
-import { ArrowRight, CheckCircle2 } from "lucide-react"
+import { CheckCircle2 } from "lucide-react"
 import { AnnouncementStrip } from "@/components/landing/announcement-strip"
 import { SiteHeader } from "@/components/landing/site-header"
 import { SiteFooter } from "@/components/landing/site-footer"
 import { BrandLogo } from "@/components/brand/brand-logo"
+import { SignupCtaLink } from "@/components/signup/signup-cta-link"
 
 export const metadata: Metadata = getPageMetadata("/signup")
 
@@ -50,13 +51,7 @@ export default function SignupPage() {
             </ul>
 
             {/* CTA */}
-            <Link
-              href="https://app.smslocal.in/signup"
-              className="mt-8 flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-5 py-3.5 text-sm font-semibold text-primary-foreground shadow-lg shadow-primary/25 transition hover:brightness-110"
-            >
-              Start your trial
-              <ArrowRight className="h-4 w-4" />
-            </Link>
+            <SignupCtaLink />
 
             <p className="mt-4 text-center text-[12px] text-muted-foreground">
               Already have an account?{" "}
