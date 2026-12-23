@@ -689,6 +689,12 @@ const nextConfig = {
         "blog/sms-portal": "/products/bulk-sms/",
         "blog/sms-marketing-software": "/products/bulk-sms/",
         "blog/sms-sign-up": "/signup/",
+        // Old pages with a close live match (Search Console 404 report, Dec 2026)
+        "web-to-sms": "/products/bulk-sms/",
+        "blog/bulk-sms-in-chennai": "/products/bulk-sms/",
+        "blog/wedding-invitation-with-bulk-sms": "/products/bulk-sms/",
+        "transactional-sms/1-trusted-transactional-sms-service-provider-in-india":
+          "/blog/transactional-sms-india/",
       }).flatMap(([slug, destination]) => [
         { source: `/${slug}`, destination, permanent: true },
         { source: `/${slug}/`, destination, permanent: true },
