@@ -75,6 +75,8 @@ const PRODUCTS = [
   { title: "Bulk SMS", body: "For sending one message to many contacts.", href: "/products/bulk-sms/" },
   { title: "Quick SMS", body: "For sending campaigns from your browser.", href: "/products/quick-sms/" },
   { title: "OTP SMS", body: "For one-time passwords sent from your own software.", href: "/products/otp-sms/" },
+  { title: "SMS API", body: "For sending from your own website or app.", href: "/developers/sms-api/" },
+  { title: "Transactional SMS guide", body: "What counts as transactional, and how to send it in India.", href: "/blog/transactional-sms-india/" },
 ] as const
 
 const FAQ = [

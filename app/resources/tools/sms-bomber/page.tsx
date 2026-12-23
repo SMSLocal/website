@@ -58,6 +58,14 @@ const REPORT_ROUTES = [
   },
 ] as const
 
+const BUSINESS_LINKS = [
+  { title: "Bulk SMS", body: "Send to customers who opted in, using a registered sender ID and approved templates.", href: "/products/bulk-sms/" },
+  { title: "SMS API", body: "Send from your own website or app.", href: "/developers/sms-api/" },
+  { title: "Transactional SMS in India", body: "What counts as transactional, and how it differs from promotional.", href: "/blog/transactional-sms-india/" },
+  { title: "Why DLT templates get rejected", body: "Fix registration and sending problems.", href: "/blog/dlt-template-rejected/" },
+  { title: "How to add SMS to your website or app", body: "Send from your server and protect the endpoint.", href: "/blog/add-sms-to-website-app/" },
+] as const
+
 const LAWS = [
   {
     name: "IT Act, 2000",
@@ -337,6 +345,34 @@ export default function SmsBomberPage() {
               <p className="mt-3 text-[14px] leading-relaxed text-muted-foreground">{f.a}</p>
             </details>
           ))}
+        </div>
+      </Section>
+
+      {/* For businesses */}
+      <Section tone="muted">
+        <div className="mx-auto grid max-w-5xl gap-8 lg:grid-cols-[1fr_1.6fr] lg:gap-14">
+          <div>
+            <p className="text-[12px] font-semibold uppercase tracking-[0.15em] text-primary">For businesses</p>
+            <h2 className="mt-3 text-balance text-2xl font-semibold tracking-tight sm:text-3xl">
+              Sending SMS the legal way.
+            </h2>
+            <p className="mt-3 text-[14.5px] leading-relaxed text-muted-foreground">
+              Guides for businesses that message customers who agreed to hear from them.
+            </p>
+          </div>
+          <ul className="divide-y divide-foreground/10 border-y border-foreground/10">
+            {BUSINESS_LINKS.map((l) => (
+              <li key={l.href}>
+                <Link href={l.href} className="group flex items-center justify-between gap-4 py-4">
+                  <span className="text-[14.5px]">
+                    <strong>{l.title}</strong>
+                    <span className="mt-0.5 block text-[13.5px] text-muted-foreground">{l.body}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 flex-none text-primary transition group-hover:translate-x-0.5" />
+                </Link>
+              </li>
+            ))}
+          </ul>
         </div>
       </Section>
 
