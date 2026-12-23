@@ -39,9 +39,7 @@ const FAQ_ITEMS = [
     q: "Does DND block OTP messages?",
     a: (
       <>
-        No. Transaction OTPs are transactional messages, and TRAI&apos;s 2026 amendment lists login,
-        password-reset and two-factor OTPs as service messages. DND blocks neither, so they reach
-        numbers registered on DND. If your OTPs are not arriving, DND is almost never the cause.
+        No. TRAI&apos;s 2025 amendment treats an OTP sent in response to a customer&apos;s own action as a transactional message, and DND does not block those, so they reach numbers registered on DND. If your OTPs are not arriving, DND is almost never the cause.
       </>
     ),
   },
@@ -49,9 +47,7 @@ const FAQ_ITEMS = [
     q: "How long should an OTP stay valid?",
     a: (
       <>
-        Short enough to limit exposure, long enough to survive a slow network. Most Indian
-        products settle between five and ten minutes, paired with a resend button rather than a
-        longer window. Always invalidate the code the moment it is used successfully.
+        Short enough to limit exposure, long enough to survive a slow network. Many products use a few minutes, paired with a resend button rather than a longer window. Always invalidate the code the moment it is used successfully.
       </>
     ),
   },
@@ -59,9 +55,7 @@ const FAQ_ITEMS = [
     q: "Why do some users receive the OTP late?",
     a: (
       <>
-        Late delivery is usually a queue, not a failure. Promotional-category routes are batched
-        and deprioritised by carriers during peak traffic, so an OTP filed under the wrong
-        category will lag. Sending on a transactional route keeps codes in the priority queue.
+        Late delivery is often a queue, not a failure. Promotional messages can be held back or limited, so an OTP filed under the wrong category may arrive late or not at all. Send OTPs under the transactional category.
       </>
     ),
   },
@@ -82,7 +76,7 @@ export default function OtpSmsServicePost() {
     <>
       <Lead>
         An OTP SMS is the one message a business cannot afford to lose. It has seconds to arrive,
-        it has to match a pre-approved template byte for byte, and it reaches a user who is
+        it has to match a pre-approved template, and it reaches a user who is
         already stuck at a login screen. This guide covers how OTP delivery actually works in
         India, the rules that apply specifically to one-time passwords, why codes go missing, and
         what to weigh before you pick a provider.
@@ -105,8 +99,7 @@ export default function OtpSmsServicePost() {
           worth anything.
         </LI>
         <LI>
-          <Strong>Exempt category.</Strong> OTPs are transactional or service messages, which is
-          why they reach numbers on DND when marketing SMS cannot.
+          <Strong>Exempt category.</Strong> OTPs are transactional messages, which is why they reach numbers on DND when marketing SMS cannot.
         </LI>
         <LI>
           <Strong>Network-independent.</Strong> SMS rides the carrier signalling layer, so the
@@ -131,15 +124,14 @@ export default function OtpSmsServicePost() {
         </LI>
         <LI>
           <Strong>3. The platform validates and routes.</Strong> Template match is checked first,
-          then the message is handed to the fastest available route for that operator.
+          then the message is handed to a route for that operator.
         </LI>
         <LI>
           <Strong>4. The carrier delivers.</Strong> The operator&apos;s SMSC pushes the message to
           the handset, holding it if the device is unreachable.
         </LI>
         <LI>
-          <Strong>5. A delivery receipt comes back.</Strong> A webhook confirms delivered or
-          failed per message — this is the only honest signal that the code arrived.
+          <Strong>5. A delivery receipt comes back.</Strong> A delivery report confirms delivered or failed per message — this is the only honest signal that the code arrived.
         </LI>
       </UL>
       <BlogFigure
@@ -161,7 +153,7 @@ export default function OtpSmsServicePost() {
           ["Template text edited after approval", "API returns success", "Nothing arrives"],
           ["Extra variable added to the message", "API returns success", "Nothing arrives"],
           ["Sender ID not mapped to the template", "API returns success", "Nothing arrives"],
-          ["Filed under promotional category", "Delivered, slowly", "Code arrives late"],
+          ["Filed under promotional category", "May be delayed or blocked", "Code arrives late or not at all"],
         ]}
         caption="The dangerous failure mode is silent: the platform accepts the request and the operator drops it downstream."
       />
@@ -188,12 +180,10 @@ export default function OtpSmsServicePost() {
           the template. The commonest cause by a wide margin.
         </LI>
         <LI>
-          <Strong>Wrong category.</Strong> An OTP filed as promotional gets batched behind
-          marketing traffic and arrives minutes late, or during a blackout window, not at all.
+          <Strong>Wrong category.</Strong> An OTP filed as promotional can be delayed or held back.
         </LI>
         <LI>
-          <Strong>Carrier rate limiting.</Strong> Repeated sends to one number in a short span get
-          throttled at the operator.
+          <Strong>Carrier rate limiting.</Strong> Repeated sends to one number in a short span may be throttled.
         </LI>
         <LI>
           <Strong>Handset-side filtering.</Strong> Spam filters and blocked-sender lists on the
@@ -211,10 +201,7 @@ export default function OtpSmsServicePost() {
       />
       <P>
         Working through that list depends entirely on the platform handing back a per-message
-        delivery receipt rather than a single &ldquo;accepted&rdquo; response at send time. Real
-        receipts are what the{" "}
-        <A href="/products/otp-sms/">SMSLocal OTP SMS product</A> reports back per code, which is
-        the difference between knowing a message failed and guessing at it.
+        delivery receipt rather than a single &ldquo;accepted&rdquo; response at send time. SMSLocal gives a delivery report for each message through its <A href="/developers/sms-api/">SMS API</A>, which is the difference between knowing a message failed and guessing at it. Read more about the <A href="/products/otp-sms/">OTP SMS product</A>.
       </P>
 
       <Callout variant="tip" title="Instrument before you debug">
@@ -260,16 +247,13 @@ export default function OtpSmsServicePost() {
       <FigureTable
         columns={["Concern", "Build it yourself", "Use a provider"]}
         rows={[
-          ["DLT onboarding", "Your team files everything", "Onboarding support"],
-          ["Route failover", "You negotiate and monitor", "Handled upstream"],
-          ["Delivery receipts", "You build the pipeline", "Webhook out of the box"],
-          ["Time to first OTP", "Weeks", "Days"],
+          ["DLT onboarding", "Your team files everything", "Often supported by the provider"],
+          ["Route failover", "You negotiate and monitor", "The provider monitors routes"],
+          ["Delivery reports", "You build the pipeline", "The provider supplies them"],
         ]}
       />
       <P>
-        For teams that want the second column, an established provider absorbs the DLT paperwork,
-        the route monitoring, and the receipt plumbing — which leaves your codebase responsible
-        for only two things: generating the code and verifying it.
+        For teams that want the second column, a good provider takes on much of the DLT paperwork, the route monitoring, and the delivery-report plumbing, which leaves your codebase responsible for generating the code and verifying it. Ask what yours covers.
       </P>
       <BlogFigure
         src="/blog/business-sms-web-dashboard-no-phone.webp"

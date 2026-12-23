@@ -255,7 +255,7 @@ export default function WhatsappChatbotPost() {
         <LI>
           <Strong>However, there is a free entry window.</Strong>{" "}If the customer
           started the chat using a Click to WhatsApp ad in the mobile app and you responded
-          in time, messages will be free for up to 7 days.
+          in time, messages will be free while the free entry window lasts. Check Meta&apos;s pricing page for how long that is.
         </LI>
       </UL>
       <P>
@@ -264,9 +264,7 @@ export default function WhatsappChatbotPost() {
         service messages. These can be powered by third party AI or humans.
       </P>
       <P>
-        Your provider will charge you. SMSLocal&apos;s WhatsApp Business API page says there
-        are no setup fees, monthly plans or per-seat fees. You will just be charged per
-        message sent, and the minimum top-up is ₹100. Check Meta&apos;s current rates on its
+        Your provider will charge you. Ask what its fees include. Check Meta&apos;s current rates on its
         {" "}<A href="https://developers.facebook.com/documentation/business-messaging/whatsapp/pricing">WhatsApp pricing page</A>.
       </P>
       <P>
@@ -311,9 +309,7 @@ export default function WhatsappChatbotPost() {
           Solution Provider is an AI company.
         </LI>
       </UL>
-      <P>
-        SMSLocal describes itself as a native WhatsApp Business Solution Provider.
-      </P>
+      
       <H2 id="where-a-chatbot-works-best">Where a chatbot works best</H2>
       <P>
         A chatbot should be used where there are lots of common questions. A WhatsApp
@@ -360,8 +356,7 @@ export default function WhatsappChatbotPost() {
       <OL>
         <LI>
           <Strong>Get Business API access.</Strong>{" "}Sign up with a provider that gives
-          you a verified sender on the official API. SMSLocal lets you start a trial to test
-          WhatsApp end to end.
+          you a verified sender on the official API. 
         </LI>
         <LI>
           <Strong>Identify your most common questions.</Strong>{" "}Go through your recent

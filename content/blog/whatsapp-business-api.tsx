@@ -28,9 +28,7 @@ const FAQ_ITEMS = [
     q: "Can I use the WhatsApp Business API with my existing number?",
     a: (
       <>
-        Often yes. SMSLocal&apos;s product page says you can keep an existing business
-        number, with porting and migration handled for you. Ask your provider how the move
-        affects the number&apos;s current WhatsApp setup before you start.
+        Often yes, but it depends on the provider. Ask how the move affects the number&apos;s current WhatsApp setup before you start.
       </>
     ),
   },
@@ -48,9 +46,7 @@ const FAQ_ITEMS = [
     q: "How long does approval take?",
     a: (
       <>
-        There are two approvals. Meta business verification is the main one. SMSLocal&apos;s
-        product page describes it as usually under 48 hours. Templates are reviewed
-        separately, and Meta says review can take up to 24 hours.
+        There are two approvals. Meta business verification is the main one, and how long it takes depends on what Meta asks for. Templates are reviewed separately, and Meta says review can take up to 24 hours.
       </>
     ),
   },
@@ -196,7 +192,7 @@ export default function WhatsappBusinessApiPost() {
         SMSLocal&apos;s
         {" "}<A href="/products/whatsapp-business-api/">WhatsApp Business API product</A>
         {" "}combines broadcasts, a drag-and-drop chatbot builder and a shared inbox, with
-        optional AI agents that reply in eight Indian languages and pass complex chats to a
+        optional AI agents that reply and pass complex chats to a
         human along with the conversation history.
       </P>
 
@@ -287,8 +283,7 @@ export default function WhatsappBusinessApiPost() {
         you. Each business number also gets 1,000 free service messages a month, which are
         the non-template replies you send inside an open window. They reset monthly and do
         not roll over, and Meta charges from the 1,001st. Messages in a free entry point
-        window are free too, and a chat started from a Click to WhatsApp ad on the mobile
-        app can keep it open for up to seven days if you reply in time.
+        window are free too, such as when a chat starts from a Click to WhatsApp ad and you reply in time. Check Meta&apos;s pricing page for how long that window lasts.
       </P>
       <P>
         Until 1 October 2026, service messages and utility templates sent inside an open
@@ -323,59 +318,14 @@ export default function WhatsappBusinessApiPost() {
       </P>
       <P>
         Two other points matter in India. Meta also offers its own AI agent platform, billed
-        per token. And Meta says eligible customers billed in another currency must move all
-        messaging accounts to INR by 31 December 2026, after which it stops delivering
-        messages from non-INR accounts. Ask your provider whether this applies to you.
+        per token. And Meta has said that eligible customers billed in another currency must move their messaging accounts to INR. Check Meta&apos;s pricing page for the deadline and ask your provider whether this applies to you.
       </P>
       <P>
-        <Strong>Your provider&apos;s charges.</Strong>{" "}Providers differ. Some add a
-        monthly subscription, setup fee or per-seat charge on top of Meta&apos;s rates.
-        SMSLocal&apos;s WhatsApp Business API product page states that there is no setup
-        fee, no monthly plan and no per-seat licence fee. It asks for a minimum top-up of
-        ₹100.
+        <Strong>Your provider&apos;s charges.</Strong>{" "}Providers differ. Some add a monthly subscription, setup fee or per-seat charge on top of Meta&apos;s rates, and others charge only for the messages you send.
       </P>
       <P>
-        Here is how four providers structure their charges for India, based on each
-        provider&apos;s own pricing page as checked on 2 November 2026. Meta&apos;s
-        per-message fees apply on top of every row.
-      </P>
-      <FigureTable
-        columns={["Provider", "Monthly subscription", "Setup fee", "Seats", "Worth noting"]}
-        rows={[
-          [
-            "SMSLocal",
-            "None. You pay for the messages you send",
-            "None",
-            "No per-seat licence fees",
-            "Minimum top-up ₹100",
-          ],
-          [
-            "Interakt",
-            "Growth ₹2,799, Advanced ₹3,799 (plus taxes). The ₹999 Starter plan is Instagram only",
-            "None listed",
-            "No agent limit on Growth and Advanced",
-            "The Enterprise plan is listed as \"no markup charges\"",
-          ],
-          [
-            "AiSensy",
-            "Plan prices are not shown on the pricing page",
-            "No fee to get API access",
-            "No cap on users, with fair-use limits (for example, up to 200 agents)",
-            "Chatbot builder add-on ₹2,500 a month, AI agent add-on ₹1,350 a month, listed India marketing rate ₹1.09 per message, effective 1 October 2026",
-          ],
-          [
-            "Wati",
-            "Growth ₹2,699, Pro ₹5,799, Business ₹16,799 a month, billed quarterly",
-            "None for API access. Optional paid onboarding",
-            "3 users on Growth with no extra users offered. 5 on Pro and Business, then ₹1,299 (Pro) or ₹2,199 (Business) a month per extra user",
-            "Template message charges are extra. The page also lists a $4.99 Shopify add-on",
-          ],
-        ]}
-        caption="How four providers structure their charges for India, as of 2 November 2026."
-      />
-      <P>
-        Provider prices change, so confirm figures on each provider&apos;s site. Ask what is
-        included: inbox seats, chatbot flows, template help and reports.
+        Ask each provider what is included: inbox seats, chatbot flows, template help and
+        reports. Meta&apos;s per-message fees apply on top of every provider&apos;s own charges.
       </P>
       <H2 id="rules-you-have-to-follow">Rules you have to follow</H2>
       <P>
@@ -414,15 +364,11 @@ export default function WhatsappBusinessApiPost() {
           partner.
         </LI>
         <LI>
-          <Strong>Connect your Meta Business Manager account.</Strong>{" "}Meta business
-          verification is required. SMSLocal&apos;s product page describes it as usually
-          taking under 48 hours, but verification can take longer if Meta asks for more
-          details.
+          <Strong>Connect your Meta Business Manager account.</Strong>{" "}Meta business verification is required, and how long it takes depends on what Meta asks for.
         </LI>
         <LI>
           <Strong>Choose your number.</Strong>{" "}Use a number you control and keep
-          long-term. You can port an existing business number with SMSLocal, which handles
-          the migration.
+          long-term. Ask your provider whether an existing business number can be moved.
         </LI>
         <LI>
           <Strong>Create and submit templates early.</Strong>{" "}Review can take up to 24

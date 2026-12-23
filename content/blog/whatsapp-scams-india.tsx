@@ -19,17 +19,12 @@ export default function WhatsappScamsIndiaPost() {
   return (
     <>
       <Lead>
-        WhatsApp scams are among the most common digital frauds in India today — fake job offers,
-        KYC fraud, investment schemes, OTP theft, digital-arrest calls, and impersonation attacks
-        all arrive through WhatsApp every single day. This guide explains exactly how each type of
+        WhatsApp scams are a common digital fraud in India — fake job offers, KYC fraud, investment schemes, OTP theft, digital-arrest calls, and impersonation attacks all arrive through WhatsApp. This guide explains exactly how each type of
         WhatsApp scam works, how to identify it before it is too late, and what to do if you or a
         customer has already fallen victim.
       </Lead>
 
-      <P>
-        Guidance in this article is aligned with the advisories of the Indian Cyber Crime
-        Coordination Centre (I4C) and WhatsApp&apos;s official safety resources.
-      </P>
+      
 
       <BlogFigure
         src="/blog/whatsapp-scams-kyc-fraud-redflags.webp"
@@ -37,9 +32,8 @@ export default function WhatsappScamsIndiaPost() {
         caption="A typical WhatsApp KYC scam — and its red flags."
       />
 
-      <Callout variant="warning" title="This happens every day">
-        India&apos;s cyber-crime helpline (1930) receives thousands of WhatsApp fraud complaints
-        every month. The scams are not sophisticated — they work because they are fast, they
+      <Callout variant="warning" title="This is common">
+        WhatsApp frauds are reported to India&apos;s cyber-crime helpline (1930) and the national cyber-crime portal. The scams are not sophisticated — they work because they are fast, they
         create urgency, and they impersonate trusted entities like banks, government departments,
         and family members.
       </Callout>
@@ -100,7 +94,7 @@ export default function WhatsappScamsIndiaPost() {
       <P>
         <Strong>How to identify it:</Strong> SEBI-registered advisors are listed on the{" "}
         <A href="https://www.sebi.gov.in">SEBI website</A> — verify before trusting anyone.
-        Guaranteed returns are illegal under Indian securities law, and being added to a group you
+        Genuine advisers do not promise guaranteed returns, and being added to a group you
         never asked to join is itself a red flag.
       </P>
 
@@ -134,8 +128,7 @@ export default function WhatsappScamsIndiaPost() {
       <P>
         A scammer posing as support asks you to install a screen-sharing app (AnyDesk, TeamViewer,
         Quick Support) to &quot;fix your account&quot;. Once you share your screen, they see every
-        OTP, PIN, and password you enter — many victims have watched their savings drain in real
-        time.
+        OTP, PIN, and password you enter — victims have lost their savings this way.
       </P>
       <P>
         <Strong>How to identify it:</Strong> real bank support never needs remote access to your
@@ -246,7 +239,7 @@ export default function WhatsappScamsIndiaPost() {
 
       <BlogInlineCta
         title="Reach customers on WhatsApp they can trust"
-        body="Send transactional and support messages from a verified WhatsApp Business account with SMSLocal, so Indian customers can tell your real messages from impersonators."
+        body="Send transactional and support messages from an official WhatsApp Business account with SMSLocal, so Indian customers can tell your real messages from impersonators."
         primary={{ label: "Start your trial", href: "/signup/" }}
       />
       <H2 id="warning-signs">Universal warning signs of a WhatsApp scam</H2>
@@ -257,7 +250,7 @@ export default function WhatsappScamsIndiaPost() {
       <UL>
         <LI>
           <Strong>Urgency and panic.</Strong> &quot;Your account will be blocked in 2 hours.&quot;
-          Scammers use urgency to stop you thinking. A real bank gives you days, not minutes.
+          Scammers use urgency to stop you thinking. A real bank does not demand action within minutes.
         </LI>
         <LI>
           <Strong>Unknown numbers claiming to be official.</Strong> Real banks and government
@@ -301,10 +294,9 @@ export default function WhatsappScamsIndiaPost() {
         <LI>
           <Strong>
             Use the official <A href="/products/whatsapp-business-api/">WhatsApp Business API</A>{" "}
-            with a verified green tick.
+            and apply for Meta&apos;s verified business badge.
           </Strong>{" "}
-          The verified badge tells customers Meta has authenticated your account. Scammers
-          can&apos;t fake it.
+          Meta grants the badge, not the API, and not every business gets it. A lookalike number or name does not carry it.
         </LI>
         <LI>
           <Strong>Publish your official WhatsApp number prominently.</Strong> Put your{" "}
@@ -369,7 +361,7 @@ export default function WhatsappScamsIndiaPost() {
         caption="What to do in the first hour after a scam."
       />
 
-      <Callout variant="info" title="I4C note">
+      <Callout variant="info" title="Remember">
         The key vulnerability in WhatsApp fraud is not technology — it&apos;s urgency. Slow down,
         verify, and never share an OTP with anyone.
       </Callout>
